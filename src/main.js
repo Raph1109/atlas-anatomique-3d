@@ -493,7 +493,7 @@ function fitBox(box, margin = 1.08, view = null) {
 }
 function focus(id) {
   const o = meshById.get(id); if (!o) return;
-  fitBox(new THREE.Box3().setFromObject(o), 1.25);
+  fitBox(new THREE.Box3().setFromObject(o), 1.25); userView = true;
 }
 // Recadre tout ce qui est visible ; le centre de la boîte devient aussi le pivot de rotation
 function frameVisible(view = null) {
@@ -504,11 +504,14 @@ function frameVisible(view = null) {
     if (!o.userData.box) o.userData.box = new THREE.Box3().setFromObject(o);
     box.union(o.userData.box);
   }
-  fitBox(box, 1.08, view);
+  fitBox(box, 1.08, view); userView = false;
 }
-let autoFrame = true, frameT = 0;
+// Recadrage automatique seulement tant que l'utilisateur n'a pas pris la main : dès qu'on tourne, zoome ou centre
+// une structure, cocher/décocher une couche ne bouge plus la caméra (R ou « Recadrer » pour revenir à la vue d'ensemble).
+let autoFrame = true, frameT = 0, userView = false;
+controls.addEventListener('start', () => { userView = true; clearTimeout(frameT); });
 try { autoFrame = localStorage.getItem('atlas-autoframe') !== '0'; } catch {}
-function scheduleFrame() { if (!autoFrame) return; clearTimeout(frameT); frameT = setTimeout(frameVisible, 120); }
+function scheduleFrame() { if (!autoFrame || userView) return; clearTimeout(frameT); frameT = setTimeout(frameVisible, 120); }
 $('#autoFrame').checked = autoFrame;
 $('#autoFrame').onchange = (e) => { autoFrame = e.target.checked; try { localStorage.setItem('atlas-autoframe', autoFrame ? '1' : '0'); } catch {} if (autoFrame) frameVisible(); };
 $('#frameBtn').onclick = () => frameVisible();
