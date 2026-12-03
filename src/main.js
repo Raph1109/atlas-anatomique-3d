@@ -258,6 +258,8 @@ function prepMesh(o) {
   const lk = lookFor(m);
   o.material = new THREE.MeshPhysicalMaterial({ color: lk.color, roughness: lk.rough, metalness: 0.0, clearcoat: lk.coat, clearcoatRoughness: 0.35,
     side: THREE.DoubleSide, clippingPlanes: clip.axis === 'none' ? [] : [clipPlane] });
+  // Insertions musculaires : surfaces collées à l'os (même profondeur) → décalage de profondeur pour qu'elles passent devant sans clignoter.
+  if (m.layer === 'insertions') Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   o.userData.id = id; o.userData.base = lk.color.clone(); o.userData.op = lk.op;
   return id;
 }
