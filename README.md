@@ -15,12 +15,13 @@ Fonctionnalités :
 | Façon | Comment |
 |---|---|
 | **En ligne (GitHub Pages)** | Settings → Pages → *Deploy from a branch* → `main` / `/docs`. L'atlas est alors servi à `https://<utilisateur>.github.io/atlas-anatomique-3d/` (le dépôt doit être public sur un compte gratuit). |
-| **Hors ligne, Mac / PC** | Télécharger `Atlas-anatomique-3D-Mac.zip` dans les *Releases*, décompresser, puis double-cliquer sur le fichier `.html`. |
+| **Hors ligne, Mac / PC** | Télécharger [`telechargement/Atlas-anatomique-3D-Mac.zip`](telechargement/Atlas-anatomique-3D-Mac.zip) (bouton *Download raw file*), décompresser, puis double-cliquer sur le fichier `.html`. |
 | **En local** | `cd docs && python3 -m http.server 8000`, puis ouvrir http://localhost:8000 |
 
 ## Organisation du dépôt
 
 ```
+telechargement/  Version hors ligne (zip, un seul fichier HTML)
 docs/      Application prête à servir : index.html, app.js (bundle), meta.json, définitions, models/*.glb
 src/       Source de la visionneuse (main.js : Three.js, OrbitControls, GLTFLoader + meshopt, three-mesh-bvh)
 build/     Pipeline de données (Python)
