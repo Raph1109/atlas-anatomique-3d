@@ -176,6 +176,7 @@ const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 1.0, 0);
 controls.enableDamping = true;
 controls.minDistance = 0.05;
+controls.zoomSpeed = 1.5; // molette / pavé tactile 1,5 × plus rapide (défaut 1)
 scene.add(new THREE.HemisphereLight(0xffffff, 0x404858, 0.75));
 const key = new THREE.DirectionalLight(0xfff6ec, 1.7); key.position.set(1, 2, 3); camera.add(key); scene.add(camera);
 const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-2, -1, -1); camera.add(fill);
