@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 
@@ -50,20 +51,89 @@ for (const [key, label, group, on] of LAYERS) L[key] = { key, label, group, visi
 
 let META = [], DEFS = null;
 // Couleurs « d'atlas » par couche (conventions : artères rouges, veines bleues, nerfs jaunes, lymphe verte)
-const PAL = { peau: '#e0b89a', squelette: '#e9e1cd', articulations: '#d8cfb2', muscles: '#b04a40', fascias: '#ddd6c8', insertions: '#c23b2c',
+const PAL = { peau: '#e0b89a', squelette: '#ddcfae', articulations: '#d8cfb2', muscles: '#b04a40', fascias: '#ddd6c8', insertions: '#c23b2c',
   coeur: '#b2413a', arteres: '#cc2f2b', veines: '#3b5fb3', lymphatique: '#57a65a', snc: '#e3c7a6', nerfs: '#f0cf3c', sens: '#d6996b',
   digestif: '#c98170', respiratoire: '#dc8f9a', urinaire: '#b9865a', genital: '#c98aa2', endocrine: '#8e6bb8', cavites: '#cfc3b5' };
-function colorFor(m) {
+// Rendu « planche d'atlas » réaliste : couleur, transparence, rugosité et vernis (organes humides) par structure.
+// [motif sur le nom anglais, couleur, options] ; le premier motif qui correspond l'emporte.
+const LOOKS = [
+  // Œil
+  [/^cornea/, '#dfeaf0', { op: 0.16, rough: 0.04, coat: 1 }],
+  [/anterior chamber|posterior chamber/, '#d6e6ee', { op: 0.05, rough: 0.05 }],
+  [/(anterior|posterior) segment of eyeball/, '#e6eef0', { op: 0.04, rough: 0.1 }],
+  [/^lens$/, '#eadba8', { op: 0.42, rough: 0.08, coat: 1 }],
+  [/vitreous/, '#e4ece6', { op: 0.1, rough: 0.05 }],
+  [/^iris/, '#6a4a2c', { rough: 0.75 }],
+  [/^sclera/, '#f2ede4', { rough: 0.38, coat: 0.6 }],
+  [/^retina/, '#b44a36', { rough: 0.6 }],
+  [/zonular/, '#ece5d2', { op: 0.55 }],
+  [/suspensory ligament of eyeball/, '#e6ddca', { op: 0.6 }],
+  [/lacrimal gland/, '#d6a38c', { coat: 0.4 }],
+  [/lacrimal|nasolacrimal/, '#e2bea7', { coat: 0.3 }],
+  // Oreille
+  [/tympanic membrane/, '#e8d3c2', { op: 0.6, rough: 0.2, coat: 0.6 }],
+  [/^(malleus|incus|stapes)$/, '#eee5cf', { rough: 0.55 }],
+  [/^cochlea$/, '#bfa6cb', { rough: 0.45 }],
+  [/^vestibule$/, '#c9b1cf', { rough: 0.45 }],
+  [/auditory tube/, '#d99d90', { coat: 0.4 }],
+  [/auricle|helix|tragus|concha|cymba/, '#e9bda4', { rough: 0.55 }],
+  // Cœur
+  [/leaflet|cusp|chordae/, '#efe4cb', { rough: 0.45, coat: 0.3 }],
+  [/papillary muscle/, '#a9443b', { coat: 0.3 }],
+  [/^(left|right) (atrium|ventricle)/, '#9b3a32', { rough: 0.5, coat: 0.45 }],
+  // Digestif
+  [/liver/, '#7f3427', { rough: 0.45, coat: 0.6 }],
+  [/gallbladder/, '#5c7a3c', { rough: 0.35, coat: 0.7 }],
+  [/bile duct|cystic duct|hepatic duct/, '#8f9c4c', { coat: 0.5 }],
+  [/pancreatic duct/, '#cda758', { coat: 0.4 }],
+  [/pancrea/, '#e0b07a', { rough: 0.6, coat: 0.3 }],
+  [/mucosa of stomach/, '#c46e60', { coat: 0.7 }],
+  [/stomach/, '#c77d6a', { rough: 0.45, coat: 0.6 }],
+  [/oesophagus|esophagus/, '#bd6e5f', { coat: 0.5 }],
+  [/duodenum|jejunum|ileum/, '#c98473', { rough: 0.45, coat: 0.6 }],
+  [/taenia/, '#ead9c0', { coat: 0.4 }],
+  [/colon|caecum|cecum|rectum|appendix/, '#b97d64', { rough: 0.45, coat: 0.55 }],
+  [/^tongue/, '#c45f58', { rough: 0.6, coat: 0.5 }],
+  [/gingiva/, '#d98a85', { coat: 0.5 }],
+  [/parotid duct|submandibular duct/, '#e9d1a2', { coat: 0.3 }],
+  [/parotid|submandibular gland|sublingual gland/, '#dfb48d', { rough: 0.65 }],
+  [/palate|uvula|pharynx/, '#d4857a', { coat: 0.5 }],
+  // Urinaire et génital
+  [/^kidney/, '#8c3a2e', { rough: 0.4, coat: 0.6 }],
+  [/renal pelvis|calyx|calices/, '#e4c49a', { coat: 0.4 }],
+  [/ureter/, '#dfc097', { coat: 0.4 }],
+  [/urinary bladder/, '#d9a68c', { rough: 0.45, coat: 0.5 }],
+  [/urethra/, '#d99b8b', { coat: 0.4 }],
+  [/^testis/, '#ddd8d6', { rough: 0.35, coat: 0.6 }],
+  [/epididymis/, '#c98c7c', { coat: 0.4 }],
+  [/ductus deferens|ejaculatory duct/, '#e6d4b6', { coat: 0.3 }],
+  [/seminal gland|seminal vesicle/, '#d8b38a', { coat: 0.4 }],
+  [/prostate/, '#c78f70', { coat: 0.4 }],
+  [/corpus cavernosum/, '#bf7774', { coat: 0.3 }],
+  [/corpus spongiosum|glans/, '#d2908a', { coat: 0.4 }],
+  // Respiratoire
+  [/lobe of (left|right) lung|^(left|right) lung/, '#d98f94', { rough: 0.55, coat: 0.35 }],
+  [/bronch|trachea/, '#e7dcc8', { rough: 0.5, coat: 0.3 }],
+  [/epiglottis/, '#e8d7a2', { coat: 0.3 }],
+  [/thyroid cartilage|cricoid|arytenoid|corniculate|cuneiform cartilage|septal cartilage|alar cartilage|nasal cartilage/, '#cddfe3', { rough: 0.4, coat: 0.3 }],
+  [/mucosa of nasal/, '#d98f88', { coat: 0.5 }],
+];
+const WET = new Set(['coeur', 'digestif', 'respiratoire', 'urinaire', 'genital', 'endocrine', 'sens', 'cavites']);
+function lookFor(m) {
   const n = m.en.toLowerCase();
-  let hex = PAL[m.layer] || '#bbbbbb';
-  if (/tendon|aponeuros|retinacul/.test(n)) hex = '#e6dcc4';
+  let hex = PAL[m.layer] || '#bbbbbb', o = {};
+  const hit = LOOKS.find(([re]) => re.test(n));
+  if (hit) { hex = hit[1]; o = hit[2]; }
+  else if (/tendon|aponeuros|retinacul/.test(n)) hex = '#e6dcc4';
   else if (/cartilag|meniscus|disc\b|disk/.test(n)) hex = '#a8c9d3';
   else if (/white matter/.test(n)) hex = '#f1ede4';
   else if (/vein|venous|sinus/.test(n) && m.layer !== 'arteres') hex = '#3b5fb3';
   else if (/lymph node|node\b/.test(n) && m.layer === 'lymphatique') hex = '#7cc47a';
-  // légère variation par structure pour distinguer deux voisines de même couche
+  // légère variation par structure pour distinguer deux voisines de même couleur
   const h = ((m.id * 2654435761) >>> 0) / 4294967296;
-  return new THREE.Color(hex).offsetHSL(0, 0, (h - 0.5) * 0.09);
+  const color = new THREE.Color(hex).offsetHSL(0, 0, (h - 0.5) * (hit ? 0.05 : 0.09));
+  const wet = WET.has(m.layer) || ['arteres', 'veines'].includes(m.layer);
+  return { color, op: o.op ?? 1, rough: o.rough ?? (m.layer === 'squelette' ? 0.68 : wet ? 0.5 : 0.62), coat: o.coat ?? (wet ? 0.3 : 0) };
 }
 const bodyMeshes = new Map();
 let meshById = bodyMeshes; // structures actives : corps entier, ou onglet focus
@@ -75,15 +145,19 @@ const canvas = $('#c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.localClippingEnabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 const scene = new THREE.Scene();
+// Éclairage d'ambiance « studio » (reflets doux sur les surfaces humides) + lumières attachées à la caméra
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.3;
 const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
 camera.position.set(0, 1.1, 3.4);
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 1.0, 0);
 controls.enableDamping = true;
 controls.minDistance = 0.05;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x404858, 1.6));
-const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(1, 2, 3); camera.add(key); scene.add(camera);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x404858, 0.75));
+const key = new THREE.DirectionalLight(0xfff6ec, 1.7); key.position.set(1, 2, 3); camera.add(key); scene.add(camera);
 const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-2, -1, -1); camera.add(fill);
 // Blender est en Z vers le haut, Three.js en Y vers le haut : on fait pivoter la racine de -90° autour de X.
 const body = new THREE.Group(); body.rotation.x = -Math.PI / 2; scene.add(body);
@@ -142,9 +216,10 @@ function prepMesh(o) {
   const id = +o.name.slice(1); const m = META[id];
   o.geometry.computeVertexNormals();
   o.geometry.computeBoundsTree();
-  const c = colorFor(m);
-  o.material = new THREE.MeshStandardMaterial({ color: c, roughness: 0.62, metalness: 0.0, side: THREE.DoubleSide, clippingPlanes: clip.axis === 'none' ? [] : [clipPlane] });
-  o.userData.id = id; o.userData.base = c.clone();
+  const lk = lookFor(m);
+  o.material = new THREE.MeshPhysicalMaterial({ color: lk.color, roughness: lk.rough, metalness: 0.0, clearcoat: lk.coat, clearcoatRoughness: 0.35,
+    side: THREE.DoubleSide, clippingPlanes: clip.axis === 'none' ? [] : [clipPlane] });
+  o.userData.id = id; o.userData.base = lk.color.clone(); o.userData.op = lk.op;
   return id;
 }
 // Charge un .glb (en ligne ou intégré dans la version hors ligne)
@@ -183,9 +258,9 @@ function setStatus(t) { status.textContent = t; status.hidden = !t; }
 function styleMesh(o, ly) {
   const id = o.userData.id;
   o.visible = !hidden.has(id) && (!isolated || isolated.has(id)) && (!focusTab || ly.visible);
-  const op = ly.opacity;
+  const op = ly.opacity * (o.userData.op ?? 1);
   o.material.transparent = op < 1; o.material.opacity = op; o.material.depthWrite = op >= 0.99;
-  o.renderOrder = op < 1 ? 1 : 0;
+  o.renderOrder = op < 1 ? (o.userData.op < 1 ? 2 : 1) : 0;
 }
 function applyLayer(k) {
   const ly = L[k];
@@ -219,10 +294,10 @@ $('#layers').addEventListener('input', (e) => {
   const k = e.target.dataset.op; if (!k) return;
   L[k].opacity = +e.target.value; applyLayer(k);
 });
-$('#presets').innerHTML = Object.keys(PRESETS).map((p) => `<button data-p="${p}">${p}</button>`).join('') + '<button data-p="*">Tout</button>';
+$('#presets').innerHTML = Object.keys(PRESETS).map((p) => `<button data-p="${p}">${p}</button>`).join('') + '<button data-p="*">Tout</button><button data-p="0">Rien</button>';
 $('#presets').addEventListener('click', (e) => {
   const p = e.target.dataset.p; if (!p) return;
-  const on = p === '*' ? Object.keys(L).filter((k) => k !== 'insertions') : PRESETS[p];
+  const on = p === '*' ? Object.keys(L).filter((k) => k !== 'insertions') : p === '0' ? [] : PRESETS[p];
   for (const k in L) { L[k].visible = on.includes(k); L[k].opacity = 1; if (L[k].visible) loadLayer(k); }
   applyAll(); renderLayers(); scheduleFrame();
 });
@@ -345,7 +420,7 @@ $('#reset').onclick = () => { if (isolated) isolated = null; else hidden.clear()
 
 // Animation douce de la caméra vers une structure
 let anim = null;
-function fitBox(box, margin = 1.08) {
+function fitBox(box, margin = 1.08, view = null) {
   if (box.isEmpty()) return;
   const c = box.getCenter(new THREE.Vector3());
   const r = Math.max(box.getSize(new THREE.Vector3()).length() * 0.5, 0.02);
@@ -353,7 +428,7 @@ function fitBox(box, margin = 1.08) {
   const vf = (camera.fov * Math.PI) / 180;
   const hf = 2 * Math.atan(Math.tan(vf / 2) * (free.w / free.h));
   const dist = (r / Math.sin(Math.min(vf, hf) / 2)) * margin;
-  const dir = camera.position.clone().sub(controls.target).normalize();
+  const dir = view ? new THREE.Vector3(...view).normalize() : camera.position.clone().sub(controls.target).normalize();
   anim = { t0: performance.now(), fromT: controls.target.clone(), toT: c, fromP: camera.position.clone(), toP: c.clone().add(dir.multiplyScalar(dist)) };
 }
 function focus(id) {
@@ -361,14 +436,14 @@ function focus(id) {
   fitBox(new THREE.Box3().setFromObject(o), 1.25);
 }
 // Recadre tout ce qui est visible ; le centre de la boîte devient aussi le pivot de rotation
-function frameVisible() {
+function frameVisible(view = null) {
   const box = new THREE.Box3();
   for (const o of meshById.values()) {
     if (!o.visible || !o.parent.visible) continue;
     if (!o.userData.box) o.userData.box = new THREE.Box3().setFromObject(o);
     box.union(o.userData.box);
   }
-  fitBox(box);
+  fitBox(box, 1.08, view);
 }
 let autoFrame = true, frameT = 0;
 try { autoFrame = localStorage.getItem('atlas-autoframe') !== '0'; } catch {}
@@ -381,7 +456,11 @@ $('#frameBtn').onclick = () => frameVisible();
 // Chaque onglet charge son propre modèle (lissage d'origine de Z-Anatomy, 3 à 6 fois plus de triangles).
 const TABS = [['corps', 'Corps entier'], ['coeur', 'Cœur'], ['encephale', 'Encéphale'], ['oeil', 'Œil'], ['oreille', 'Oreille'],
   ['respiratoire', 'Respiratoire'], ['digestif', 'Digestif'], ['urogenital', 'Urinaire et génital'], ['main', 'Main'], ['pied', 'Pied']];
-const focusG = new THREE.Group(); focusG.rotation.x = -Math.PI / 2; scene.add(focusG);
+const focusG = new THREE.Group(); scene.add(focusG);
+// Orientation propre à chaque onglet (en plus du passage Z-haut → Y-haut) et direction de vue par défaut.
+// Main : rotation de +90° autour de X → paume vers le bas, doigts vers l'avant, comme posée sur une table.
+const TAB_ROT = { main: Math.PI / 2 };
+const TAB_VIEW = { corps: [0, 0.08, 1], main: [0, 1, 0.3], pied: [0.35, 0.6, 0.7], oreille: [-1, 0.12, 0.2], encephale: [-0.55, 0.3, 0.8], coeur: [0, 0.08, 1] };
 const F = {}; // onglet -> { root, map, layers, loading }
 let focusTab = null, savedLayers = null;
 function loadTab(k) {
@@ -390,8 +469,12 @@ function loadTab(k) {
   const label = TABS.find((t) => t[0] === k)[1] + ' (haute résolution)';
   F[k] = { map: new Map(), layers: new Set(), root: null };
   F[k].loading = new Promise((res, rej) => fetchGLB('hd_' + k, label, (g) => {
-    g.scene.traverse((o) => { if (!o.isMesh) return; const id = prepMesh(o); F[k].map.set(id, o); F[k].layers.add(META[id].layer); });
-    focusG.add(g.scene); focusG.updateMatrixWorld(true); F[k].root = g.scene; F[k].loading = null; setStatus(''); res(F[k]);
+    g.scene.traverse((o) => {
+      if (!o.isMesh) return; const id = prepMesh(o); F[k].map.set(id, o); F[k].layers.add(META[id].layer);
+      if (k === 'oreille' && META[id].layer === 'peau') o.userData.op = 0.4; // pavillon translucide : on voit l'oreille moyenne et interne
+    });
+    const holder = new THREE.Group(); holder.rotation.x = -Math.PI / 2 + (TAB_ROT[k] || 0); holder.add(g.scene);
+    focusG.add(holder); focusG.updateMatrixWorld(true); F[k].root = holder; F[k].loading = null; setStatus(''); res(F[k]);
   }, (err) => { F[k] = null; setStatus(`Échec du chargement : ${label}`); rej(err); }));
   return F[k].loading;
 }
@@ -420,7 +503,7 @@ async function setTab(k) {
   }
   try { history.replaceState(null, '', k === 'corps' ? location.pathname + location.search : '#' + k); } catch {}
   updateClip(); applyAll(); renderLayers(); renderTabs();
-  if (autoFrame) frameVisible(); else scheduleFrame();
+  frameVisible(TAB_VIEW[k] || [0, 0.08, 1]);
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
 renderTabs();

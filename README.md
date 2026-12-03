@@ -9,7 +9,8 @@ Fonctionnalités :
 - Couches à afficher ou masquer, préréglages, isolement et masquage d'une structure.
 - Recadrage automatique de la caméra sur ce qui est visible (touche **R** ou bouton « Recadrer »).
 - Coupes (plans de section) et recherche par nom.
-- **Onglets par système en haute résolution** : Cœur, Encéphale, Œil, Oreille, Respiratoire, Digestif, Urinaire et génital, Main, Pied. Chaque onglet charge un modèle de ce système seul, avec le lissage d'origine de Z-Anatomy (3 à 6 fois plus de triangles que la vue du corps entier). Lien direct possible : `index.html#coeur`.
+- **Onglets par système en haute résolution** : Cœur, Encéphale, Œil, Oreille, Respiratoire, Digestif, Urinaire et génital, Main, Pied. Chaque onglet charge un modèle de ce système seul, avec le lissage d'origine de Z-Anatomy (3 à 6 fois plus de triangles que la vue du corps entier). Lien direct possible : `index.html#coeur`. La main est présentée posée sur une table (paume vers le bas).
+- Rendu réaliste : éclairage studio, surfaces humides vernies, couleurs propres à chaque organe ; cornée, chambre antérieure et corps vitré transparents pour voir l'iris et la pupille.
 
 ## Utiliser l'atlas
 
@@ -58,7 +59,7 @@ tools/     package.json pour esbuild, gltfpack, three
 
 - La vue du corps entier est simplifiée (≈3,5 M de triangles) pour rester fluide ; les onglets montrent les modèles complets. L'onglet Encéphale est plafonné à ≈1,9 M de triangles.
 - Main, pied, œil et oreille : côté droit seulement.
-- C'est un modèle masculin unique. Les variations anatomiques ne sont pas représentées.
+- C'est un modèle masculin unique : Z-Anatomy et BodyParts3D ne contiennent pas d'anatomie féminine (les dossiers « Female genital system » du fichier source sont vides). Les variations anatomiques ne sont pas représentées.
 - Outil d'étude, pas une référence clinique.
 
 ## Licences et crédits
