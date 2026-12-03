@@ -62,7 +62,7 @@ T['respiratoire']+=RX(r'lingular (artery|vein)|^lingular vein|vein of (left|righ
 opt=EN('Pleura','Hyoid bone','Lateral crico-arytenoid muscle','Posterior crico-arytenoid muscle','External part of thyro-arytenoid muscle','Thyro-epiglottic part of thyro-arytenoid muscle',
        'Oblique part of cricothyroid muscle','Straight part of cricothyroid muscle','Transverse arytenoid muscle','Ary-epiglottic part of oblique arytenoid muscle',
        'Lateral thyrohyoid ligament','Median thyrohyoid ligament','Median cricothyroid ligament')
-opt=[i for i in opt if W[i]['layer']!='insertions']; T['respiratoire']+=opt; OPT['respiratoire']=sorted(set(opt))
+opt=[i for i in opt if W[i]['layer']!='insertions']; T['respiratoire']+=opt; OPT['respiratoire']=EN('Pleura')  # seule la plèvre est optionnelle
 # Digestif
 T['digestif']+=RX(r'incisor|canine$|premolar|molar tooth',('squelette',))+EN('Superior pharyngeal constrictor','Middle pharyngeal constrictor','Inferior pharyngeal constrictor',
     'Palatine tonsil','Hepatic veins','Greater omentum','Lesser omentum','Mesocolon','Marginal artery')  # artère marginale du côlon (Drummond)+[i for i in EN('External anal sphincter') if W[i]['layer']=='muscles']

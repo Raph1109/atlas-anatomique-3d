@@ -261,9 +261,21 @@ const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const status = $('#status');
 function prepMesh(o) {
   const id = +o.name.slice(1); const m = META[id];
-  // Les structures « miroir » de Z-Anatomy (côté droit, échelle -1) ont leurs triangles à l'envers une fois la transformation
-  // appliquée : on rétablit l'ordre pour que l'extérieur soit bien la face avant (indispensable à l'affichage des coupes).
-  if (m.flip && !o.geometry.userData.flipped) { const ix = o.geometry.index.array; for (let k = 0; k < ix.length; k += 3) { const t = ix[k + 1]; ix[k + 1] = ix[k + 2]; ix[k + 2] = t; } o.geometry.index.needsUpdate = true; o.geometry.userData.flipped = true; }
+  // Orientation des triangles : l'extérieur doit être la face avant (indispensable aux coupes). Les objets « miroir » de
+  // Z-Anatomy (et quelques autres) ont leurs triangles à l'envers : on le détecte par le volume signé autour du centre
+  // (négatif = normales vers l'intérieur) et on remet à l'endroit.
+  if (!o.geometry.userData.oriented) {
+    const P = o.geometry.attributes.position.array, ix = o.geometry.index.array; let cx = 0, cy = 0, cz = 0; const n = P.length / 3;
+    for (let k = 0; k < P.length; k += 3) { cx += P[k]; cy += P[k + 1]; cz += P[k + 2]; } cx /= n; cy /= n; cz /= n;
+    let vol = 0;
+    for (let k = 0; k < ix.length; k += 3) {
+      const a = ix[k] * 3, b = ix[k + 1] * 3, c = ix[k + 2] * 3;
+      const ax = P[a] - cx, ay = P[a + 1] - cy, az = P[a + 2] - cz, bx = P[b] - cx, by = P[b + 1] - cy, bz = P[b + 2] - cz, qx = P[c] - cx, qy = P[c + 1] - cy, qz = P[c + 2] - cz;
+      vol += ax * (by * qz - bz * qy) - ay * (bx * qz - bz * qx) + az * (bx * qy - by * qx);
+    }
+    if (vol < 0) { for (let k = 0; k < ix.length; k += 3) { const t = ix[k + 1]; ix[k + 1] = ix[k + 2]; ix[k + 2] = t; } o.geometry.index.needsUpdate = true; }
+    o.geometry.userData.oriented = true;
+  }
   o.geometry.computeVertexNormals();
   o.geometry.computeBoundsTree();
   const lk = lookFor(m);
@@ -279,13 +291,13 @@ function prepMesh(o) {
   o.material.onBeforeCompile = (sh) => {
     sh.vertexShader = 'varying vec3 vCutPos;\n' + sh.vertexShader.replace('#include <project_vertex>',
       `#include <project_vertex>\n  mvPosition.xyz -= normalize(mvPosition.xyz) * ${(0.0005 * z).toFixed(4)};\n  gl_Position = projectionMatrix * mvPosition;\n  vCutPos = mvPosition.xyz;`);
-    // Coupe : l'intérieur des structures (faces arrière) est repoussé de 3 mm derrière et assombri. Ainsi, dans la tranche,
-    // chaque surface extérieure gagne sur les intérieurs voisins au lieu de clignoter, et on lit la coupe comme sur une planche.
+    // Coupe : l'intérieur des structures (faces arrière) est repoussé de 1,5 mm : dans la tranche, chaque surface extérieure
+    // gagne sur les intérieurs voisins au lieu de clignoter (sans assombrir, pour garder l'intérieur des cavités lisible).
     sh.fragmentShader = 'varying vec3 vCutPos;\nuniform mat4 projectionMatrix;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
       `#include <dithering_fragment>
   #ifdef CUT
-  if (!gl_FrontFacing) { vec3 q = vCutPos * (1.0 + 0.003 / length(vCutPos)); vec4 c = projectionMatrix * vec4(q, 1.0);
-    gl_FragDepth = 0.5 * c.z / c.w + 0.5; gl_FragColor.rgb *= 0.62; } else gl_FragDepth = gl_FragCoord.z;
+  if (!gl_FrontFacing) { vec3 q = vCutPos * (1.0 + 0.0015 / length(vCutPos)); vec4 c = projectionMatrix * vec4(q, 1.0);
+    gl_FragDepth = 0.5 * c.z / c.w + 0.5; } else gl_FragDepth = gl_FragCoord.z;
   #endif`);
   };
   o.material.customProgramCacheKey = () => 'z' + z;
@@ -372,7 +384,8 @@ const VIEW_LABELS = {
   digestif: [['oral', 'Cavité orale et pharynx'], ['tube', 'Tube digestif et glandes annexes']],
   encephale: [['intra', 'Contenu intracrânien'], ['face', 'Vaisseaux et nerfs de la face']],
 };
-const OPT_LABEL = { respiratoire: 'Larynx et plèvre détaillés' };
+const OPT_LABEL = { respiratoire: 'Afficher la plèvre' };
+const DEFAULT_VIEW = { encephale: 'intra' };
 let TV = { views: {}, opt: {} }, tview = '*', optOn = false, viewSet = null, optSet = null;
 function viewHidden(id) { return !!focusTab && ((viewSet && !viewSet.has(id)) || (optSet && !optOn && optSet.has(id))); }
 function renderViews() {
@@ -385,7 +398,10 @@ function setView(k) {
   tview = k; const g = TV.views[focusTab]?.[k]; viewSet = k !== '*' && g ? new Set(g) : null;
   applyAll(); renderViews(); frameVisible();
 }
-function resetViews() { tview = '*'; optOn = false; viewSet = null; const o = TV.opt[focusTab]; optSet = o ? new Set(o) : null; renderViews(); }
+function resetViews() {
+  tview = DEFAULT_VIEW[focusTab] || '*'; optOn = false; const g = TV.views[focusTab]?.[tview]; viewSet = tview !== '*' && g ? new Set(g) : null;
+  const o = TV.opt[focusTab]; optSet = o ? new Set(o) : null; renderViews();
+}
 $('#tviews').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (b) setView(b.dataset.v); });
 $('#tviews').addEventListener('change', (e) => { optOn = e.target.checked; applyAll(); });
 $('#presets').innerHTML = Object.keys(PRESETS).map((p) => `<button data-p="${p}">${p}</button>`).join('') + '<button data-p="*">Tout</button><button data-p="0">Rien</button>';
