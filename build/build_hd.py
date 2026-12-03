@@ -3,6 +3,7 @@ import json,sys,os,struct,numpy as np,fast_simplification as fs
 HD,TABS,OUT=sys.argv[1],sys.argv[2],sys.argv[3]
 BUDGET=int(os.environ.get('BUDGET','1800000'))
 T=json.load(open(TABS)); os.makedirs(OUT,exist_ok=True)
+CLIP=json.load(open(os.path.join(os.path.dirname(TABS),'tabs_extra.json')))['clip']
 sys.path.insert(0,os.path.dirname(__file__)); from holes import HOLES,fill
 NAMES=[m['name'] for m in json.load(open(os.path.join(HD,'..','dump','meta.json')))]
 def write_glb(path,items):
@@ -30,6 +31,11 @@ for k,ids in T.items():
     for i in ids:
         d=np.load(f'{HD}/{i}.npz'); v,t=d['v'],d['t']
         if NAMES[i] in HOLES: v,t,ok=fill(v,t,HOLES[NAMES[i]]); print(' ',NAMES[i],'bouché' if ok else 'PAS TROUVÉ')
+        c=CLIP.get(f'{i}:{k}') or CLIP.get(str(i))
+        if c:  # structure trop longue : on ne garde que les triangles dont le centre est dans la boîte de l'onglet
+            a_,b_=np.array(c[0]),np.array(c[1]); g=v[t].mean(1); keep=np.all((g>=a_)&(g<=b_),1)
+            t=t[keep]; u,inv=np.unique(t.ravel(),return_inverse=True); v=v[u]; t=inv.reshape(-1,3)
+            if len(t)==0: continue
         items.append([i,v,t])
     tot=sum(len(t) for _,_,t in items)
     if tot>BUDGET:  # on ne réduit que les plus gros maillages

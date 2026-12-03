@@ -14,7 +14,7 @@ def inside(i,bx,full=False):
     c=ctr(i); return bool(np.all(c>=a) and np.all(c<=b))
 P=lambda m:' / '.join(m['path']); N=lambda m:m['en'].lower()
 VASC={'arteres','veines','nerfs'}
-def sel(f): return [m['id'] for m in W if f(m)]
+def sel(f): return [m['id'] for m in W if not m.get('tab') and f(m)]
 T={}
 # Cœur : couche cœur + vaisseaux/nerfs dont le centre est dans la boîte du cœur élargie
 heart=sel(lambda m:m['layer']=='coeur'); hb=box(heart,0.35)
@@ -46,6 +46,65 @@ def limb(word):
     return sel(lambda m:m['layer'] in ('squelette','articulations','muscles','fascias','arteres','veines','nerfs','peau_') and (m['side'] in ('r','')) and inside(m['id'],lb))
 T['main']=limb(r'^(?!.*foot).*(phalanx of .*hand|metacarpal|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate)')
 T['pied']=limb(r'(phalanx of .*foot|metatarsal|^talus|calcaneus|navicular bone$|cuboid|cuneiform)')
+
+# ---------- Révision (validée par l'utilisateur) ----------
+EN=lambda *names:[m['id'] for m in W if not m.get('tab') and m['en'] in names]
+RX=lambda rx,layers=None:[m['id'] for m in W if not m.get('tab') and re.search(rx,m['en'],re.I) and (layers is None or m['layer'] in layers)]
+CLIP={}; VIEWS={}; OPT={}
+def vin(i,bx):  # fraction des sommets dans la boîte
+    v=np.load(f"{DUMP}/{i}.npz")['v']; a,b=bx; return float(np.mean(np.all((v>=a)&(v<=b),1)))
+# Cœur : retirer l'artère qui flotte ; ajouter arc aortique, VCI thoracique, artère marginale
+T['coeur']=[i for i in T['coeur'] if W[i]['en']!='Medial basal segmental artery of right lung']+EN('Aortic arch','Inferior vena cava (thoracic part)')
+# Respiratoire
+T['respiratoire']+=EN('Inferior nasal concha bone','Sinus of frontal bone','Sinus of sphenoid bone','Superior tracheobronchial nodes','Inferior tracheobronchial nodes')
+T['respiratoire']+=[i for i in EN('Diaphragm') if W[i]['layer']=='muscles']
+T['respiratoire']+=RX(r'lingular (artery|vein)|^lingular vein|vein of (left|right) lung',('arteres','veines'))
+opt=EN('Pleura','Hyoid bone','Lateral crico-arytenoid muscle','Posterior crico-arytenoid muscle','External part of thyro-arytenoid muscle','Thyro-epiglottic part of thyro-arytenoid muscle',
+       'Oblique part of cricothyroid muscle','Straight part of cricothyroid muscle','Transverse arytenoid muscle','Ary-epiglottic part of oblique arytenoid muscle',
+       'Lateral thyrohyoid ligament','Median thyrohyoid ligament','Median cricothyroid ligament')
+opt=[i for i in opt if W[i]['layer']!='insertions']; T['respiratoire']+=opt; OPT['respiratoire']=sorted(set(opt))
+# Digestif
+T['digestif']+=RX(r'incisor|canine$|premolar|molar tooth',('squelette',))+EN('Superior pharyngeal constrictor','Middle pharyngeal constrictor','Inferior pharyngeal constrictor',
+    'Palatine tonsil','Hepatic veins','Greater omentum','Lesser omentum','Mesocolon','Marginal artery')  # artère marginale du côlon (Drummond)+[i for i in EN('External anal sphincter') if W[i]['layer']=='muscles']
+# Encéphale : hypothalamus, hypophyse, VII, IX, XII ; X et XI coupés à la limite de l'onglet
+T['encephale']+=EN('Hypothalamus','Adenohypophysis','Neurohypophysis','Facial nerve (VII)','Glossopharyngeal nerve (IX)','Hypoglossal nerve (XII)','Vagus nerve (X)','Accessory nerve (XI)')
+ebx=box(T['encephale'],0.0)
+# Hypothalamus : quelques sommets parasites ~45 cm plus bas dans la source → on le coupe à sa boîte robuste (centiles 1–99)
+for i in EN('Hypothalamus'):
+    v=np.load(f"{DUMP}/{i}.npz")['v']; lo,hi=np.percentile(v,1,0)-0.01,np.percentile(v,99,0)+0.01
+    CLIP[str(i)]=[lo.tolist(),hi.tolist()]; BB[i]=(lo,hi)
+snc_bx=box([i for i in T['encephale'] if W[i]['layer']=='snc'],0.03)
+for i in EN('Vagus nerve (X)','Accessory nerve (XI)','Glossopharyngeal nerve (IX)','Hypoglossal nerve (XII)'):
+    CLIP[str(i)]=[x.tolist() for x in snc_bx]
+for i in EN('Facial nerve (VII)'): CLIP[str(i)]=[x.tolist() for x in box(core,0.08)]  # VII : ses branches faciales vont dans la vue « face »   # nerfs crâniens bas : seulement leur trajet dans la boîte de l'encéphale
+# Œil (droit) : tarses, nerf abducens
+T['oeil']+=[i for i in EN('Superior tarsus','Inferior tarsus','Abducens nerve (VI)') if R(W[i])]
+# Urinaire et génital : aorte abdominale, VCI abdominale, artères surrénales
+T['urogenital']+=EN('Abdominal aorta','Inferior vena cava (abdominal part)')+[i for i in RX(r'suprarenal artery',('arteres',))]
+# Main et pied : structures longues qui entrent dans la région → incluses, coupées à la boîte
+for k,word in (('main',r'^(?!.*foot).*(phalanx of .*hand|metacarpal|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate)'),('pied',r'(phalanx of .*foot|metatarsal|^talus|calcaneus|navicular bone$|cuboid|cuneiform)')):
+    bones=sel(lambda m,word=word:m['layer']=='squelette' and m['side']=='r' and re.search(word,N(m))); lb=box(bones,0.06)
+    have=set(T[k])
+    for m in W:
+        if m.get('tab') or m['id'] in have or m['side'] not in ('r','') or m['layer'] not in ('muscles','fascias','arteres','veines','nerfs'): continue
+        a,b=BB[m['id']]
+        if np.any(b<lb[0]) or np.any(a>lb[1]): continue
+        f=vin(m['id'],lb)
+        if f>=0.03: T[k].append(m['id']); CLIP[str(m['id'])+':'+k]=[x.tolist() for x in lb]
+# Vues par onglet
+zc=lambda i:ctr(i)[2]
+crico=[i for i in EN('Cricoid cartilage')]; zcr=min(BB[i][0][2] for i in crico)
+VIEWS['respiratoire']={'sup':[i for i in T['respiratoire'] if zc(i)>zcr],'inf':[i for i in T['respiratoire'] if zc(i)<=zcr or W[i]['en'] in ('Pleura','Diaphragm')]}
+VIEWS['digestif']={'oral':[i for i in T['digestif'] if zc(i)>zcr],'tube':[i for i in T['digestif'] if zc(i)<=zcr]}
+ca,cb=box([i for i in T['encephale'] if W[i]['layer']=='snc'],0.02)
+intra=lambda i:bool(np.all(ctr(i)>=ca) and np.all(ctr(i)<=cb)) and not re.search(r'ophthalmic|ciliary|retinal|lacrimal|ethmoidal|supra-?orbital|supratrochlear|^angular (artery|vein)|labial|facial|buccal|palatine|alveolar|infra-orbital|nasal|septal|temporal (artery|veins)|superficial temporal|deep temporal|maxillary|mandibular|chorda|pterygoid|^occipital (artery|vein)|auricular|retromandibular|lingual',N(W[i]))
+
+FACE_N=r'trigeminal nerve \(v\)|facial nerve \(vii\)'
+VIEWS['encephale']={'intra':[i for i in T['encephale'] if (W[i]['layer']=='snc' or intra(i) or str(i) in CLIP) and not re.search(FACE_N,N(W[i]))],'face':[]}
+VIEWS['encephale']['face']=[i for i in T['encephale'] if i not in set(VIEWS['encephale']['intra'])]
+json.dump(dict(clip=CLIP,views={k:{g:sorted(set(v)) for g,v in d.items()} for k,d in VIEWS.items()},opt=OPT),open(f'{WEB}/../build/tabs_extra.json','w'))
+for k,d in VIEWS.items(): print('vues',k,{g:len(set(v)) for g,v in d.items()})
+print('clip',len(CLIP))
 for k,v in T.items():
     T[k]=sorted(set(v)); print(k,len(T[k]),sum(W[i]['tris'] for i in T[k]))
 json.dump(T,open(f'{WEB}/../build/tabs.json','w'))

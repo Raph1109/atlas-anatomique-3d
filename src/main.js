@@ -57,6 +57,9 @@ const PAL = { peau: '#e0b89a', squelette: '#ddcfae', articulations: '#d8cfb2', m
 // Rendu « planche d'atlas » réaliste : couleur, transparence, rugosité et vernis (organes humides) par structure.
 // [motif sur le nom anglais, couleur, options] ; le premier motif qui correspond l'emporte.
 const LOOKS = [
+  // Sinus paranasaux (cavités aériennes) et replis péritonéaux : translucides pour ne pas masquer ce qu'ils entourent
+  [/sinus of (frontal|sphenoid) bone|maxillary sinus|ethmoidal cells/, '#efe6d2', { op: 0.45, rough: 0.5 }],
+  [/greater omentum|lesser omentum|mesocolon|mesentery/, '#f1dcae', { op: 0.3, rough: 0.6 }],
   // Femme (Human Reference Atlas)
   [/^skin \(female\)/, '#e9bda4', { op: 0.12, rough: 0.6 }],
   [/cervix of uterus|external os|internal os/, '#d79a8f', { rough: 0.4, coat: 0.5 }],
@@ -250,7 +253,7 @@ setBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', s
 new MutationObserver(setBg).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- Chargement ----------
-const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "07837b3be1056fd083a2fd23e65282aa", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "4652a174f506b8c476f09e45fc2ef577", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "27e34180c85dbe137a92d6f56ed4aa1e", "hd_urogenital": "34c2b18d7c22c58b2f2975210cd1a6fc", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366", "hd_femme": "18ccc6ff1c7da1e8e9a49ae5e3fbdf5b"};
+const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "07837b3be1056fd083a2fd23e65282aa", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "4652a174f506b8c476f09e45fc2ef577", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "a985d73cb06e78f2878c13c47d803e1c", "hd_encephale": "83bdf395805c151ef968f8c9122d4ec6", "hd_oeil": "e060e8c232653ebeac7cf46f604fca97", "hd_oreille": "b0b4372955e515e983f3f49116c024e7", "hd_respiratoire": "92b714d6f0f7830b7d57dab56f76686a", "hd_digestif": "1672f0220f63163bd02dc552338f308a", "hd_urogenital": "08855895cd975b433f0324d201bcfd48", "hd_main": "ba88f654a873338d9b09149630c33069", "hd_pied": "30475fe5333c89c4f0dc564593fb0728", "hd_femme": "18ccc6ff1c7da1e8e9a49ae5e3fbdf5b"};
 // GitHub Pages / serveur local : models/ ; page claude.ai : /_blob/.
 const onClaude = location.protocol === 'https:' && !/github\.io$|^localhost$|^127\./.test(location.hostname);
 const modelUrl = (k) => (onClaude && BLOB[k] ? `/_blob/${BLOB[k]}` : `models/${k}.glb`);
@@ -326,7 +329,7 @@ function styleMesh(o, ly) {
   const id = o.userData.id;
   // Isoler : le reste n'est pas masqué mais passe en filigrane (12 %), non cliquable, dessiné après la structure isolée.
   const ghost = !!isolated && !isolated.has(id); o.userData.ghost = ghost;
-  o.visible = !hidden.has(id) && (!focusTab || ly.visible);
+  o.visible = !hidden.has(id) && !viewHidden(id) && (!focusTab || ly.visible);
   let op = ly.opacity * (o.userData.op ?? 1); if (ghost) op = Math.min(op, 0.12);
   o.material.transparent = op < 1; o.material.opacity = op; o.material.depthWrite = op >= 0.99;
   o.renderOrder = ghost ? 3 : op < 1 ? (o.userData.op < 1 ? 2 : 1) : 0;
@@ -363,6 +366,28 @@ $('#layers').addEventListener('input', (e) => {
   const k = e.target.dataset.op; if (!k) return;
   L[k].opacity = +e.target.value; applyLayer(k);
 });
+// ---------- Vues d'un onglet (sous-régions) et structures optionnelles ----------
+const VIEW_LABELS = {
+  respiratoire: [['sup', 'Voies aériennes supérieures'], ['inf', 'Voies aériennes inférieures']],
+  digestif: [['oral', 'Cavité orale et pharynx'], ['tube', 'Tube digestif et glandes annexes']],
+  encephale: [['intra', 'Contenu intracrânien'], ['face', 'Vaisseaux et nerfs de la face']],
+};
+const OPT_LABEL = { respiratoire: 'Larynx et plèvre détaillés' };
+let TV = { views: {}, opt: {} }, tview = '*', optOn = false, viewSet = null, optSet = null;
+function viewHidden(id) { return !!focusTab && ((viewSet && !viewSet.has(id)) || (optSet && !optOn && optSet.has(id))); }
+function renderViews() {
+  const el = $('#tviews'); const v = VIEW_LABELS[focusTab]; const o = OPT_LABEL[focusTab];
+  el.hidden = !v && !o; if (el.hidden) return;
+  el.innerHTML = (v ? [...v, ['*', 'Tout']].map(([k, t]) => `<button data-v="${k}" class="${tview === k ? 'cur' : ''}">${t}</button>`).join('') : '') +
+    (o ? `<label class="opt"><input type="checkbox" ${optOn ? 'checked' : ''}> ${o}</label>` : '');
+}
+function setView(k) {
+  tview = k; const g = TV.views[focusTab]?.[k]; viewSet = k !== '*' && g ? new Set(g) : null;
+  applyAll(); renderViews(); frameVisible();
+}
+function resetViews() { tview = '*'; optOn = false; viewSet = null; const o = TV.opt[focusTab]; optSet = o ? new Set(o) : null; renderViews(); }
+$('#tviews').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (b) setView(b.dataset.v); });
+$('#tviews').addEventListener('change', (e) => { optOn = e.target.checked; applyAll(); });
 $('#presets').innerHTML = Object.keys(PRESETS).map((p) => `<button data-p="${p}">${p}</button>`).join('') + '<button data-p="*">Tout</button><button data-p="0">Rien</button>';
 $('#presets').addEventListener('click', (e) => {
   const p = e.target.dataset.p; if (!p) return;
@@ -596,6 +621,7 @@ async function setTab(k) {
     body.visible = false; focusG.children.forEach((r) => (r.visible = r === t.root));
   }
   try { history.replaceState(null, '', k === 'corps' ? location.pathname + location.search : '#' + k); } catch {}
+  if (k === 'corps') { viewSet = optSet = null; tview = '*'; $('#tviews').hidden = true; } else resetViews();
   updateClip(); applyAll(); renderLayers(); renderTabs();
   frameVisible(TAB_VIEW[k] || [0, 0.08, 1]);
 }
@@ -660,6 +686,7 @@ function loop(t) {
 (async () => {
   setStatus('Chargement de l’index des structures…');
   META = await getJSON('meta.json');
+  try { TV = (await getJSON('tabviews.json')) || TV; TV.views ??= {}; TV.opt ??= {}; } catch {}
   $('#count').textContent = META.length.toLocaleString('fr-CA');
   renderLayers(); resize(); requestAnimationFrame(loop);
   const h = location.hash.slice(1);

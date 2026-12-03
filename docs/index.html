@@ -31,6 +31,9 @@ h1{font:600 24px/1.1 Spectral,Georgia,serif;margin:0}
 h3{font:600 13px/1 Inter,sans-serif;color:var(--mute);margin:16px 0 6px}
 #presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #presets[hidden]{display:none}
+#tviews{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#tviews[hidden]{display:none}
+#tviews button{padding:4px 10px;min-height:30px;font-size:13px}#tviews button.cur{background:var(--acc);color:#fff;border-color:var(--acc)}
+#tviews .opt{display:flex;align-items:center;gap:6px;font-size:13px;width:100%;margin-top:2px}
 #presets button{padding:4px 10px;min-height:30px;font-size:13px}
 .ly{display:grid;grid-template-columns:1fr 70px;align-items:center;gap:8px;padding:3px 0}
 .ly label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;min-height:30px}
@@ -100,6 +103,7 @@ h3{font:600 13px/1 Inter,sans-serif;color:var(--mute);margin:16px 0 6px}
     <h1>Atlas anatomique 3D</h1>
     <p class="sub"><span id="count">≈3 900</span> structures · glisser pour tourner, molette pour zoomer, clic pour identifier</p>
     <div id="presets"></div>
+    <div id="tviews" hidden></div>
   </header>
   <div id="scroll">
     <div id="layers"></div>
