@@ -407,7 +407,7 @@ async function select(id) {
     ${m.la ? `<p class="la">${esc(m.la)}</p>` : ''}
     <p class="en">EN : ${esc(m.en)}</p>
     ${m.path.length ? `<p class="path">${m.path.map(esc).join(' › ')}</p>` : ''}
-    <div class="acts"><button id="bHide">Masquer</button><button id="bIso">Isoler</button><button id="bFocus">Centrer</button></div>
+    <div class="acts"><button id="bHide">Masquer</button><button id="bIso">${isolated?.has(id) ? 'Désisoler' : 'Isoler'}</button><button id="bFocus">Centrer</button></div>
     <div class="langs" role="group" aria-label="Langue de la définition"><button data-lang="fr" class="${lang === 'fr' ? 'cur' : ''}">Français</button><button data-lang="en" class="${lang === 'en' ? 'cur' : ''}">English</button></div>
     <div class="def" id="def"></div>`;
   $('#close').onclick = () => select(null);
@@ -459,7 +459,9 @@ async function renderDef(id) {
   el.innerHTML = fmtDef(DEFS[m.def_] || '', 'Definition from Wikipedia (English), CC BY-SA');
 }
 function hide(id) { hidden.add(id); if (selected === id) select(null); applyAll(); renderHidden(); } // pas de recadrage : on garde le zoom courant
+// Isoler est une bascule : un deuxième appui (bouton ou I) sur la même structure quitte l'isolement.
 function isolate(id) {
+  if (isolated?.has(id)) { isolated = null; applyAll(); renderHidden(); return; }
   const m = META[id];
   if (!L[m.layer].visible) { L[m.layer].visible = true; renderLayers(); }
   isolated = new Set([id]); applyAll(); renderHidden(); focus(id);
@@ -467,6 +469,7 @@ function isolate(id) {
 function renderHidden() {
   const n = hidden.size;
   $('#reset').hidden = !n && !isolated;
+  const bi = $('#bIso'); if (bi) bi.textContent = isolated && isolated.has(selected) ? 'Désisoler' : 'Isoler';
   $('#reset').textContent = isolated ? 'Quitter l’isolement' : `Réafficher ${n} structure${n > 1 ? 's' : ''} masquée${n > 1 ? 's' : ''}`;
 }
 $('#reset').onclick = () => { if (isolated) isolated = null; else hidden.clear(); applyAll(); renderHidden(); scheduleFrame(); };
@@ -615,7 +618,7 @@ addEventListener('keydown', (e) => {
     const id = hovered ?? selected;
     if (id != null) { hide(id); if (id === hovered) { hovered = null; tip.hidden = true; } }
   }
-  if (selected != null && e.key.toLowerCase() === 'i') isolate(selected);
+  if (e.key.toLowerCase() === 'i') { if (selected != null) isolate(selected); else if (isolated) { isolated = null; applyAll(); renderHidden(); } }
   if (selected != null && e.key.toLowerCase() === 'f') focus(selected);
   if (e.key.toLowerCase() === 'r') frameVisible();
 });
