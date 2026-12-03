@@ -59,13 +59,14 @@ tools/     package.json pour esbuild, gltfpack, three
 
 - La vue du corps entier est simplifiée (≈3,5 M de triangles) pour rester fluide ; les onglets montrent les modèles complets. L'onglet Encéphale est plafonné à ≈1,9 M de triangles.
 - Main, pied, œil et oreille : côté droit seulement.
-- C'est un modèle masculin unique : Z-Anatomy et BodyParts3D ne contiennent pas d'anatomie féminine (les dossiers « Female genital system » du fichier source sont vides). Les variations anatomiques ne sont pas représentées.
+- Le corps entier est un modèle masculin (Z-Anatomy et BodyParts3D n'ont pas d'anatomie féminine). L'onglet **Femme** ajoute les organes féminins du Human Reference Atlas : utérus, ovaires, trompes, bassin, vessie, reins, seins et silhouette. Il provient d'un autre corps (Visible Human Female) et ne contient ni vagin ni vulve. Les variations anatomiques ne sont pas représentées.
 - Outil d'étude, pas une référence clinique.
 
 ## Licences et crédits
 
 - **Modèles 3D** : [Z-Anatomy](https://www.z-anatomy.com/) (CC BY-SA 4.0), dérivé de [BodyParts3D](https://lifesciencedb.jp/bp3d/) © The Database Center for Life Science (CC BY-SA 2.1 JP).
 - **Noms** : Terminologia Anatomica 2 (FIPAT).
+- **Onglet Femme** : [Human Reference Atlas](https://humanatlas.io) (HuBMAP, NIH Common Fund ; modèles 3D de référence dérivés du Visible Human Female), CC BY 4.0. Script : `build/female.py`.
 - **Définitions** : Wikipédia (CC BY-SA), et traductions de Claude dérivées de Wikipédia (CC BY-SA).
 - **Bibliothèques** : three.js et three-mesh-bvh (MIT), meshoptimizer / gltfpack (MIT).
 

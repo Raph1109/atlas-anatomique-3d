@@ -57,6 +57,26 @@ const PAL = { peau: '#e0b89a', squelette: '#ddcfae', articulations: '#d8cfb2', m
 // Rendu « planche d'atlas » réaliste : couleur, transparence, rugosité et vernis (organes humides) par structure.
 // [motif sur le nom anglais, couleur, options] ; le premier motif qui correspond l'emporte.
 const LOOKS = [
+  // Femme (Human Reference Atlas)
+  [/^skin \(female\)/, '#e9bda4', { op: 0.12, rough: 0.6 }],
+  [/cervix of uterus|external os|internal os/, '#d79a8f', { rough: 0.4, coat: 0.5 }],
+  [/(wall|body|fundus|horn|isthmus) of uterus$/, '#c9837a', { rough: 0.4, coat: 0.5 }],
+  [/uterine tube|uterine ostium/, '#d8958a', { rough: 0.4, coat: 0.5 }],
+  [/^ovary/, '#e6cdb5', { rough: 0.5, coat: 0.4 }],
+  [/adipose tissue of breast/, '#f0d6a0', { op: 0.3, rough: 0.6 }],
+  [/suspensory ligaments of breast/, '#f2ead8', { op: 0.5 }],
+  [/lobes of mammary gland/, '#e3a7a0', { coat: 0.4 }],
+  [/lactiferous/, '#f3e2c0', { coat: 0.4 }],
+  [/^areola/, '#b97761', { rough: 0.55 }],
+  [/^nipple/, '#a8634f', { rough: 0.55 }],
+  [/fibrous capsule of kidney/, '#c9a890', { op: 0.25, rough: 0.3, coat: 0.6 }],
+  [/^renal cortex/, '#8c3a2e', { op: 0.35, rough: 0.4, coat: 0.5 }],
+  [/renal pyramids/, '#a54a3c', { rough: 0.45 }],
+  [/renal columns/, '#9a4436', { rough: 0.45 }],
+  [/renal sinus/, '#efd9a8', { op: 0.45 }],
+  [/calyces|renal papillae/, '#e8cfa6', { coat: 0.4 }],
+  [/(apex and body|fundus|neck) of urinary bladder/, '#d9a68c', { op: 0.5, rough: 0.45, coat: 0.5 }],
+  [/trigone of urinary bladder|ureteric orifice/, '#c98a76', { rough: 0.45 }],
   // Œil
   [/^cornea/, '#dfeaf0', { op: 0.16, rough: 0.04, coat: 1 }],
   [/anterior chamber|posterior chamber/, '#d6e6ee', { op: 0.05, rough: 0.05 }],
@@ -225,7 +245,7 @@ setBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', s
 new MutationObserver(setBg).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- Chargement ----------
-const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "27e34180c85dbe137a92d6f56ed4aa1e", "hd_urogenital": "34c2b18d7c22c58b2f2975210cd1a6fc", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366"};
+const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "27e34180c85dbe137a92d6f56ed4aa1e", "hd_urogenital": "34c2b18d7c22c58b2f2975210cd1a6fc", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366", "hd_femme": "18ccc6ff1c7da1e8e9a49ae5e3fbdf5b"};
 // GitHub Pages / serveur local : models/ ; page claude.ai : /_blob/.
 const onClaude = location.protocol === 'https:' && !/github\.io$|^localhost$|^127\./.test(location.hostname);
 const modelUrl = (k) => (onClaude && BLOB[k] ? `/_blob/${BLOB[k]}` : `models/${k}.glb`);
@@ -470,6 +490,7 @@ function frameVisible(view = null) {
   const box = new THREE.Box3();
   for (const o of meshById.values()) {
     if (!o.visible || !o.parent.visible) continue;
+    if (focusTab === 'femme' && META[o.userData.id].layer === 'peau' && meshById.size > 1) continue; // silhouette en filigrane : cadrer sur les organes
     if (!o.userData.box) o.userData.box = new THREE.Box3().setFromObject(o);
     box.union(o.userData.box);
   }
@@ -485,15 +506,15 @@ $('#frameBtn').onclick = () => frameVisible();
 // ---------- Onglets « focus » : un système seul, en haute résolution ----------
 // Chaque onglet charge son propre modèle (lissage d'origine de Z-Anatomy, 3 à 6 fois plus de triangles).
 const TABS = [['corps', 'Corps entier'], ['coeur', 'Cœur'], ['encephale', 'Encéphale'], ['oeil', 'Œil'], ['oreille', 'Oreille'],
-  ['respiratoire', 'Respiratoire'], ['digestif', 'Digestif'], ['urogenital', 'Urinaire et génital'], ['main', 'Main'], ['pied', 'Pied']];
+  ['respiratoire', 'Respiratoire'], ['digestif', 'Digestif'], ['urogenital', 'Urinaire et génital'], ['main', 'Main'], ['pied', 'Pied'], ['femme', 'Femme']];
 const focusG = new THREE.Group(); scene.add(focusG);
 // Orientation propre à chaque onglet (en plus du passage Z-haut → Y-haut) et direction de vue par défaut.
 // Main : rotation de +90° autour de X → paume vers le bas, doigts vers l'avant, comme posée sur une table.
 const TAB_ROT = { main: Math.PI / 2 };
 // Transparence par couche dans certains onglets : pavillon de l'oreille translucide (on voit l'oreille moyenne et interne),
 // bassin osseux en filigrane autour des organes urogénitaux.
-const TAB_OP = { oreille: { peau: 0.4 }, urogenital: { squelette: 0.28, articulations: 0.35 } };
-const TAB_VIEW = { corps: [0, 0.08, 1], main: [0, 1, 0.3], pied: [0.35, 0.6, 0.7], oreille: [-1, 0.12, 0.2], encephale: [-0.55, 0.3, 0.8], coeur: [0, 0.08, 1] };
+const TAB_OP = { oreille: { peau: 0.4 }, urogenital: { squelette: 0.28, articulations: 0.35 }, femme: { squelette: 0.45 } };
+const TAB_VIEW = { corps: [0, 0.08, 1], main: [0, 1, 0.3], pied: [0.35, 0.6, 0.7], oreille: [-1, 0.12, 0.2], encephale: [-0.55, 0.3, 0.8], coeur: [0, 0.08, 1], femme: [0.25, 0.08, 1] };
 const F = {}; // onglet -> { root, map, layers, loading }
 let focusTab = null, savedLayers = null;
 function loadTab(k) {
@@ -558,7 +579,8 @@ q.addEventListener('input', () => {
 res.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const id = +b.dataset.id; const m = META[id];
-  if (focusTab && !meshById.has(id)) await setTab('corps');
+  if (m.tab && focusTab !== m.tab) await setTab(m.tab);
+  else if (focusTab && !meshById.has(id)) await setTab('corps');
   L[m.layer].visible = true; renderLayers();
   if (focusTab) { applyAll(); select(id); focus(id); res.innerHTML = ''; q.value = ''; return; }
   await loadLayer(m.layer); hidden.delete(id); applyAll();
