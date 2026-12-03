@@ -306,10 +306,12 @@ function setStatus(t) { status.textContent = t; status.hidden = !t; }
 
 function styleMesh(o, ly) {
   const id = o.userData.id;
-  o.visible = !hidden.has(id) && (!isolated || isolated.has(id)) && (!focusTab || ly.visible);
-  const op = ly.opacity * (o.userData.op ?? 1);
+  // Isoler : le reste n'est pas masqué mais passe en filigrane (12 %), non cliquable, dessiné après la structure isolée.
+  const ghost = !!isolated && !isolated.has(id); o.userData.ghost = ghost;
+  o.visible = !hidden.has(id) && (!focusTab || ly.visible);
+  let op = ly.opacity * (o.userData.op ?? 1); if (ghost) op = Math.min(op, 0.12);
   o.material.transparent = op < 1; o.material.opacity = op; o.material.depthWrite = op >= 0.99;
-  o.renderOrder = op < 1 ? (o.userData.op < 1 ? 2 : 1) : 0;
+  o.renderOrder = ghost ? 3 : op < 1 ? (o.userData.op < 1 ? 2 : 1) : 0;
 }
 function applyLayer(k) {
   const ly = L[k];
@@ -358,7 +360,7 @@ function pick(ev) {
   const r = canvas.getBoundingClientRect();
   ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ptr, camera);
-  const objs = [...meshById.values()].filter((m) => m.visible && m.parent.visible && L[META[m.userData.id].layer].visible);
+  const objs = [...meshById.values()].filter((m) => m.visible && !m.userData.ghost && m.parent.visible && L[META[m.userData.id].layer].visible);
   ray.firstHitOnly = clip.axis === 'none';
   const hits = ray.intersectObjects(objs, false);
   // le raycaster ignore les plans de coupe : on retire les points coupés
@@ -499,7 +501,7 @@ function focus(id) {
 function frameVisible(view = null) {
   const box = new THREE.Box3();
   for (const o of meshById.values()) {
-    if (!o.visible || !o.parent.visible) continue;
+    if (!o.visible || o.userData.ghost || !o.parent.visible) continue;
     if (focusTab === 'femme' && META[o.userData.id].layer === 'peau' && meshById.size > 1) continue; // silhouette en filigrane : cadrer sur les organes
     if (!o.userData.box) o.userData.box = new THREE.Box3().setFromObject(o);
     box.union(o.userData.box);
