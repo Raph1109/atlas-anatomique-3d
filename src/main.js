@@ -259,7 +259,14 @@ function prepMesh(o) {
   o.material = new THREE.MeshPhysicalMaterial({ color: lk.color, roughness: lk.rough, metalness: 0.0, clearcoat: lk.coat, clearcoatRoughness: 0.35,
     side: THREE.DoubleSide, clippingPlanes: clip.axis === 'none' ? [] : [clipPlane] });
   // Insertions musculaires : surfaces collées à l'os (même profondeur) → décalage de profondeur pour qu'elles passent devant sans clignoter.
-  if (m.layer === 'insertions') Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  // Le décalage seul ne suffit pas de près : les surfaces s'écartent de l'os de quelques dixièmes de mm (simplification).
+  // On avance donc chaque sommet de 0,6 mm vers la caméra, le long du rayon de vue : même position à l'écran, à tous les zooms.
+  if (m.layer === 'insertions') {
+    Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    o.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>',
+      '#include <project_vertex>\n  mvPosition.xyz -= normalize(mvPosition.xyz) * 0.0006;\n  gl_Position = projectionMatrix * mvPosition;'); };
+    o.material.customProgramCacheKey = () => 'insertion';
+  }
   o.userData.id = id; o.userData.base = lk.color.clone(); o.userData.op = lk.op;
   return id;
 }
