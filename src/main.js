@@ -65,7 +65,8 @@ function colorFor(m) {
   const h = ((m.id * 2654435761) >>> 0) / 4294967296;
   return new THREE.Color(hex).offsetHSL(0, 0, (h - 0.5) * 0.09);
 }
-const meshById = new Map();
+const bodyMeshes = new Map();
+let meshById = bodyMeshes; // structures actives : corps entier, ou onglet focus
 const hidden = new Set();
 let isolated = null, selected = null;
 
@@ -131,12 +132,33 @@ setBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', s
 new MutationObserver(setBg).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- Chargement ----------
-const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "d7034f1e99b7f7b78ab93f83144fbba1", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e"};
+const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "d7034f1e99b7f7b78ab93f83144fbba1", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "96e881e06e3b3e2f8871c0ec79643ea3", "hd_urogenital": "634a572ea8e388a0cbe530bf8b84b2ea", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366"};
 // GitHub Pages / serveur local : models/ ; page claude.ai : /_blob/.
 const onClaude = location.protocol === 'https:' && !/github\.io$|^localhost$|^127\./.test(location.hostname);
 const modelUrl = (k) => (onClaude && BLOB[k] ? `/_blob/${BLOB[k]}` : `models/${k}.glb`);
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const status = $('#status');
+function prepMesh(o) {
+  const id = +o.name.slice(1); const m = META[id];
+  o.geometry.computeVertexNormals();
+  o.geometry.computeBoundsTree();
+  const c = colorFor(m);
+  o.material = new THREE.MeshStandardMaterial({ color: c, roughness: 0.62, metalness: 0.0, side: THREE.DoubleSide, clippingPlanes: clip.axis === 'none' ? [] : [clipPlane] });
+  o.userData.id = id; o.userData.base = c.clone();
+  return id;
+}
+// Charge un .glb (en ligne ou intégré dans la version hors ligne)
+function fetchGLB(k, label, onLoad, onErr) {
+  if (window.__MODELS) {
+    setStatus(`Décompression : ${label}…`);
+    setTimeout(() => {
+      const bin = Uint8Array.from(atob(window.__MODELS[k]), (c) => c.charCodeAt(0));
+      loader.parse(bin.buffer, '', onLoad, onErr);
+    }, 30);
+    return;
+  }
+  loader.load(modelUrl(k), onLoad, (e) => { if (e.total) setStatus(`${label} : ${(e.loaded / 1e6).toFixed(1)} / ${(e.total / 1e6).toFixed(1)} Mo`); }, onErr);
+}
 function loadLayer(k) {
   const ly = L[k];
   if (ly.loaded) return Promise.resolve();
@@ -147,50 +169,39 @@ function loadLayer(k) {
       const root = g.scene;
       root.traverse((o) => {
         if (!o.isMesh) return;
-        const id = +o.name.slice(1); const m = META[id];
-        o.geometry.computeVertexNormals();
-        o.geometry.computeBoundsTree();
-        const c = colorFor(m);
-        o.material = new THREE.MeshStandardMaterial({ color: c, roughness: 0.62, metalness: 0.0, side: THREE.DoubleSide, clippingPlanes: clip.axis === 'none' ? [] : [clipPlane] });
-        o.userData.id = id; o.userData.base = c.clone();
-        meshById.set(id, o); ly.count++;
+        bodyMeshes.set(prepMesh(o), o); ly.count++;
       });
       body.add(root); ly.root = root; ly.loaded = true; ly.loading = null;
       applyLayer(k); renderLayers(); setStatus(''); scheduleFrame(); res();
     };
-    if (window.__MODELS) { // version hors ligne : modèles intégrés en base64
-      setStatus(`Décompression : ${ly.label}…`);
-      setTimeout(() => {
-        const bin = Uint8Array.from(atob(window.__MODELS[k]), (c) => c.charCodeAt(0));
-        loader.parse(bin.buffer, '', onLoad, (err) => { ly.loading = null; setStatus(`Échec : ${ly.label}`); rej(err); });
-      }, 30);
-      return;
-    }
-    loader.load(modelUrl(k), onLoad, (e) => { if (e.total) setStatus(`${ly.label} : ${(e.loaded / 1e6).toFixed(1)} / ${(e.total / 1e6).toFixed(1)} Mo`); },
-    (err) => { ly.loading = null; setStatus(`Échec du chargement : ${ly.label}`); rej(err); });
+    fetchGLB(k, ly.label, onLoad, (err) => { ly.loading = null; setStatus(`Échec du chargement : ${ly.label}`); rej(err); });
   });
   return ly.loading;
 }
 function setStatus(t) { status.textContent = t; status.hidden = !t; }
 
+function styleMesh(o, ly) {
+  const id = o.userData.id;
+  o.visible = !hidden.has(id) && (!isolated || isolated.has(id)) && (!focusTab || ly.visible);
+  const op = ly.opacity;
+  o.material.transparent = op < 1; o.material.opacity = op; o.material.depthWrite = op >= 0.99;
+  o.renderOrder = op < 1 ? 1 : 0;
+}
 function applyLayer(k) {
-  const ly = L[k]; if (!ly.root) return;
+  const ly = L[k];
+  if (focusTab) { for (const o of meshById.values()) if (META[o.userData.id].layer === k) styleMesh(o, ly); return; }
+  if (!ly.root) return;
   ly.root.visible = ly.visible;
-  ly.root.traverse((o) => {
-    if (!o.isMesh) return;
-    const id = o.userData.id;
-    o.visible = !hidden.has(id) && (!isolated || isolated.has(id));
-    const op = ly.opacity;
-    o.material.transparent = op < 1; o.material.opacity = op; o.material.depthWrite = op >= 0.99;
-    o.renderOrder = op < 1 ? 1 : 0;
-  });
+  ly.root.traverse((o) => { if (o.isMesh) styleMesh(o, ly); });
 }
 const applyAll = () => Object.keys(L).forEach(applyLayer);
 
 // ---------- Panneau des couches ----------
 function renderLayers() {
-  const groups = [...new Set(LAYERS.map((l) => l[2]))];
-  $('#layers').innerHTML = groups.map((g) => `<h3>${esc(g)}</h3>` + LAYERS.filter((l) => l[2] === g).map(([k]) => {
+  const list = focusTab ? LAYERS.filter((l) => F[focusTab].layers.has(l[0])) : LAYERS;
+  const groups = [...new Set(list.map((l) => l[2]))];
+  $('#presets').hidden = !!focusTab;
+  $('#layers').innerHTML = groups.map((g) => `<h3>${esc(g)}</h3>` + list.filter((l) => l[2] === g).map(([k]) => {
     const ly = L[k];
     const col = PAL[k];
     return `<div class="ly${ly.visible ? ' on' : ''}" data-k="${k}">
@@ -202,7 +213,7 @@ function renderLayers() {
 $('#layers').addEventListener('change', (e) => {
   const k = e.target.dataset.k; if (!k) return;
   L[k].visible = e.target.checked;
-  if (L[k].visible) loadLayer(k); applyLayer(k); renderLayers(); scheduleFrame();
+  if (L[k].visible && !focusTab) loadLayer(k); applyLayer(k); renderLayers(); scheduleFrame();
 });
 $('#layers').addEventListener('input', (e) => {
   const k = e.target.dataset.op; if (!k) return;
@@ -366,6 +377,54 @@ $('#autoFrame').checked = autoFrame;
 $('#autoFrame').onchange = (e) => { autoFrame = e.target.checked; try { localStorage.setItem('atlas-autoframe', autoFrame ? '1' : '0'); } catch {} if (autoFrame) frameVisible(); };
 $('#frameBtn').onclick = () => frameVisible();
 
+// ---------- Onglets « focus » : un système seul, en haute résolution ----------
+// Chaque onglet charge son propre modèle (lissage d'origine de Z-Anatomy, 3 à 6 fois plus de triangles).
+const TABS = [['corps', 'Corps entier'], ['coeur', 'Cœur'], ['encephale', 'Encéphale'], ['oeil', 'Œil'], ['oreille', 'Oreille'],
+  ['respiratoire', 'Respiratoire'], ['digestif', 'Digestif'], ['urogenital', 'Urinaire et génital'], ['main', 'Main'], ['pied', 'Pied']];
+const focusG = new THREE.Group(); focusG.rotation.x = -Math.PI / 2; scene.add(focusG);
+const F = {}; // onglet -> { root, map, layers, loading }
+let focusTab = null, savedLayers = null;
+function loadTab(k) {
+  if (F[k]?.root) return Promise.resolve(F[k]);
+  if (F[k]?.loading) return F[k].loading;
+  const label = TABS.find((t) => t[0] === k)[1] + ' (haute résolution)';
+  F[k] = { map: new Map(), layers: new Set(), root: null };
+  F[k].loading = new Promise((res, rej) => fetchGLB('hd_' + k, label, (g) => {
+    g.scene.traverse((o) => { if (!o.isMesh) return; const id = prepMesh(o); F[k].map.set(id, o); F[k].layers.add(META[id].layer); });
+    focusG.add(g.scene); focusG.updateMatrixWorld(true); F[k].root = g.scene; F[k].loading = null; setStatus(''); res(F[k]);
+  }, (err) => { F[k] = null; setStatus(`Échec du chargement : ${label}`); rej(err); }));
+  return F[k].loading;
+}
+function renderTabs() {
+  const cur = focusTab || 'corps';
+  $('#tabs').innerHTML = TABS.map(([k, t]) => `<button role="tab" aria-selected="${k === cur}" data-tab="${k}"${k === cur ? ' class="cur"' : ''}>${t}</button>`).join('');
+}
+async function setTab(k) {
+  if ((focusTab || 'corps') === k) return;
+  select(null); hidden.clear(); isolated = null; renderHidden();
+  if (k === 'corps') {
+    focusTab = null; meshById = bodyMeshes;
+    if (savedLayers) for (const key in L) Object.assign(L[key], savedLayers[key]);
+    savedLayers = null;
+    focusG.children.forEach((r) => (r.visible = false)); body.visible = true;
+    for (const key in L) if (L[key].visible) loadLayer(key);
+  } else {
+    renderTabs(); $('#tabs').classList.add('busy');
+    let t;
+    try { t = await loadTab(k); } catch { $('#tabs').classList.remove('busy'); focusTab ? renderTabs() : (focusTab = null, renderTabs()); return; }
+    $('#tabs').classList.remove('busy');
+    if (!focusTab) savedLayers = Object.fromEntries(Object.entries(L).map(([key, v]) => [key, { visible: v.visible, opacity: v.opacity }]));
+    focusTab = k; meshById = t.map;
+    for (const key in L) { L[key].visible = t.layers.has(key) && key !== 'fascias'; L[key].opacity = 1; } // fascias masqués par défaut : ils recouvrent tout
+    body.visible = false; focusG.children.forEach((r) => (r.visible = r === t.root));
+  }
+  try { history.replaceState(null, '', k === 'corps' ? location.pathname + location.search : '#' + k); } catch {}
+  updateClip(); applyAll(); renderLayers(); renderTabs();
+  if (autoFrame) frameVisible(); else scheduleFrame();
+}
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
+renderTabs();
+
 // ---------- Recherche ----------
 const q = $('#q'), res = $('#res');
 q.addEventListener('input', () => {
@@ -383,7 +442,9 @@ q.addEventListener('input', () => {
 res.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const id = +b.dataset.id; const m = META[id];
+  if (focusTab && !meshById.has(id)) await setTab('corps');
   L[m.layer].visible = true; renderLayers();
+  if (focusTab) { applyAll(); select(id); focus(id); res.innerHTML = ''; q.value = ''; return; }
   await loadLayer(m.layer); hidden.delete(id); applyAll();
   select(id); focus(id); res.innerHTML = ''; q.value = '';
 });
@@ -420,5 +481,7 @@ function loop(t) {
   META = await getJSON('meta.json');
   $('#count').textContent = META.length.toLocaleString('fr-CA');
   renderLayers(); resize(); requestAnimationFrame(loop);
+  const h = location.hash.slice(1);
+  if (TABS.some((t) => t[0] === h && h !== 'corps')) { await setTab(h); return; }
   for (const k in L) if (L[k].visible) await loadLayer(k).catch(() => {});
 })();
