@@ -205,7 +205,11 @@ function updateClip() {
   clipPlane.normal.set(...n).multiplyScalar(clip.flip ? -1 : 1);
   clipPlane.constant = clip.flip ? -d : d;
   const planes = clip.axis === 'none' ? [] : [clipPlane];
-  for (const m of meshById.values()) m.material.clippingPlanes = planes;
+  const cut = clip.axis !== 'none';
+  for (const m of meshById.values()) {
+    m.material.clippingPlanes = planes;
+    if (cut !== ('CUT' in (m.material.defines || {}))) { m.material.defines = cut ? { CUT: '' } : {}; m.material.needsUpdate = true; }
+  }
 }
 
 // La zone vraiment libre de l'écran (entre le panneau des couches et la fiche) : on y recentre l'image
@@ -253,6 +257,9 @@ const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const status = $('#status');
 function prepMesh(o) {
   const id = +o.name.slice(1); const m = META[id];
+  // Les structures « miroir » de Z-Anatomy (côté droit, échelle -1) ont leurs triangles à l'envers une fois la transformation
+  // appliquée : on rétablit l'ordre pour que l'extérieur soit bien la face avant (indispensable à l'affichage des coupes).
+  if (m.flip && !o.geometry.userData.flipped) { const ix = o.geometry.index.array; for (let k = 0; k < ix.length; k += 3) { const t = ix[k + 1]; ix[k + 1] = ix[k + 2]; ix[k + 2] = t; } o.geometry.index.needsUpdate = true; o.geometry.userData.flipped = true; }
   o.geometry.computeVertexNormals();
   o.geometry.computeBoundsTree();
   const lk = lookFor(m);
@@ -261,13 +268,23 @@ function prepMesh(o) {
   // Surfaces superposées (z-fighting) : une structure posée sur une autre (insertion sur os, ténia sur côlon, vaisseau coronaire
   // sur ventricule…) a un niveau z (calculé hors ligne, build/overlays.py, plafonné à 3). On avance ses sommets de z × 0,5 mm vers la
   // caméra, le long du rayon de vue : même position à l'écran, distance réelle constante → stable à tous les zooms.
-  const z = Math.max(m.z || 0, m.layer === 'insertions' ? 1 : m.layer === 'fascias' ? 3 : 0); // fascias : enveloppes posées sur les muscles
-  if (z) {
-    Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 * z });
-    o.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>',
-      `#include <project_vertex>\n  mvPosition.xyz -= normalize(mvPosition.xyz) * ${(0.0005 * z).toFixed(4)};\n  gl_Position = projectionMatrix * mvPosition;`); };
-    o.material.customProgramCacheKey = () => 'z' + z;
-  }
+  // Peau : enveloppe la plus externe → toujours devant les fascias (3) et le reste (base 5, + ses propres régions/cheveux).
+  const z = m.layer === 'peau' ? 5 + (m.z || 0) : Math.max(m.z || 0, m.layer === 'insertions' ? 1 : m.layer === 'fascias' ? 3 : 0);
+  if (z) Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 * Math.min(z, 4) });
+  if (clip.axis !== 'none') o.material.defines = { CUT: '' };
+  o.material.onBeforeCompile = (sh) => {
+    sh.vertexShader = 'varying vec3 vCutPos;\n' + sh.vertexShader.replace('#include <project_vertex>',
+      `#include <project_vertex>\n  mvPosition.xyz -= normalize(mvPosition.xyz) * ${(0.0005 * z).toFixed(4)};\n  gl_Position = projectionMatrix * mvPosition;\n  vCutPos = mvPosition.xyz;`);
+    // Coupe : l'intérieur des structures (faces arrière) est repoussé de 3 mm derrière et assombri. Ainsi, dans la tranche,
+    // chaque surface extérieure gagne sur les intérieurs voisins au lieu de clignoter, et on lit la coupe comme sur une planche.
+    sh.fragmentShader = 'varying vec3 vCutPos;\nuniform mat4 projectionMatrix;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+      `#include <dithering_fragment>
+  #ifdef CUT
+  if (!gl_FrontFacing) { vec3 q = vCutPos * (1.0 + 0.003 / length(vCutPos)); vec4 c = projectionMatrix * vec4(q, 1.0);
+    gl_FragDepth = 0.5 * c.z / c.w + 0.5; gl_FragColor.rgb *= 0.62; } else gl_FragDepth = gl_FragCoord.z;
+  #endif`);
+  };
+  o.material.customProgramCacheKey = () => 'z' + z;
   o.userData.id = id; o.userData.base = lk.color.clone(); o.userData.op = lk.op;
   return id;
 }
