@@ -3,6 +3,8 @@ import json,sys,os,struct,numpy as np,fast_simplification as fs
 HD,TABS,OUT=sys.argv[1],sys.argv[2],sys.argv[3]
 BUDGET=int(os.environ.get('BUDGET','1800000'))
 T=json.load(open(TABS)); os.makedirs(OUT,exist_ok=True)
+sys.path.insert(0,os.path.dirname(__file__)); from holes import HOLES,fill
+NAMES=[m['name'] for m in json.load(open(os.path.join(HD,'..','dump','meta.json')))]
 def write_glb(path,items):
     bins=bytearray(); bv=[]; acc=[]; meshes=[]; nodes=[]
     def add(data,target):
@@ -26,7 +28,9 @@ def write_glb(path,items):
 for k,ids in T.items():
     items=[]
     for i in ids:
-        d=np.load(f'{HD}/{i}.npz'); items.append([i,d['v'],d['t']])
+        d=np.load(f'{HD}/{i}.npz'); v,t=d['v'],d['t']
+        if NAMES[i] in HOLES: v,t,ok=fill(v,t,HOLES[NAMES[i]]); print(' ',NAMES[i],'bouché' if ok else 'PAS TROUVÉ')
+        items.append([i,v,t])
     tot=sum(len(t) for _,_,t in items)
     if tot>BUDGET:  # on ne réduit que les plus gros maillages
         r=BUDGET/tot

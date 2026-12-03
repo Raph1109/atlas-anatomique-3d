@@ -165,9 +165,21 @@ const body = new THREE.Group(); body.rotation.x = -Math.PI / 2; scene.add(body);
 // Plan de coupe
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1.0);
 const clip = { axis: 'none', value: 0.5, flip: false };
-const RANGES = { axial: [0, 1.85], coronal: [-0.2, 0.2], sagittal: [-0.35, 0.35] };
+// Les bornes du curseur suivent ce qui est affiché (corps entier ou partie isolée), pas le corps complet.
+function clipRange(axis) {
+  const box = new THREE.Box3();
+  for (const o of meshById.values()) {
+    if (!o.parent || !o.parent.visible) continue;
+    if (!o.userData.box) o.userData.box = new THREE.Box3().setFromObject(o);
+    box.union(o.userData.box);
+  }
+  if (box.isEmpty()) return [0, 1];
+  const k = { axial: 'y', coronal: 'z', sagittal: 'x' }[axis] || 'y';
+  const pad = (box.max[k] - box.min[k]) * 0.01;
+  return [box.min[k] - pad, box.max[k] + pad];
+}
 function updateClip() {
-  const [a, b] = RANGES[clip.axis] || [0, 1];
+  const [a, b] = clip.axis === 'none' ? [0, 1] : clipRange(clip.axis);
   const d = a + (b - a) * clip.value;
   const n = { axial: [0, -1, 0], coronal: [0, 0, -1], sagittal: [-1, 0, 0] }[clip.axis] || [0, -1, 0];
   clipPlane.normal.set(...n).multiplyScalar(clip.flip ? -1 : 1);
@@ -181,15 +193,18 @@ function updateClip() {
 const free = { w: 1, h: 1 };
 function updateOffset() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  let left = 0, right = w;
+  let left = 0, right = w, top = 0, bottom = h;
   if (w > 760) {
     left = $('#side').getBoundingClientRect().right;
     const info = $('#info');
     if (!info.hidden) right = info.getBoundingClientRect().left;
+    // ni sous la barre de recherche, ni sous la barre d'onglets
+    top = $('#searchbox').getBoundingClientRect().bottom + 6;
+    bottom = $('#tabs').getBoundingClientRect().top - 6;
   }
-  free.w = Math.max(right - left, 200); free.h = h;
-  const dx = (left + right) / 2 - w / 2;
-  camera.setViewOffset(w, h, -dx, 0, w, h);
+  free.w = Math.max(right - left, 200); free.h = Math.max(bottom - top, 200); free.H = h;
+  const dx = (left + right) / 2 - w / 2, dy = (top + bottom) / 2 - h / 2;
+  camera.setViewOffset(w, h, -dx, -dy, w, h);
   camera.updateProjectionMatrix();
 }
 function resize() {
@@ -206,7 +221,7 @@ setBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', s
 new MutationObserver(setBg).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- Chargement ----------
-const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "d7034f1e99b7f7b78ab93f83144fbba1", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "96e881e06e3b3e2f8871c0ec79643ea3", "hd_urogenital": "634a572ea8e388a0cbe530bf8b84b2ea", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366"};
+const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "f05ebc576451ca6d8620505db4c13e84", "hd_urogenital": "634a572ea8e388a0cbe530bf8b84b2ea", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366"};
 // GitHub Pages / serveur local : models/ ; page claude.ai : /_blob/.
 const onClaude = location.protocol === 'https:' && !/github\.io$|^localhost$|^127\./.test(location.hostname);
 const modelUrl = (k) => (onClaude && BLOB[k] ? `/_blob/${BLOB[k]}` : `models/${k}.glb`);
@@ -326,12 +341,14 @@ const tip = $('#tip'); let tipT = 0;
 canvas.addEventListener('pointermove', (e) => {
   if (e.buttons || performance.now() - tipT < 60) return; tipT = performance.now();
   const h = pick(e);
+  hovered = h ? h.object.userData.id : null;
   if (!h) { tip.hidden = true; return; }
   const m = META[h.object.userData.id];
   tip.textContent = title(m); tip.hidden = false;
   tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 10 + 'px';
 });
-canvas.addEventListener('pointerleave', () => (tip.hidden = true));
+let hovered = null;
+canvas.addEventListener('pointerleave', () => { tip.hidden = true; hovered = null; });
 
 const SIDE = { l: 'côté gauche', r: 'côté droit' };
 const title = (m) => (m.fr || m.en) + (m.side ? ` · ${SIDE[m.side]}` : '');
@@ -425,8 +442,9 @@ function fitBox(box, margin = 1.08, view = null) {
   const c = box.getCenter(new THREE.Vector3());
   const r = Math.max(box.getSize(new THREE.Vector3()).length() * 0.5, 0.02);
   // on prend le plus petit des deux angles de vue (vertical, ou horizontal de la zone libre)
-  const vf = (camera.fov * Math.PI) / 180;
-  const hf = 2 * Math.atan(Math.tan(vf / 2) * (free.w / free.h));
+  const t = Math.tan((camera.fov * Math.PI) / 360), H = free.H || free.h;
+  const vf = 2 * Math.atan(t * (free.h / H)); // angle vertical de la zone libre
+  const hf = 2 * Math.atan(t * (free.w / H)); // angle horizontal de la zone libre
   const dist = (r / Math.sin(Math.min(vf, hf) / 2)) * margin;
   const dir = view ? new THREE.Vector3(...view).normalize() : camera.position.clone().sub(controls.target).normalize();
   anim = { t0: performance.now(), fromT: controls.target.clone(), toT: c, fromP: camera.position.clone(), toP: c.clone().add(dir.multiplyScalar(dist)) };
@@ -541,7 +559,10 @@ $('#clipFlip').onchange = (e) => { clip.flip = e.target.checked; updateClip(); }
 addEventListener('keydown', (e) => {
   if (e.target.matches('input,select')) return;
   if (e.key === 'Escape') select(null);
-  if (selected != null && e.key.toLowerCase() === 'h') hide(selected);
+  if (e.key.toLowerCase() === 'h') { // H : masque la structure sous la souris, sinon la structure choisie
+    const id = hovered ?? selected;
+    if (id != null) { hide(id); if (id === hovered) { hovered = null; tip.hidden = true; } }
+  }
   if (selected != null && e.key.toLowerCase() === 'i') isolate(selected);
   if (selected != null && e.key.toLowerCase() === 'f') focus(selected);
   if (e.key.toLowerCase() === 'r') frameVisible();
