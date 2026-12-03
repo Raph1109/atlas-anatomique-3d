@@ -18,6 +18,7 @@ def flip(a,b):
     if eb=='hairs of head': return True                                                  # cheveux par-dessus la peau
     if re.search(r'tooth|incisor|canine|premolar|cells of ethmoid',ea): return True       # racines dans l'os alvéolaire
     if re.search(r'meniscus|fat pad',ea) and 'capsule' in eb: return True              # intra-capsulaire
+    if 'segment of liver' in ea and eb=='liver': return True                             # le foie entier recouvre ses segments
     if ea=='anterior chamber of eyeball' and eb=='cornea': return True
     if ea=='zonular fibres' and eb=='iris': return True
     if re.search(r'renal sinus|renal columns',ea) and re.search(r'capsule|cortex',eb): return True
@@ -31,6 +32,9 @@ for t in TABS:
         if lb in SKIP and la in ('arteres','veines','nerfs','lymphatique'): continue
         if flip(a,b): a,b=b,a   # l'enveloppe ou la structure superficielle passe devant
         host.setdefault(a,set()).add(b)
+# Tout recouvre ses parties : le foie entier passe devant tous ses segments (même ceux sous le seuil de détection).
+for w in [m['id'] for m in M if m['en']=='Liver']:
+    host.setdefault(w,set()).update(m['id'] for m in M if 'segment of liver' in m['en'].lower())
 lvl={}
 def L(a,stack=()):
     if a in lvl: return lvl[a]
