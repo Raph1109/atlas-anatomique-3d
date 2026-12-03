@@ -424,13 +424,13 @@ async function select(id) {
     ${m.la ? `<p class="la">${esc(m.la)}</p>` : ''}
     <p class="en">EN : ${esc(m.en)}</p>
     ${m.path.length ? `<p class="path">${m.path.map(esc).join(' › ')}</p>` : ''}
-    <div class="acts"><button id="bHide">Masquer</button><button id="bIso">${isolated?.has(id) ? 'Désisoler' : 'Isoler'}</button><button id="bFocus">Centrer</button></div>
+    <div class="acts"><button id="bHide">Masquer</button><button id="bIso">${isolated?.has(id) ? 'Désisoler' : 'Isoler'}</button><button id="bFocus">${centered === id ? 'Décentrer' : 'Centrer'}</button></div>
     <div class="langs" role="group" aria-label="Langue de la définition"><button data-lang="fr" class="${lang === 'fr' ? 'cur' : ''}">Français</button><button data-lang="en" class="${lang === 'en' ? 'cur' : ''}">English</button></div>
     <div class="def" id="def"></div>`;
   $('#close').onclick = () => select(null);
   $('#bHide').onclick = () => hide(id);
   $('#bIso').onclick = () => isolate(id);
-  $('#bFocus').onclick = () => focus(id);
+  $('#bFocus').onclick = () => toggleFocus(id);
   box.querySelector('.langs').onclick = (e) => {
     const l = e.target.dataset.lang; if (!l) return;
     lang = l; try { localStorage.setItem('atlas-lang', l); } catch {}
@@ -515,8 +515,12 @@ function fitBox(box, margin = 1.08, view = null) {
 }
 function focus(id) {
   const o = meshById.get(id); if (!o) return;
-  fitBox(new THREE.Box3().setFromObject(o), 1.25); userView = true;
+  fitBox(new THREE.Box3().setFromObject(o), 1.25); userView = true; centered = id; focusLabel();
 }
+// Centrer est une bascule : un deuxième appui (bouton ou F) sur la même structure recadre l'ensemble.
+let centered = null;
+function focusLabel() { const b = $('#bFocus'); if (b) b.textContent = centered != null && centered === selected ? 'Décentrer' : 'Centrer'; }
+function toggleFocus(id) { if (centered === id) frameVisible(); else focus(id); }
 // Recadre tout ce qui est visible ; le centre de la boîte devient aussi le pivot de rotation
 function frameVisible(view = null) {
   const box = new THREE.Box3();
@@ -526,7 +530,7 @@ function frameVisible(view = null) {
     if (!o.userData.box) o.userData.box = new THREE.Box3().setFromObject(o);
     box.union(o.userData.box);
   }
-  fitBox(box, 1.08, view); userView = false;
+  fitBox(box, 1.08, view); userView = false; centered = null; focusLabel();
 }
 // Recadrage automatique seulement tant que l'utilisateur n'a pas pris la main : dès qu'on tourne, zoome ou centre
 // une structure, cocher/décocher une couche ne bouge plus la caméra (R ou « Recadrer » pour revenir à la vue d'ensemble).
@@ -636,7 +640,7 @@ addEventListener('keydown', (e) => {
     if (id != null) { hide(id); if (id === hovered) { hovered = null; tip.hidden = true; } }
   }
   if (e.key.toLowerCase() === 'i') { if (selected != null) isolate(selected); else if (isolated) { isolated = null; applyAll(); renderHidden(); } }
-  if (selected != null && e.key.toLowerCase() === 'f') focus(selected);
+  if (selected != null && e.key.toLowerCase() === 'f') toggleFocus(selected);
   if (e.key.toLowerCase() === 'r') frameVisible();
 });
 $('#togglePanel').onclick = () => document.body.classList.toggle('panel-open');
