@@ -21,7 +21,7 @@ const LAYERS = [
   ['squelette', 'Squelette', 'Locomoteur', true],
   ['articulations', 'Articulations et ligaments', 'Locomoteur', false],
   ['muscles', 'Muscles et tendons', 'Locomoteur', false],
-  ['fascias', 'Fascias', 'Locomoteur', false],
+  ['fascias', 'Fascias et gaines', 'Locomoteur', false],
   ['insertions', 'Insertions musculaires', 'Locomoteur', false],
   ['coeur', 'Cœur', 'Cardiovasculaire', true],
   ['arteres', 'Artères', 'Cardiovasculaire', true],
@@ -245,7 +245,7 @@ setBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', s
 new MutationObserver(setBg).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- Chargement ----------
-const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "27e34180c85dbe137a92d6f56ed4aa1e", "hd_urogenital": "34c2b18d7c22c58b2f2975210cd1a6fc", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366", "hd_femme": "18ccc6ff1c7da1e8e9a49ae5e3fbdf5b"};
+const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "07837b3be1056fd083a2fd23e65282aa", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "4652a174f506b8c476f09e45fc2ef577", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "27e34180c85dbe137a92d6f56ed4aa1e", "hd_urogenital": "34c2b18d7c22c58b2f2975210cd1a6fc", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366", "hd_femme": "18ccc6ff1c7da1e8e9a49ae5e3fbdf5b"};
 // GitHub Pages / serveur local : models/ ; page claude.ai : /_blob/.
 const onClaude = location.protocol === 'https:' && !/github\.io$|^localhost$|^127\./.test(location.hostname);
 const modelUrl = (k) => (onClaude && BLOB[k] ? `/_blob/${BLOB[k]}` : `models/${k}.glb`);
@@ -258,14 +258,15 @@ function prepMesh(o) {
   const lk = lookFor(m);
   o.material = new THREE.MeshPhysicalMaterial({ color: lk.color, roughness: lk.rough, metalness: 0.0, clearcoat: lk.coat, clearcoatRoughness: 0.35,
     side: THREE.DoubleSide, clippingPlanes: clip.axis === 'none' ? [] : [clipPlane] });
-  // Insertions musculaires : surfaces collées à l'os (même profondeur) → décalage de profondeur pour qu'elles passent devant sans clignoter.
-  // Le décalage seul ne suffit pas de près : les surfaces s'écartent de l'os de quelques dixièmes de mm (simplification).
-  // On avance donc chaque sommet de 0,6 mm vers la caméra, le long du rayon de vue : même position à l'écran, à tous les zooms.
-  if (m.layer === 'insertions') {
-    Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  // Surfaces superposées (z-fighting) : une structure posée sur une autre (insertion sur os, ténia sur côlon, vaisseau coronaire
+  // sur ventricule…) a un niveau z (calculé hors ligne, build/overlays.py, plafonné à 3). On avance ses sommets de z × 0,5 mm vers la
+  // caméra, le long du rayon de vue : même position à l'écran, distance réelle constante → stable à tous les zooms.
+  const z = Math.max(m.z || 0, m.layer === 'insertions' ? 1 : m.layer === 'fascias' ? 3 : 0); // fascias : enveloppes posées sur les muscles
+  if (z) {
+    Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 * z });
     o.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>',
-      '#include <project_vertex>\n  mvPosition.xyz -= normalize(mvPosition.xyz) * 0.0006;\n  gl_Position = projectionMatrix * mvPosition;'); };
-    o.material.customProgramCacheKey = () => 'insertion';
+      `#include <project_vertex>\n  mvPosition.xyz -= normalize(mvPosition.xyz) * ${(0.0005 * z).toFixed(4)};\n  gl_Position = projectionMatrix * mvPosition;`); };
+    o.material.customProgramCacheKey = () => 'z' + z;
   }
   o.userData.id = id; o.userData.base = lk.color.clone(); o.userData.op = lk.op;
   return id;
