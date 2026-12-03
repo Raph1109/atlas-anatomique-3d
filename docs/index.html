@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas anatomique 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinique, calme, précis — une planche d'atlas qu'on manipule.
+   IDEA: la planche anatomique annotée; le corps occupe tout l'écran, les légendes flottent en marge.
+   PICTURE: le modèle 3D lui-même, plein écran.
+   COLOUR and TYPE: papier chaud / ardoise de nuit, encre, rouge sang (#a3262a) comme accent; Spectral pour les noms, Inter pour l'interface.
+   LAYOUT: couches à gauche, recherche en haut, fiche de la structure à droite; tiroir sous 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#e9e6df,#101418);--panel:light-dark(rgba(250,248,243,.94),rgba(22,27,33,.93));--ink:light-dark(#1b1d20,#e8e4da);--mute:light-dark(#62656b,#9aa0a8);--line:light-dark(#d6d1c6,#2b333c);--acc:light-dark(#a3262a,#e0656a);--hl:#ffb000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,select,input{font:inherit;color:inherit}
+button{background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;min-height:36px}
+button:hover{border-color:var(--acc);color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+#side{top:14px;left:14px;bottom:14px;width:290px;display:flex;flex-direction:column;overflow:hidden}
+#side header{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+h1{font:600 24px/1.1 Spectral,Georgia,serif;margin:0}
+.sub{margin:4px 0 0;color:var(--mute);font-size:13px}
+#scroll{overflow-y:auto;padding:6px 16px 16px;flex:1}
+h3{font:600 13px/1 Inter,sans-serif;color:var(--mute);margin:16px 0 6px}
+#presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#presets button{padding:4px 10px;min-height:30px;font-size:13px}
+.ly{display:grid;grid-template-columns:1fr 70px;align-items:center;gap:8px;padding:3px 0}
+.ly label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;min-height:30px}
+.ly:not(.on) label{color:var(--mute)}
+.ly input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
+.ly input[type=range]{width:70px;accent-color:var(--acc)}
+.ly:not(.on) input[type=range]{opacity:.35}
+.sw{width:11px;height:11px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.2)}
+.clip{display:grid;gap:8px}
+.clip select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;font-size:14px}
+.clip input[type=range]{width:100%;accent-color:var(--acc)}
+.clip label{font-size:13px;display:flex;gap:6px;align-items:center;color:var(--mute)}
+.cam{display:flex;align-items:center;justify-content:space-between;gap:8px}.cam label{font-size:14px;display:flex;gap:8px;align-items:center}.cam input{accent-color:var(--acc);width:16px;height:16px}.cam button{min-height:32px;padding:4px 12px;font-size:13px}
+.foot{font-size:12px;color:var(--mute);margin-top:18px;line-height:1.45}
+.foot a{color:inherit}
+#searchbox{top:14px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 640px));min-width:240px;padding:6px}
+#q{width:100%;border:0;background:transparent;padding:8px 10px;font-size:16px;outline:none}
+#res{list-style:none;margin:0;padding:0;max-height:55vh;overflow-y:auto}
+#res:not(:empty){border-top:1px solid var(--line);margin-top:4px}
+#res button{border:0;width:100%;text-align:left;border-radius:8px;display:block;padding:7px 10px}
+#res button:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+#res small{display:block;color:var(--mute);font-size:12px}
+#res .none{padding:10px;color:var(--mute)}
+#info{top:14px;right:14px;width:340px;max-height:calc(100% - 28px);overflow-y:auto;padding:18px}
+#info h2{font:600 26px/1.1 Spectral,Georgia,serif;margin:2px 0 6px;text-wrap:balance;padding-right:28px}
+#info .sys{margin:0;color:var(--acc);font-size:12px;font-weight:600}
+#info .la{font:italic 400 17px/1.3 Spectral,Georgia,serif;margin:0 0 4px}
+#info .en,#info .path{margin:0 0 4px;color:var(--mute);font-size:13px}
+#info .acts{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+#info .def{font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+#info .def p{margin:0 0 9px}
+#info .langs{display:inline-flex;border:1px solid var(--line);border-radius:9px;padding:2px;margin:0 0 10px}
+#info .langs button{border:0;min-height:30px;padding:4px 12px;font-size:13px;border-radius:7px}
+#info .langs button.cur{background:var(--acc);color:#fff}
+#info .def .none{color:var(--mute)}
+#info .def h4{font:600 13px/1.2 Inter,sans-serif;margin:14px 0 6px;color:var(--mute)}
+#info .src{font-size:12px;color:var(--mute)}
+#info .src a{color:inherit}
+.x{position:absolute;top:10px;right:10px;border:0;font-size:22px;line-height:1;padding:4px 10px}
+#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:13px}
+#reset{position:fixed;bottom:18px;right:18px;background:var(--panel);border-color:var(--acc);color:var(--acc)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:5}
+.help{font-size:12px;color:var(--mute);margin:6px 0 0}
+#togglePanel{display:none}
+@media(max-width:1100px){#searchbox{left:320px;transform:none;width:auto;right:14px}#info{top:74px}}
+@media(max-width:760px){
+  #side{top:auto;left:0;right:0;bottom:0;width:auto;height:62vh;border-radius:14px 14px 0 0;transform:translateY(100%);transition:transform .25s}
+  body.panel-open #side{transform:none}
+  #togglePanel{display:block;position:fixed;bottom:16px;left:16px;background:var(--panel);z-index:3}
+  #searchbox{left:10px;right:10px;top:10px;min-width:0}
+  #info{top:auto;bottom:0;left:0;right:0;width:auto;max-height:52vh;border-radius:14px 14px 0 0;z-index:4}
+  #reset{bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){#side{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Modèle 3D du corps humain"></canvas>
+
+<aside class="panel" id="side">
+  <header>
+    <h1>Atlas anatomique 3D</h1>
+    <p class="sub"><span id="count">≈3 900</span> structures · glisser pour tourner, molette pour zoomer, clic pour identifier</p>
+    <div id="presets"></div>
+  </header>
+  <div id="scroll">
+    <div id="layers"></div>
+    <h3>Caméra</h3>
+    <div class="cam"><label><input type="checkbox" id="autoFrame" checked> Recadrer automatiquement</label><button id="frameBtn">Recadrer</button></div>
+    <h3>Plan de coupe</h3>
+    <div class="clip">
+      <select id="clipAxis" aria-label="Plan de coupe">
+        <option value="none">Aucune coupe</option>
+        <option value="axial">Axiale (transversale)</option>
+        <option value="coronal">Coronale (frontale)</option>
+        <option value="sagittal">Sagittale</option>
+      </select>
+      <input type="range" id="clipVal" min="0" max="1" step="0.002" value="0.5" disabled aria-label="Position de la coupe">
+      <label><input type="checkbox" id="clipFlip"> Inverser le côté conservé</label>
+    </div>
+    <p class="help">Raccourcis sur la structure choisie : H masquer, I isoler, F centrer, R recadrer, Échap désélectionner. Double-clic : centrer.</p>
+    <p class="foot">Modèles : <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), dérivé de <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, CC BY-SA 2.1 Japon. Noms latins et français : Terminologia Anatomica 2 (fichier TA2 de Z-Anatomy). Définitions : Wikipédia en français (≈1 200 structures) et en anglais (≈3 100), CC BY-SA. Modèles simplifiés pour le Web. Outil d’étude, pas une référence clinique. Cette page est sous CC BY-SA 4.0.</p>
+  </div>
+</aside>
+
+<div class="panel" id="searchbox">
+  <input id="q" type="search" placeholder="Chercher : fémur, nervus vagus, aorta…" autocomplete="off" aria-label="Chercher une structure">
+  <ul id="res"></ul>
+</div>
+
+<section class="panel" id="info" hidden aria-live="polite"></section>
+<div class="panel" id="status" hidden></div>
+<button id="reset" hidden></button>
+<button id="togglePanel" aria-label="Afficher les couches">Couches</button>
+<div id="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

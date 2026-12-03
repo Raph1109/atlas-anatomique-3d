@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.png
+dist/
+raw/
+dump/
+*.blend
+.DS_Store

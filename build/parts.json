@@ -1,0 +1,4672 @@
+{
+"BP24": {
+"name": "left costal cartilage",
+"sys": "squelette",
+"bytes": 947184
+},
+"BP28": {
+"name": "right costal cartilage",
+"sys": "squelette",
+"bytes": 957884
+},
+"BP44": {
+"name": "humeral head of left extensor carpi ulnaris",
+"sys": "muscles",
+"bytes": 1585084
+},
+"BP45": {
+"name": "humeral head of right extensor carpi ulnaris",
+"sys": "muscles",
+"bytes": 1582284
+},
+"BP46": {
+"name": "ulnar head of left extensor carpi ulnaris",
+"sys": "muscles",
+"bytes": 871284
+},
+"BP47": {
+"name": "ulnar head of right extensor carpi ulnaris",
+"sys": "muscles",
+"bytes": 860484
+},
+"BP49": {
+"name": "left superior parietal lobule precuneus",
+"sys": "nerveux",
+"bytes": 995384
+},
+"BP50": {
+"name": "right superior parietal lobule precuneus",
+"sys": "nerveux",
+"bytes": 996384
+},
+"BP51": {
+"name": "orbital gyri straight gyrus",
+"sys": "nerveux",
+"bytes": 1069484
+},
+"FMA10014": {
+"name": "ninth thoracic vertebra",
+"sys": "squelette",
+"bytes": 564384
+},
+"FMA10037": {
+"name": "tenth thoracic vertebra",
+"sys": "squelette",
+"bytes": 596484
+},
+"FMA10059": {
+"name": "eleventh thoracic vertebra",
+"sys": "squelette",
+"bytes": 282684
+},
+"FMA10081": {
+"name": "twelfth thoracic vertebra",
+"sys": "squelette",
+"bytes": 301984
+},
+"FMA10419": {
+"name": "pancreatic duct",
+"sys": "endocrine",
+"bytes": 206484
+},
+"FMA10458": {
+"name": "intervertebral disk of first thoracic vertebra",
+"sys": "squelette",
+"bytes": 214084
+},
+"FMA10951": {
+"name": "inferior vena cava",
+"sys": "veines",
+"bytes": 384384
+},
+"FMA11336": {
+"name": "linea alba",
+"sys": "muscles",
+"bytes": 475884
+},
+"FMA12513": {
+"name": "eyeball",
+"sys": "sens",
+"bytes": 816584
+},
+"FMA12519": {
+"name": "atlas",
+"sys": "squelette",
+"bytes": 308684
+},
+"FMA12520": {
+"name": "axis",
+"sys": "squelette",
+"bytes": 343584
+},
+"FMA12521": {
+"name": "third cervical vertebra",
+"sys": "squelette",
+"bytes": 263984
+},
+"FMA12522": {
+"name": "fourth cervical vertebra",
+"sys": "squelette",
+"bytes": 211284
+},
+"FMA12523": {
+"name": "fifth cervical vertebra",
+"sys": "squelette",
+"bytes": 237784
+},
+"FMA12524": {
+"name": "sixth cervical vertebra",
+"sys": "squelette",
+"bytes": 317584
+},
+"FMA12525": {
+"name": "seventh cervical vertebra",
+"sys": "squelette",
+"bytes": 261184
+},
+"FMA13072": {
+"name": "first lumbar vertebra",
+"sys": "squelette",
+"bytes": 647384
+},
+"FMA13073": {
+"name": "second lumbar vertebra",
+"sys": "squelette",
+"bytes": 347384
+},
+"FMA13074": {
+"name": "third lumbar vertebra",
+"sys": "squelette",
+"bytes": 737584
+},
+"FMA13075": {
+"name": "fourth lumbar vertebra",
+"sys": "squelette",
+"bytes": 771384
+},
+"FMA13076": {
+"name": "fifth lumbar vertebra",
+"sys": "squelette",
+"bytes": 864184
+},
+"FMA13295": {
+"name": "diaphragm",
+"sys": "respiratoire",
+"bytes": 10533384
+},
+"FMA13322": {
+"name": "right clavicle",
+"sys": "squelette",
+"bytes": 255684
+},
+"FMA13323": {
+"name": "left clavicle",
+"sys": "squelette",
+"bytes": 257084
+},
+"FMA13336": {
+"name": "right external oblique",
+"sys": "muscles",
+"bytes": 27464784
+},
+"FMA13337": {
+"name": "left external oblique",
+"sys": "muscles",
+"bytes": 27318584
+},
+"FMA13346": {
+"name": "right sternohyoid",
+"sys": "muscles",
+"bytes": 697384
+},
+"FMA13347": {
+"name": "left sternohyoid",
+"sys": "muscles",
+"bytes": 688284
+},
+"FMA13348": {
+"name": "right omohyoid",
+"sys": "muscles",
+"bytes": 1354884
+},
+"FMA13349": {
+"name": "left omohyoid",
+"sys": "muscles",
+"bytes": 1348084
+},
+"FMA13350": {
+"name": "right sternothyroid",
+"sys": "muscles",
+"bytes": 555284
+},
+"FMA13351": {
+"name": "left sternothyroid",
+"sys": "muscles",
+"bytes": 545984
+},
+"FMA13352": {
+"name": "right thyrohyoid",
+"sys": "muscles",
+"bytes": 364484
+},
+"FMA13353": {
+"name": "left thyrohyoid",
+"sys": "muscles",
+"bytes": 362284
+},
+"FMA13358": {
+"name": "right latissimus dorsi",
+"sys": "muscles",
+"bytes": 11398984
+},
+"FMA13359": {
+"name": "left latissimus dorsi",
+"sys": "muscles",
+"bytes": 11369584
+},
+"FMA13375": {
+"name": "right pectoralis minor",
+"sys": "muscles",
+"bytes": 2268084
+},
+"FMA13376": {
+"name": "left pectoralis minor",
+"sys": "muscles",
+"bytes": 2239984
+},
+"FMA13377": {
+"name": "right rectus abdominis",
+"sys": "muscles",
+"bytes": 9560384
+},
+"FMA13378": {
+"name": "left rectus abdominis",
+"sys": "muscles",
+"bytes": 9443184
+},
+"FMA13381": {
+"name": "right rhomboid major",
+"sys": "muscles",
+"bytes": 2412784
+},
+"FMA13382": {
+"name": "left rhomboid major",
+"sys": "muscles",
+"bytes": 2419984
+},
+"FMA13383": {
+"name": "right rhomboid minor",
+"sys": "muscles",
+"bytes": 754684
+},
+"FMA13384": {
+"name": "left rhomboid minor",
+"sys": "muscles",
+"bytes": 753184
+},
+"FMA13388": {
+"name": "right scalenus posterior",
+"sys": "muscles",
+"bytes": 667484
+},
+"FMA13389": {
+"name": "left scalenus posterior",
+"sys": "muscles",
+"bytes": 658784
+},
+"FMA13390": {
+"name": "right scalenus medius",
+"sys": "muscles",
+"bytes": 1061984
+},
+"FMA13391": {
+"name": "left scalenus medius",
+"sys": "muscles",
+"bytes": 1060184
+},
+"FMA13392": {
+"name": "right scalenus anterior",
+"sys": "muscles",
+"bytes": 699284
+},
+"FMA13393": {
+"name": "left scalenus anterior",
+"sys": "muscles",
+"bytes": 685084
+},
+"FMA13395": {
+"name": "right scapula",
+"sys": "squelette",
+"bytes": 5662884
+},
+"FMA13396": {
+"name": "left scapula",
+"sys": "squelette",
+"bytes": 6090884
+},
+"FMA13398": {
+"name": "right serratus anterior",
+"sys": "muscles",
+"bytes": 12432084
+},
+"FMA13399": {
+"name": "left serratus anterior",
+"sys": "muscles",
+"bytes": 12411784
+},
+"FMA13403": {
+"name": "right serratus posterior superior",
+"sys": "muscles",
+"bytes": 2946984
+},
+"FMA13404": {
+"name": "left serratus posterior superior",
+"sys": "muscles",
+"bytes": 2915484
+},
+"FMA13405": {
+"name": "right serratus posterior inferior",
+"sys": "muscles",
+"bytes": 4516884
+},
+"FMA13406": {
+"name": "left serratus posterior inferior",
+"sys": "muscles",
+"bytes": 4500784
+},
+"FMA13408": {
+"name": "right sternocleidomastoid",
+"sys": "muscles",
+"bytes": 2565784
+},
+"FMA13409": {
+"name": "left sternocleidomastoid",
+"sys": "muscles",
+"bytes": 2514584
+},
+"FMA13411": {
+"name": "left subclavius",
+"sys": "muscles",
+"bytes": 407784
+},
+"FMA13412": {
+"name": "right subclavius",
+"sys": "muscles",
+"bytes": 407784
+},
+"FMA13414": {
+"name": "right subscapularis",
+"sys": "muscles",
+"bytes": 1531084
+},
+"FMA13415": {
+"name": "left subscapularis",
+"sys": "muscles",
+"bytes": 1533584
+},
+"FMA13495": {
+"name": "intervertebral disk of second thoracic vertebra",
+"sys": "squelette",
+"bytes": 248584
+},
+"FMA13500": {
+"name": "intervertebral disk of third thoracic vertebra",
+"sys": "squelette",
+"bytes": 258784
+},
+"FMA13501": {
+"name": "intervertebral disk of fourth thoracic vertebra",
+"sys": "squelette",
+"bytes": 315484
+},
+"FMA13502": {
+"name": "intervertebral disk of fifth thoracic vertebra",
+"sys": "squelette",
+"bytes": 366884
+},
+"FMA13503": {
+"name": "intervertebral disk of sixth thoracic vertebra",
+"sys": "squelette",
+"bytes": 452984
+},
+"FMA13504": {
+"name": "intervertebral disk of seventh thoracic vertebra",
+"sys": "squelette",
+"bytes": 519384
+},
+"FMA13505": {
+"name": "intervertebral disk of eighth thoracic vertebra",
+"sys": "squelette",
+"bytes": 510184
+},
+"FMA13506": {
+"name": "intervertebral disk of ninth thoracic vertebra",
+"sys": "squelette",
+"bytes": 252084
+},
+"FMA13507": {
+"name": "intervertebral disk of tenth thoracic vertebra",
+"sys": "squelette",
+"bytes": 576784
+},
+"FMA13508": {
+"name": "intervertebral disk of eleventh thoracic vertebra",
+"sys": "squelette",
+"bytes": 714084
+},
+"FMA13509": {
+"name": "intervertebral disk of twelfth thoracic vertebra",
+"sys": "squelette",
+"bytes": 726984
+},
+"FMA13889": {
+"name": "pituitary gland",
+"sys": "endocrine",
+"bytes": 252684
+},
+"FMA13892": {
+"name": "right internal oblique",
+"sys": "muscles",
+"bytes": 13320684
+},
+"FMA13893": {
+"name": "left internal oblique",
+"sys": "muscles",
+"bytes": 13209184
+},
+"FMA13896": {
+"name": "intervertebral disk of third cervical vertebra",
+"sys": "squelette",
+"bytes": 151684
+},
+"FMA13897": {
+"name": "intervertebral disk of fourth cervical vertebra",
+"sys": "squelette",
+"bytes": 175884
+},
+"FMA13898": {
+"name": "intervertebral disk of fifth cervical vertebra",
+"sys": "squelette",
+"bytes": 172284
+},
+"FMA13899": {
+"name": "intervertebral disk of sixth cervical vertebra",
+"sys": "squelette",
+"bytes": 161984
+},
+"FMA13900": {
+"name": "intervertebral disk of seventh cervical vertebra",
+"sys": "squelette",
+"bytes": 195684
+},
+"FMA14331": {
+"name": "splenic vein",
+"sys": "veines",
+"bytes": 67684
+},
+"FMA14332": {
+"name": "superior mesenteric vein",
+"sys": "veines",
+"bytes": 10184
+},
+"FMA14335": {
+"name": "right renal vein",
+"sys": "veines",
+"bytes": 76984
+},
+"FMA14336": {
+"name": "left renal vein",
+"sys": "veines",
+"bytes": 28784
+},
+"FMA14542": {
+"name": "appendix",
+"sys": "digestif",
+"bytes": 34584
+},
+"FMA14543nsn": {
+"name": "colon, nsn",
+"sys": "digestif",
+"bytes": 3475884
+},
+"FMA14544": {
+"name": "rectum",
+"sys": "digestif",
+"bytes": 441284
+},
+"FMA14749": {
+"name": "superior mesenteric artery",
+"sys": "arteres",
+"bytes": 17584
+},
+"FMA14750": {
+"name": "inferior mesenteric artery",
+"sys": "arteres",
+"bytes": 30184
+},
+"FMA14752": {
+"name": "right renal artery",
+"sys": "arteres",
+"bytes": 87784
+},
+"FMA14753": {
+"name": "left renal artery",
+"sys": "arteres",
+"bytes": 65484
+},
+"FMA14765": {
+"name": "right common iliac artery",
+"sys": "arteres",
+"bytes": 44884
+},
+"FMA14766": {
+"name": "left common iliac artery",
+"sys": "arteres",
+"bytes": 40384
+},
+"FMA14768": {
+"name": "left gastric artery",
+"sys": "arteres",
+"bytes": 11684
+},
+"FMA14771": {
+"name": "common hepatic artery",
+"sys": "arteres",
+"bytes": 40484
+},
+"FMA14773": {
+"name": "splenic artery",
+"sys": "arteres",
+"bytes": 166384
+},
+"FMA15571": {
+"name": "right ureter",
+"sys": "urinaire",
+"bytes": 110584
+},
+"FMA15572": {
+"name": "left ureter",
+"sys": "urinaire",
+"bytes": 111384
+},
+"FMA15629": {
+"name": "right adrenal gland",
+"sys": "endocrine",
+"bytes": 493784
+},
+"FMA15630": {
+"name": "left adrenal gland",
+"sys": "endocrine",
+"bytes": 989484
+},
+"FMA15900": {
+"name": "urinary bladder",
+"sys": "urinaire",
+"bytes": 200884
+},
+"FMA16033": {
+"name": "intervertebral disk of first lumbar vertebra",
+"sys": "squelette",
+"bytes": 707684
+},
+"FMA16034": {
+"name": "intervertebral disk of second lumbar vertebra",
+"sys": "squelette",
+"bytes": 680184
+},
+"FMA16035": {
+"name": "intervertebral disk of third lumbar vertebra",
+"sys": "squelette",
+"bytes": 713584
+},
+"FMA16036": {
+"name": "intervertebral disk of fourth lumbar vertebra",
+"sys": "squelette",
+"bytes": 724584
+},
+"FMA16037": {
+"name": "intervertebral disk of fifth lumbar vertebra",
+"sys": "squelette",
+"bytes": 808984
+},
+"FMA16202": {
+"name": "sacrum",
+"sys": "squelette",
+"bytes": 2220884
+},
+"FMA16586": {
+"name": "right hip bone",
+"sys": "squelette",
+"bytes": 485884
+},
+"FMA16587": {
+"name": "left hip bone",
+"sys": "squelette",
+"bytes": 473584
+},
+"FMA18247": {
+"name": "glans penis",
+"sys": "genital",
+"bytes": 262684
+},
+"FMA18256": {
+"name": "right epididymis",
+"sys": "genital",
+"bytes": 6084
+},
+"FMA18257": {
+"name": "left epididymis",
+"sys": "genital",
+"bytes": 24284
+},
+"FMA18806": {
+"name": "right external iliac artery",
+"sys": "arteres",
+"bytes": 67284
+},
+"FMA18807": {
+"name": "left external iliac artery",
+"sys": "arteres",
+"bytes": 64484
+},
+"FMA18809": {
+"name": "right internal iliac artery",
+"sys": "arteres",
+"bytes": 22984
+},
+"FMA18810": {
+"name": "left internal iliac artery",
+"sys": "arteres",
+"bytes": 25084
+},
+"FMA18885": {
+"name": "right external iliac vein",
+"sys": "veines",
+"bytes": 66384
+},
+"FMA18886": {
+"name": "left external iliac vein",
+"sys": "veines",
+"bytes": 72484
+},
+"FMA18887": {
+"name": "right internal iliac vein",
+"sys": "veines",
+"bytes": 26584
+},
+"FMA18888": {
+"name": "left internal iliac vein",
+"sys": "veines",
+"bytes": 23984
+},
+"FMA19235": {
+"name": "right deferent duct",
+"sys": "genital",
+"bytes": 75284
+},
+"FMA19236": {
+"name": "left deferent duct",
+"sys": "genital",
+"bytes": 74984
+},
+"FMA19387": {
+"name": "right seminal vesicle",
+"sys": "genital",
+"bytes": 54284
+},
+"FMA19388": {
+"name": "left seminal vesicle",
+"sys": "genital",
+"bytes": 54084
+},
+"FMA19617nsn": {
+"name": "corpus spongiosum of penis, nsn",
+"sys": "genital",
+"bytes": 110184
+},
+"FMA19618": {
+"name": "corpus cavernosum of penis",
+"sys": "genital",
+"bytes": 243084
+},
+"FMA19667": {
+"name": "urethra",
+"sys": "urinaire",
+"bytes": 59384
+},
+"FMA21387": {
+"name": "right common iliac vein",
+"sys": "veines",
+"bytes": 44384
+},
+"FMA21388": {
+"name": "left common iliac vein",
+"sys": "veines",
+"bytes": 49684
+},
+"FMA21930": {
+"name": "external anal sphincter",
+"sys": "genital",
+"bytes": 183484
+},
+"FMA21964": {
+"name": "right inguinal ligament",
+"sys": "squelette",
+"bytes": 603484
+},
+"FMA21965": {
+"name": "left inguinal ligament",
+"sys": "squelette",
+"bytes": 585284
+},
+"FMA22322": {
+"name": "right iliacus",
+"sys": "muscles",
+"bytes": 2220184
+},
+"FMA22323": {
+"name": "left iliacus",
+"sys": "muscles",
+"bytes": 2215384
+},
+"FMA22324": {
+"name": "right obturator internus",
+"sys": "muscles",
+"bytes": 1888584
+},
+"FMA22325": {
+"name": "left obturator internus",
+"sys": "muscles",
+"bytes": 1771284
+},
+"FMA22326": {
+"name": "right obturator externus",
+"sys": "muscles",
+"bytes": 588084
+},
+"FMA22327": {
+"name": "left obturator externus",
+"sys": "muscles",
+"bytes": 578184
+},
+"FMA22328": {
+"name": "right gluteus maximus",
+"sys": "muscles",
+"bytes": 1711384
+},
+"FMA22329": {
+"name": "left gluteus maximus",
+"sys": "muscles",
+"bytes": 1650484
+},
+"FMA22330": {
+"name": "right gluteus medius",
+"sys": "muscles",
+"bytes": 2590984
+},
+"FMA22331": {
+"name": "left gluteus medius",
+"sys": "muscles",
+"bytes": 2531584
+},
+"FMA22332": {
+"name": "right gluteus minimus",
+"sys": "muscles",
+"bytes": 3155584
+},
+"FMA22333": {
+"name": "left gluteus minimus",
+"sys": "muscles",
+"bytes": 3134384
+},
+"FMA22334": {
+"name": "right gemellus superior",
+"sys": "muscles",
+"bytes": 225684
+},
+"FMA22335": {
+"name": "left gemellus superior",
+"sys": "muscles",
+"bytes": 215384
+},
+"FMA22336": {
+"name": "right gemellus inferior",
+"sys": "muscles",
+"bytes": 488984
+},
+"FMA22337": {
+"name": "left gemellus inferior",
+"sys": "muscles",
+"bytes": 471284
+},
+"FMA22338": {
+"name": "right quadratus femoris",
+"sys": "muscles",
+"bytes": 838584
+},
+"FMA22339": {
+"name": "left quadratus femoris",
+"sys": "muscles",
+"bytes": 838084
+},
+"FMA22340": {
+"name": "right piriformis",
+"sys": "muscles",
+"bytes": 755084
+},
+"FMA22341": {
+"name": "left piriformis",
+"sys": "muscles",
+"bytes": 712484
+},
+"FMA22342": {
+"name": "right psoas major",
+"sys": "muscles",
+"bytes": 2830784
+},
+"FMA22343": {
+"name": "left psoas major",
+"sys": "muscles",
+"bytes": 2788384
+},
+"FMA22344": {
+"name": "right transversus abdominis",
+"sys": "muscles",
+"bytes": 15663584
+},
+"FMA22345": {
+"name": "left transversus abdominis",
+"sys": "muscles",
+"bytes": 15643184
+},
+"FMA22346": {
+"name": "right pyramidalis",
+"sys": "muscles",
+"bytes": 560784
+},
+"FMA22347": {
+"name": "left pyramidalis",
+"sys": "muscles",
+"bytes": 552284
+},
+"FMA22348": {
+"name": "right quadratus lumborum",
+"sys": "muscles",
+"bytes": 1294884
+},
+"FMA22349": {
+"name": "left quadratus lumborum",
+"sys": "muscles",
+"bytes": 1280184
+},
+"FMA22354": {
+"name": "right sartorius",
+"sys": "muscles",
+"bytes": 2620984
+},
+"FMA22355": {
+"name": "left sartorius",
+"sys": "muscles",
+"bytes": 2573784
+},
+"FMA22358": {
+"name": "right semitendinosus",
+"sys": "muscles",
+"bytes": 2177584
+},
+"FMA22359": {
+"name": "left semitendinosus",
+"sys": "muscles",
+"bytes": 2126984
+},
+"FMA22425": {
+"name": "right tensor fasciae latae",
+"sys": "muscles",
+"bytes": 934484
+},
+"FMA22426": {
+"name": "left tensor fasciae latae",
+"sys": "muscles",
+"bytes": 925784
+},
+"FMA22448": {
+"name": "right semimembranosus",
+"sys": "muscles",
+"bytes": 3728284
+},
+"FMA22449": {
+"name": "left semimembranosus",
+"sys": "muscles",
+"bytes": 3606384
+},
+"FMA22450": {
+"name": "right pectineus",
+"sys": "muscles",
+"bytes": 1007584
+},
+"FMA22451": {
+"name": "left pectineus",
+"sys": "muscles",
+"bytes": 1030784
+},
+"FMA22452": {
+"name": "right adductor brevis",
+"sys": "muscles",
+"bytes": 1080484
+},
+"FMA22454": {
+"name": "left adductor brevis",
+"sys": "muscles",
+"bytes": 1086384
+},
+"FMA22456": {
+"name": "right adductor longus",
+"sys": "muscles",
+"bytes": 1857184
+},
+"FMA22457": {
+"name": "left adductor longus",
+"sys": "muscles",
+"bytes": 1893984
+},
+"FMA22459": {
+"name": "right adductor magnus",
+"sys": "muscles",
+"bytes": 4098784
+},
+"FMA22460": {
+"name": "left adductor magnus",
+"sys": "muscles",
+"bytes": 4124584
+},
+"FMA22544": {
+"name": "right tibialis anterior",
+"sys": "muscles",
+"bytes": 1795784
+},
+"FMA22545": {
+"name": "left tibialis anterior",
+"sys": "muscles",
+"bytes": 1726184
+},
+"FMA22546": {
+"name": "right extensor hallucis longus",
+"sys": "muscles",
+"bytes": 1190184
+},
+"FMA22547": {
+"name": "left extensor hallucis longus",
+"sys": "muscles",
+"bytes": 1157384
+},
+"FMA22548": {
+"name": "right extensor digitorum longus",
+"sys": "muscles",
+"bytes": 3128784
+},
+"FMA22549": {
+"name": "left extensor digitorum longus",
+"sys": "muscles",
+"bytes": 3100484
+},
+"FMA22550": {
+"name": "right fibularis tertius",
+"sys": "muscles",
+"bytes": 316284
+},
+"FMA22551": {
+"name": "left fibularis tertius",
+"sys": "muscles",
+"bytes": 305884
+},
+"FMA22552": {
+"name": "right fibularis longus",
+"sys": "muscles",
+"bytes": 2910784
+},
+"FMA22553": {
+"name": "left fibularis longus",
+"sys": "muscles",
+"bytes": 2915784
+},
+"FMA22554": {
+"name": "right fibularis brevis",
+"sys": "muscles",
+"bytes": 1786784
+},
+"FMA22555": {
+"name": "left fibularis brevis",
+"sys": "muscles",
+"bytes": 1790784
+},
+"FMA22558": {
+"name": "right soleus",
+"sys": "muscles",
+"bytes": 3428384
+},
+"FMA22559": {
+"name": "left soleus",
+"sys": "muscles",
+"bytes": 3468484
+},
+"FMA22560": {
+"name": "right plantaris",
+"sys": "muscles",
+"bytes": 2351084
+},
+"FMA22561": {
+"name": "left plantaris",
+"sys": "muscles",
+"bytes": 2335184
+},
+"FMA22591": {
+"name": "right popliteus",
+"sys": "muscles",
+"bytes": 572384
+},
+"FMA22592": {
+"name": "left popliteus",
+"sys": "muscles",
+"bytes": 558984
+},
+"FMA22726": {
+"name": "right splenius cervicis",
+"sys": "muscles",
+"bytes": 2227284
+},
+"FMA22727": {
+"name": "left splenius cervicis",
+"sys": "muscles",
+"bytes": 2227284
+},
+"FMA22728": {
+"name": "right splenius capitis",
+"sys": "muscles",
+"bytes": 2663084
+},
+"FMA22729": {
+"name": "left splenius capitis",
+"sys": "muscles",
+"bytes": 2662184
+},
+"FMA22740": {
+"name": "right iliocostalis lumborum",
+"sys": "muscles",
+"bytes": 5377484
+},
+"FMA22741": {
+"name": "left iliocostalis lumborum",
+"sys": "muscles",
+"bytes": 5484684
+},
+"FMA22742": {
+"name": "right iliocostalis thoracis",
+"sys": "muscles",
+"bytes": 2896184
+},
+"FMA22743": {
+"name": "left iliocostalis thoracis",
+"sys": "muscles",
+"bytes": 2812884
+},
+"FMA22744": {
+"name": "right iliocostalis cervicis",
+"sys": "muscles",
+"bytes": 1036484
+},
+"FMA22745": {
+"name": "left iliocostalis cervicis",
+"sys": "muscles",
+"bytes": 992484
+},
+"FMA22751": {
+"name": "right longissimus thoracis",
+"sys": "muscles",
+"bytes": 5358084
+},
+"FMA22753": {
+"name": "left longissimus thoracis",
+"sys": "muscles",
+"bytes": 5259884
+},
+"FMA22754": {
+"name": "right longissimus capitis",
+"sys": "muscles",
+"bytes": 792684
+},
+"FMA22756": {
+"name": "left longissimus capitis",
+"sys": "muscles",
+"bytes": 768784
+},
+"FMA22757": {
+"name": "right longissimus cervicis",
+"sys": "muscles",
+"bytes": 938284
+},
+"FMA22758": {
+"name": "left longissimus cervicis",
+"sys": "muscles",
+"bytes": 903584
+},
+"FMA22779": {
+"name": "right spinalis thoracis",
+"sys": "muscles",
+"bytes": 2799084
+},
+"FMA22780": {
+"name": "left spinalis thoracis",
+"sys": "muscles",
+"bytes": 2700484
+},
+"FMA22781": {
+"name": "right spinalis cervicis",
+"sys": "muscles",
+"bytes": 300884
+},
+"FMA22782": {
+"name": "left spinalis cervicis",
+"sys": "muscles",
+"bytes": 296684
+},
+"FMA22872": {
+"name": "right semispinalis thoracis",
+"sys": "muscles",
+"bytes": 2529984
+},
+"FMA22873": {
+"name": "left semispinalis thoracis",
+"sys": "muscles",
+"bytes": 2425284
+},
+"FMA22874": {
+"name": "right semispinalis cervicis",
+"sys": "muscles",
+"bytes": 1308384
+},
+"FMA22875": {
+"name": "left semispinalis cervicis",
+"sys": "muscles",
+"bytes": 1257884
+},
+"FMA22876": {
+"name": "right semispinalis capitis",
+"sys": "muscles",
+"bytes": 1372784
+},
+"FMA22877": {
+"name": "left semispinalis capitis",
+"sys": "muscles",
+"bytes": 1369184
+},
+"FMA22878": {
+"name": "right multifidus",
+"sys": "muscles",
+"bytes": 3699384
+},
+"FMA22879": {
+"name": "left multifidus",
+"sys": "muscles",
+"bytes": 3555284
+},
+"FMA23083": {
+"name": "thoracic rotator",
+"sys": "muscles",
+"bytes": 4419784
+},
+"FMA23089": {
+"name": "right lumbar rotator",
+"sys": "muscles",
+"bytes": 1449584
+},
+"FMA23090": {
+"name": "left lumbar rotator",
+"sys": "muscles",
+"bytes": 1294784
+},
+"FMA230986": {
+"name": "middle phalanx of right little toe",
+"sys": "squelette",
+"bytes": 14784
+},
+"FMA230988": {
+"name": "middle phalanx of left little toe",
+"sys": "squelette",
+"bytes": 15184
+},
+"FMA23130": {
+"name": "right humerus",
+"sys": "squelette",
+"bytes": 813484
+},
+"FMA23131": {
+"name": "left humerus",
+"sys": "squelette",
+"bytes": 824684
+},
+"FMA23464": {
+"name": "right radius",
+"sys": "squelette",
+"bytes": 140284
+},
+"FMA23465": {
+"name": "left radius",
+"sys": "squelette",
+"bytes": 135784
+},
+"FMA23467": {
+"name": "right ulna",
+"sys": "squelette",
+"bytes": 179684
+},
+"FMA23468": {
+"name": "left ulna",
+"sys": "squelette",
+"bytes": 176984
+},
+"FMA23707": {
+"name": "interosseous membrane of right forearm",
+"sys": "squelette",
+"bytes": 720784
+},
+"FMA23708": {
+"name": "interosseous membrane of left forearm",
+"sys": "squelette",
+"bytes": 690484
+},
+"FMA23725": {
+"name": "right trapezoid",
+"sys": "squelette",
+"bytes": 30884
+},
+"FMA23938": {
+"name": "middle phalanx of left index finger",
+"sys": "squelette",
+"bytes": 56984
+},
+"FMA23940": {
+"name": "middle phalanx of left middle finger",
+"sys": "squelette",
+"bytes": 74884
+},
+"FMA23942": {
+"name": "middle phalanx of left ring finger",
+"sys": "squelette",
+"bytes": 67284
+},
+"FMA23944": {
+"name": "middle phalanx of left little finger",
+"sys": "squelette",
+"bytes": 44284
+},
+"FMA23951": {
+"name": "distal phalanx of left thumb",
+"sys": "squelette",
+"bytes": 49484
+},
+"FMA23953": {
+"name": "distal phalanx of left index finger",
+"sys": "squelette",
+"bytes": 32584
+},
+"FMA23955": {
+"name": "distal phalanx of left middle finger",
+"sys": "squelette",
+"bytes": 31784
+},
+"FMA23957": {
+"name": "distal phalanx of left ring finger",
+"sys": "squelette",
+"bytes": 22484
+},
+"FMA23959": {
+"name": "distal phalanx of left little finger",
+"sys": "squelette",
+"bytes": 22784
+},
+"FMA24435": {
+"name": "right scaphoid",
+"sys": "squelette",
+"bytes": 53784
+},
+"FMA24436": {
+"name": "left scaphoid",
+"sys": "squelette",
+"bytes": 53584
+},
+"FMA24437": {
+"name": "right lunate",
+"sys": "squelette",
+"bytes": 43284
+},
+"FMA24438": {
+"name": "left lunate",
+"sys": "squelette",
+"bytes": 43384
+},
+"FMA24439": {
+"name": "right triquetral",
+"sys": "squelette",
+"bytes": 35284
+},
+"FMA24440": {
+"name": "left triquetral",
+"sys": "squelette",
+"bytes": 34984
+},
+"FMA24441": {
+"name": "right pisiform",
+"sys": "squelette",
+"bytes": 19884
+},
+"FMA24442": {
+"name": "left pisiform",
+"sys": "squelette",
+"bytes": 19884
+},
+"FMA24443": {
+"name": "right trapezium",
+"sys": "squelette",
+"bytes": 51384
+},
+"FMA24444": {
+"name": "left trapezium",
+"sys": "squelette",
+"bytes": 52984
+},
+"FMA24445": {
+"name": "left trapezoid",
+"sys": "squelette",
+"bytes": 30684
+},
+"FMA24446": {
+"name": "right capitate",
+"sys": "squelette",
+"bytes": 64284
+},
+"FMA24447": {
+"name": "left capitate",
+"sys": "squelette",
+"bytes": 63984
+},
+"FMA24448": {
+"name": "right hamate",
+"sys": "squelette",
+"bytes": 57584
+},
+"FMA24449": {
+"name": "left hamate",
+"sys": "squelette",
+"bytes": 56584
+},
+"FMA24450": {
+"name": "proximal phalanx of right thumb",
+"sys": "squelette",
+"bytes": 68484
+},
+"FMA24451": {
+"name": "proximal phalanx of right index finger",
+"sys": "squelette",
+"bytes": 83284
+},
+"FMA24452": {
+"name": "proximal phalanx of right middle finger",
+"sys": "squelette",
+"bytes": 98484
+},
+"FMA24453": {
+"name": "proximal phalanx of right ring finger",
+"sys": "squelette",
+"bytes": 81084
+},
+"FMA24454": {
+"name": "proximal phalanx of right little finger",
+"sys": "squelette",
+"bytes": 60484
+},
+"FMA24455": {
+"name": "middle phalanx of right index finger",
+"sys": "squelette",
+"bytes": 57084
+},
+"FMA24456": {
+"name": "middle phalanx of right middle finger",
+"sys": "squelette",
+"bytes": 73884
+},
+"FMA24457": {
+"name": "middle phalanx of right ring finger",
+"sys": "squelette",
+"bytes": 67584
+},
+"FMA24458": {
+"name": "middle phalanx of right little finger",
+"sys": "squelette",
+"bytes": 45084
+},
+"FMA24459": {
+"name": "distal phalanx of right thumb",
+"sys": "squelette",
+"bytes": 52084
+},
+"FMA24460": {
+"name": "distal phalanx of right index finger",
+"sys": "squelette",
+"bytes": 32884
+},
+"FMA24461": {
+"name": "distal phalanx of right middle finger",
+"sys": "squelette",
+"bytes": 32084
+},
+"FMA24462": {
+"name": "distal phalanx of right ring finger",
+"sys": "squelette",
+"bytes": 22684
+},
+"FMA24463": {
+"name": "distal phalanx of right little finger",
+"sys": "squelette",
+"bytes": 23384
+},
+"FMA24464": {
+"name": "right first metacarpal bone",
+"sys": "squelette",
+"bytes": 121784
+},
+"FMA24465": {
+"name": "left first metacarpal bone",
+"sys": "squelette",
+"bytes": 124084
+},
+"FMA24466": {
+"name": "right second metacarpal bone",
+"sys": "squelette",
+"bytes": 160984
+},
+"FMA24467": {
+"name": "left second metacarpal bone",
+"sys": "squelette",
+"bytes": 163284
+},
+"FMA24468": {
+"name": "right third metacarpal bone",
+"sys": "squelette",
+"bytes": 150984
+},
+"FMA24469": {
+"name": "left third metacarpal bone",
+"sys": "squelette",
+"bytes": 152084
+},
+"FMA24470": {
+"name": "right fourth metacarpal bone",
+"sys": "squelette",
+"bytes": 115384
+},
+"FMA24471": {
+"name": "left fourth metacarpal bone",
+"sys": "squelette",
+"bytes": 113584
+},
+"FMA24472": {
+"name": "right fifth metacarpal bone",
+"sys": "squelette",
+"bytes": 108984
+},
+"FMA24473": {
+"name": "left fifth metacarpal bone",
+"sys": "squelette",
+"bytes": 107384
+},
+"FMA24474": {
+"name": "right femur",
+"sys": "squelette",
+"bytes": 649584
+},
+"FMA24475": {
+"name": "left femur",
+"sys": "squelette",
+"bytes": 660184
+},
+"FMA24477": {
+"name": "right tibia",
+"sys": "squelette",
+"bytes": 342584
+},
+"FMA24478": {
+"name": "left tibia",
+"sys": "squelette",
+"bytes": 341184
+},
+"FMA24480": {
+"name": "right fibula",
+"sys": "squelette",
+"bytes": 231184
+},
+"FMA24481": {
+"name": "left fibula",
+"sys": "squelette",
+"bytes": 227284
+},
+"FMA24482": {
+"name": "right talus",
+"sys": "squelette",
+"bytes": 298184
+},
+"FMA24483": {
+"name": "left talus",
+"sys": "squelette",
+"bytes": 296284
+},
+"FMA24486": {
+"name": "right patella",
+"sys": "squelette",
+"bytes": 66784
+},
+"FMA24487": {
+"name": "left patella",
+"sys": "squelette",
+"bytes": 66984
+},
+"FMA24497": {
+"name": "right calcaneus",
+"sys": "squelette",
+"bytes": 272484
+},
+"FMA24498": {
+"name": "left calcaneus",
+"sys": "squelette",
+"bytes": 282684
+},
+"FMA24500": {
+"name": "navicular bone of right foot",
+"sys": "squelette",
+"bytes": 151184
+},
+"FMA24501": {
+"name": "navicular bone of left foot",
+"sys": "squelette",
+"bytes": 154884
+},
+"FMA24507": {
+"name": "right first metatarsal bone",
+"sys": "squelette",
+"bytes": 244384
+},
+"FMA24508": {
+"name": "left first metatarsal bone",
+"sys": "squelette",
+"bytes": 243084
+},
+"FMA24509": {
+"name": "right second metatarsal bone",
+"sys": "squelette",
+"bytes": 162984
+},
+"FMA24510": {
+"name": "left second metatarsal bone",
+"sys": "squelette",
+"bytes": 169484
+},
+"FMA24511": {
+"name": "right third metatarsal bone",
+"sys": "squelette",
+"bytes": 151584
+},
+"FMA24512": {
+"name": "left third metatarsal bone",
+"sys": "squelette",
+"bytes": 161484
+},
+"FMA24513": {
+"name": "right fourth metatarsal bone",
+"sys": "squelette",
+"bytes": 145984
+},
+"FMA24514": {
+"name": "left fourth metatarsal bone",
+"sys": "squelette",
+"bytes": 155984
+},
+"FMA24515": {
+"name": "right fifth metatarsal bone",
+"sys": "squelette",
+"bytes": 171684
+},
+"FMA24516": {
+"name": "left fifth metatarsal bone",
+"sys": "squelette",
+"bytes": 184484
+},
+"FMA24521": {
+"name": "right medial cuneiform bone",
+"sys": "squelette",
+"bytes": 205784
+},
+"FMA24522": {
+"name": "left medial cuneiform bone",
+"sys": "squelette",
+"bytes": 210584
+},
+"FMA24523": {
+"name": "right intermediate cuneiform bone",
+"sys": "squelette",
+"bytes": 97484
+},
+"FMA24524": {
+"name": "left intermediate cuneiform bone",
+"sys": "squelette",
+"bytes": 105384
+},
+"FMA24525": {
+"name": "right lateral cuneiform bone",
+"sys": "squelette",
+"bytes": 135184
+},
+"FMA24526": {
+"name": "left lateral cuneiform bone",
+"sys": "squelette",
+"bytes": 148484
+},
+"FMA24528": {
+"name": "right cuboid bone",
+"sys": "squelette",
+"bytes": 181784
+},
+"FMA24529": {
+"name": "left cuboid bone",
+"sys": "squelette",
+"bytes": 190284
+},
+"FMA25058": {
+"name": "intervertebral disk of axis",
+"sys": "squelette",
+"bytes": 150784
+},
+"FMA258714": {
+"name": "right thalamus",
+"sys": "nerveux",
+"bytes": 164984
+},
+"FMA258716": {
+"name": "left thalamus",
+"sys": "nerveux",
+"bytes": 369884
+},
+"FMA258847": {
+"name": "right calcaneal tendon",
+"sys": "muscles",
+"bytes": 2320584
+},
+"FMA258850": {
+"name": "right intermediate tendon",
+"sys": "muscles",
+"bytes": 125984
+},
+"FMA264840": {
+"name": "left intermediate tendon",
+"sys": "muscles",
+"bytes": 115584
+},
+"FMA264844": {
+"name": "left calcaneal tendon",
+"sys": "muscles",
+"bytes": 2361984
+},
+"FMA274027": {
+"name": "choroid plexus of right cerebral hemisphere",
+"sys": "nerveux",
+"bytes": 1077984
+},
+"FMA274029": {
+"name": "choroid plexus of left cerebral hemisphere",
+"sys": "nerveux",
+"bytes": 1075484
+},
+"FMA32530": {
+"name": "right rectus capitis posterior major",
+"sys": "muscles",
+"bytes": 394684
+},
+"FMA32531": {
+"name": "left rectus capitis posterior major",
+"sys": "muscles",
+"bytes": 391984
+},
+"FMA32532": {
+"name": "right rectus capitis posterior minor",
+"sys": "muscles",
+"bytes": 219884
+},
+"FMA32533": {
+"name": "left rectus capitis posterior minor",
+"sys": "muscles",
+"bytes": 215184
+},
+"FMA32534": {
+"name": "right obliquus capitis superior",
+"sys": "muscles",
+"bytes": 359284
+},
+"FMA32535": {
+"name": "left obliquus capitis superior",
+"sys": "muscles",
+"bytes": 356884
+},
+"FMA32536": {
+"name": "right obliquus capitis inferior",
+"sys": "muscles",
+"bytes": 270684
+},
+"FMA32537": {
+"name": "left obliquus capitis inferior",
+"sys": "muscles",
+"bytes": 261484
+},
+"FMA32540": {
+"name": "right levator scapulae",
+"sys": "muscles",
+"bytes": 1566884
+},
+"FMA32541": {
+"name": "left levator scapulae",
+"sys": "muscles",
+"bytes": 1519284
+},
+"FMA32544": {
+"name": "right supraspinatus",
+"sys": "muscles",
+"bytes": 715984
+},
+"FMA32545": {
+"name": "left supraspinatus",
+"sys": "muscles",
+"bytes": 741084
+},
+"FMA32547": {
+"name": "right infraspinatus muscle",
+"sys": "muscles",
+"bytes": 1584084
+},
+"FMA32548": {
+"name": "left infraspinatus muscle",
+"sys": "muscles",
+"bytes": 1594984
+},
+"FMA32551": {
+"name": "right teres major",
+"sys": "muscles",
+"bytes": 857484
+},
+"FMA32552": {
+"name": "left teres major",
+"sys": "muscles",
+"bytes": 855684
+},
+"FMA32553": {
+"name": "right teres minor",
+"sys": "muscles",
+"bytes": 761284
+},
+"FMA32554": {
+"name": "left teres minor",
+"sys": "muscles",
+"bytes": 757584
+},
+"FMA32634": {
+"name": "proximal phalanx of right second toe",
+"sys": "squelette",
+"bytes": 68184
+},
+"FMA32635": {
+"name": "proximal phalanx of left second toe",
+"sys": "squelette",
+"bytes": 70884
+},
+"FMA32636": {
+"name": "proximal phalanx of right third toe",
+"sys": "squelette",
+"bytes": 61184
+},
+"FMA32637": {
+"name": "proximal phalanx of left third toe",
+"sys": "squelette",
+"bytes": 62984
+},
+"FMA32638": {
+"name": "proximal phalanx of right fourth toe",
+"sys": "squelette",
+"bytes": 54784
+},
+"FMA32639": {
+"name": "proximal phalanx of left fourth toe",
+"sys": "squelette",
+"bytes": 58384
+},
+"FMA32640": {
+"name": "proximal phalanx of right little toe",
+"sys": "squelette",
+"bytes": 57484
+},
+"FMA32641": {
+"name": "proximal phalanx of left little toe",
+"sys": "squelette",
+"bytes": 60384
+},
+"FMA32642": {
+"name": "middle phalanx of right second toe",
+"sys": "squelette",
+"bytes": 32684
+},
+"FMA32643": {
+"name": "middle phalanx of left second toe",
+"sys": "squelette",
+"bytes": 34384
+},
+"FMA32644": {
+"name": "middle phalanx of right third toe",
+"sys": "squelette",
+"bytes": 31784
+},
+"FMA32645": {
+"name": "middle phalanx of left third toe",
+"sys": "squelette",
+"bytes": 31984
+},
+"FMA32646": {
+"name": "middle phalanx of right fourth toe",
+"sys": "squelette",
+"bytes": 26084
+},
+"FMA32647": {
+"name": "middle phalanx of left fourth toe",
+"sys": "squelette",
+"bytes": 27384
+},
+"FMA32650": {
+"name": "distal phalanx of right big toe",
+"sys": "squelette",
+"bytes": 80384
+},
+"FMA32651": {
+"name": "distal phalanx of left big toe",
+"sys": "squelette",
+"bytes": 79784
+},
+"FMA32652": {
+"name": "distal phalanx of right second toe",
+"sys": "squelette",
+"bytes": 23384
+},
+"FMA32653": {
+"name": "distal phalanx of left second toe",
+"sys": "squelette",
+"bytes": 24184
+},
+"FMA32654": {
+"name": "distal phalanx of right third toe",
+"sys": "squelette",
+"bytes": 16784
+},
+"FMA32655": {
+"name": "distal phalanx of left third toe",
+"sys": "squelette",
+"bytes": 17784
+},
+"FMA32656": {
+"name": "distal phalanx of right fourth toe",
+"sys": "squelette",
+"bytes": 18184
+},
+"FMA32657": {
+"name": "distal phalanx of left fourth toe",
+"sys": "squelette",
+"bytes": 18284
+},
+"FMA32658": {
+"name": "distal phalanx of right little toe",
+"sys": "squelette",
+"bytes": 13784
+},
+"FMA32659": {
+"name": "distal phalanx of left little toe",
+"sys": "squelette",
+"bytes": 14284
+},
+"FMA33581": {
+"name": "ascending part of right trapezius",
+"sys": "muscles",
+"bytes": 3481684
+},
+"FMA33583": {
+"name": "ascending part of left trapezius",
+"sys": "muscles",
+"bytes": 3402484
+},
+"FMA33584": {
+"name": "transverse part of right trapezius",
+"sys": "muscles",
+"bytes": 1529284
+},
+"FMA33585": {
+"name": "transverse part of left trapezius",
+"sys": "muscles",
+"bytes": 1514784
+},
+"FMA33586": {
+"name": "descending part of right trapezius",
+"sys": "muscles",
+"bytes": 2322584
+},
+"FMA33587": {
+"name": "descending part of left trapezius",
+"sys": "muscles",
+"bytes": 2245184
+},
+"FMA34680": {
+"name": "clavicular part of right deltoid",
+"sys": "muscles",
+"bytes": 1454184
+},
+"FMA34681": {
+"name": "clavicular part of left deltoid",
+"sys": "muscles",
+"bytes": 1424384
+},
+"FMA34682": {
+"name": "acromial part of right deltoid",
+"sys": "muscles",
+"bytes": 1484184
+},
+"FMA34683": {
+"name": "acromial part of left deltoid",
+"sys": "muscles",
+"bytes": 1453884
+},
+"FMA34684": {
+"name": "spinal part of right deltoid",
+"sys": "muscles",
+"bytes": 2200584
+},
+"FMA34685": {
+"name": "spinal part of left deltoid",
+"sys": "muscles",
+"bytes": 2231484
+},
+"FMA34690": {
+"name": "clavicular part of right pectoralis major",
+"sys": "muscles",
+"bytes": 466584
+},
+"FMA34691": {
+"name": "clavicular part of left pectoralis major",
+"sys": "muscles",
+"bytes": 460684
+},
+"FMA35192": {
+"name": "interosseous membrane of right leg",
+"sys": "squelette",
+"bytes": 3217884
+},
+"FMA35193": {
+"name": "interosseous membrane of left leg",
+"sys": "squelette",
+"bytes": 3177384
+},
+"FMA3736": {
+"name": "ascending aorta",
+"sys": "arteres",
+"bytes": 107884
+},
+"FMA37386": {
+"name": "right abductor pollicis brevis",
+"sys": "muscles",
+"bytes": 317684
+},
+"FMA37387": {
+"name": "left abductor pollicis brevis",
+"sys": "muscles",
+"bytes": 302084
+},
+"FMA37390": {
+"name": "right opponens pollicis",
+"sys": "muscles",
+"bytes": 395284
+},
+"FMA37391": {
+"name": "left opponens pollicis",
+"sys": "muscles",
+"bytes": 379184
+},
+"FMA37396": {
+"name": "abductor digiti minimi of right hand",
+"sys": "muscles",
+"bytes": 353784
+},
+"FMA37397": {
+"name": "abductor digiti minimi of left hand",
+"sys": "muscles",
+"bytes": 343584
+},
+"FMA37398": {
+"name": "flexor digiti minimi brevis of right hand",
+"sys": "muscles",
+"bytes": 157284
+},
+"FMA37399": {
+"name": "flexor digiti minimi brevis of left hand",
+"sys": "muscles",
+"bytes": 152284
+},
+"FMA37400": {
+"name": "opponens digiti minimi of right hand",
+"sys": "muscles",
+"bytes": 233284
+},
+"FMA37401": {
+"name": "opponens digiti minimi of left hand",
+"sys": "muscles",
+"bytes": 228584
+},
+"FMA37459": {
+"name": "right abductor hallucis",
+"sys": "muscles",
+"bytes": 857984
+},
+"FMA37460": {
+"name": "left abductor hallucis",
+"sys": "muscles",
+"bytes": 854984
+},
+"FMA37461": {
+"name": "right flexor digitorum brevis",
+"sys": "muscles",
+"bytes": 1627484
+},
+"FMA37462": {
+"name": "left flexor digitorum brevis",
+"sys": "muscles",
+"bytes": 1706384
+},
+"FMA37463": {
+"name": "abductor digiti minimi of right foot",
+"sys": "muscles",
+"bytes": 661584
+},
+"FMA37464": {
+"name": "abductor digiti minimi of left foot",
+"sys": "muscles",
+"bytes": 695384
+},
+"FMA37465": {
+"name": "right flexor accessorius",
+"sys": "muscles",
+"bytes": 590384
+},
+"FMA37466": {
+"name": "left flexor accessorius",
+"sys": "muscles",
+"bytes": 625384
+},
+"FMA37471": {
+"name": "flexor digiti minimi brevis of right foot",
+"sys": "muscles",
+"bytes": 250284
+},
+"FMA37472": {
+"name": "flexor digiti minimi brevis of left foot",
+"sys": "muscles",
+"bytes": 256284
+},
+"FMA37483": {
+"name": "fourth lumbrical of right foot",
+"sys": "muscles",
+"bytes": 150884
+},
+"FMA37484": {
+"name": "fourth lumbrical of left foot",
+"sys": "muscles",
+"bytes": 161384
+},
+"FMA37485": {
+"name": "third lumbrical of right foot",
+"sys": "muscles",
+"bytes": 172384
+},
+"FMA37486": {
+"name": "third lumbrical of left foot",
+"sys": "muscles",
+"bytes": 176184
+},
+"FMA37665": {
+"name": "right coracobrachialis",
+"sys": "muscles",
+"bytes": 582484
+},
+"FMA37666": {
+"name": "left coracobrachialis",
+"sys": "muscles",
+"bytes": 555684
+},
+"FMA37668": {
+"name": "right brachialis",
+"sys": "muscles",
+"bytes": 1749484
+},
+"FMA37669": {
+"name": "left brachialis",
+"sys": "muscles",
+"bytes": 1734384
+},
+"FMA3768": {
+"name": "arch of aorta",
+"sys": "arteres",
+"bytes": 164184
+},
+"FMA37684": {
+"name": "short head of right biceps brachii",
+"sys": "muscles",
+"bytes": 1392084
+},
+"FMA37685": {
+"name": "short head of left biceps brachii",
+"sys": "muscles",
+"bytes": 1435484
+},
+"FMA37686": {
+"name": "long head of right biceps brachii",
+"sys": "muscles",
+"bytes": 1613384
+},
+"FMA37687": {
+"name": "long head of left biceps brachii",
+"sys": "muscles",
+"bytes": 1645384
+},
+"FMA37695": {
+"name": "medial head of right triceps brachii",
+"sys": "muscles",
+"bytes": 1344084
+},
+"FMA37696": {
+"name": "medial head of left triceps brachii",
+"sys": "muscles",
+"bytes": 1311384
+},
+"FMA37697": {
+"name": "lateral head of right triceps brachii",
+"sys": "muscles",
+"bytes": 1815684
+},
+"FMA37698": {
+"name": "lateral head of left triceps brachii",
+"sys": "muscles",
+"bytes": 1798784
+},
+"FMA37699": {
+"name": "long head of right triceps brachii",
+"sys": "muscles",
+"bytes": 1975784
+},
+"FMA37700": {
+"name": "long head of left triceps brachii",
+"sys": "muscles",
+"bytes": 1906484
+},
+"FMA37705": {
+"name": "right anconeus",
+"sys": "muscles",
+"bytes": 721884
+},
+"FMA37706": {
+"name": "left anconeus",
+"sys": "muscles",
+"bytes": 709184
+},
+"FMA37717": {
+"name": "first lumbrical of right foot",
+"sys": "muscles",
+"bytes": 246284
+},
+"FMA37718": {
+"name": "first lumbrical of left foot",
+"sys": "muscles",
+"bytes": 238084
+},
+"FMA37719": {
+"name": "second lumbrical of right foot",
+"sys": "muscles",
+"bytes": 166684
+},
+"FMA37720": {
+"name": "second lumbrical of left foot",
+"sys": "muscles",
+"bytes": 165484
+},
+"FMA37741": {
+"name": "third plantar interosseous of right foot",
+"sys": "muscles",
+"bytes": 197384
+},
+"FMA37742": {
+"name": "third plantar interosseous of left foot",
+"sys": "muscles",
+"bytes": 203384
+},
+"FMA37743": {
+"name": "second plantar interosseous of right foot",
+"sys": "muscles",
+"bytes": 216184
+},
+"FMA37744": {
+"name": "second plantar interosseous of left foot",
+"sys": "muscles",
+"bytes": 216984
+},
+"FMA37745": {
+"name": "first plantar interosseous of right foot",
+"sys": "muscles",
+"bytes": 222184
+},
+"FMA37746": {
+"name": "first plantar interosseous of left foot",
+"sys": "muscles",
+"bytes": 219484
+},
+"FMA3784": {
+"name": "descending aorta",
+"sys": "arteres",
+"bytes": 1190484
+},
+"FMA3802": {
+"name": "trunk of right coronary artery",
+"sys": "arteres",
+"bytes": 257784
+},
+"FMA3818": {
+"name": "marginal branch of right coronary artery",
+"sys": "arteres",
+"bytes": 245484
+},
+"FMA3840nsn": {
+"name": "posterior interventricular branch of right coronary artery, nsn",
+"sys": "arteres",
+"bytes": 154384
+},
+"FMA38454": {
+"name": "right pronator quadratus",
+"sys": "muscles",
+"bytes": 733384
+},
+"FMA38455": {
+"name": "left pronator quadratus",
+"sys": "muscles",
+"bytes": 721884
+},
+"FMA38460": {
+"name": "right flexor carpi radialis",
+"sys": "muscles",
+"bytes": 836184
+},
+"FMA38461": {
+"name": "left flexor carpi radialis",
+"sys": "muscles",
+"bytes": 796584
+},
+"FMA38463": {
+"name": "right palmaris longus",
+"sys": "muscles",
+"bytes": 2220584
+},
+"FMA38464": {
+"name": "left palmaris longus",
+"sys": "muscles",
+"bytes": 2153184
+},
+"FMA38479": {
+"name": "right flexor digitorum profundus",
+"sys": "muscles",
+"bytes": 3564784
+},
+"FMA38480": {
+"name": "left flexor digitorum profundus",
+"sys": "muscles",
+"bytes": 3629784
+},
+"FMA38482": {
+"name": "right flexor pollicis longus",
+"sys": "muscles",
+"bytes": 952484
+},
+"FMA38484": {
+"name": "left flexor pollicis longus",
+"sys": "muscles",
+"bytes": 934984
+},
+"FMA38486": {
+"name": "right brachioradialis",
+"sys": "muscles",
+"bytes": 3658084
+},
+"FMA38487": {
+"name": "left brachioradialis",
+"sys": "muscles",
+"bytes": 3677984
+},
+"FMA38495": {
+"name": "right extensor carpi radialis longus",
+"sys": "muscles",
+"bytes": 1857084
+},
+"FMA38496": {
+"name": "left extensor carpi radialis longus",
+"sys": "muscles",
+"bytes": 1913884
+},
+"FMA38498": {
+"name": "right extensor carpi radialis brevis",
+"sys": "muscles",
+"bytes": 1574884
+},
+"FMA38499": {
+"name": "left extensor carpi radialis brevis",
+"sys": "muscles",
+"bytes": 1694784
+},
+"FMA38501": {
+"name": "right extensor digitorum",
+"sys": "muscles",
+"bytes": 3222284
+},
+"FMA38502": {
+"name": "left extensor digitorum",
+"sys": "muscles",
+"bytes": 3182884
+},
+"FMA38504": {
+"name": "right extensor digiti minimi",
+"sys": "muscles",
+"bytes": 1077084
+},
+"FMA38505": {
+"name": "left extensor digiti minimi",
+"sys": "muscles",
+"bytes": 1075584
+},
+"FMA38513": {
+"name": "right supinator",
+"sys": "muscles",
+"bytes": 1382584
+},
+"FMA38514": {
+"name": "left supinator",
+"sys": "muscles",
+"bytes": 1303684
+},
+"FMA38516": {
+"name": "right abductor pollicis longus",
+"sys": "muscles",
+"bytes": 1238384
+},
+"FMA38517": {
+"name": "left abductor pollicis longus",
+"sys": "muscles",
+"bytes": 1183384
+},
+"FMA38519": {
+"name": "right extensor pollicis brevis",
+"sys": "muscles",
+"bytes": 586684
+},
+"FMA38520": {
+"name": "left extensor pollicis brevis",
+"sys": "muscles",
+"bytes": 581284
+},
+"FMA38522": {
+"name": "right extensor pollicis longus",
+"sys": "muscles",
+"bytes": 811784
+},
+"FMA38523": {
+"name": "left extensor pollicis longus",
+"sys": "muscles",
+"bytes": 803684
+},
+"FMA38525": {
+"name": "right extensor indicis",
+"sys": "muscles",
+"bytes": 583584
+},
+"FMA38526": {
+"name": "left extensor indicis",
+"sys": "muscles",
+"bytes": 575984
+},
+"FMA38560": {
+"name": "humeral head of right pronator teres",
+"sys": "muscles",
+"bytes": 1298984
+},
+"FMA38561": {
+"name": "humeral head of left pronator teres",
+"sys": "muscles",
+"bytes": 1268884
+},
+"FMA38562": {
+"name": "ulnar head of right pronator teres",
+"sys": "muscles",
+"bytes": 568784
+},
+"FMA38563": {
+"name": "ulnar head of left pronator teres",
+"sys": "muscles",
+"bytes": 570384
+},
+"FMA38617": {
+"name": "humeral head of right flexor carpi ulnaris",
+"sys": "muscles",
+"bytes": 1956584
+},
+"FMA38618": {
+"name": "humeral head of left flexor carpi ulnaris",
+"sys": "muscles",
+"bytes": 2018384
+},
+"FMA38619": {
+"name": "ulnar head of right flexor carpi ulnaris",
+"sys": "muscles",
+"bytes": 760884
+},
+"FMA38620": {
+"name": "ulnar head of left flexor carpi ulnaris",
+"sys": "muscles",
+"bytes": 733884
+},
+"FMA3862nsn": {
+"name": "anterior interventricular branch of left coronary artery, nsn",
+"sys": "arteres",
+"bytes": 461084
+},
+"FMA38638": {
+"name": "humeroulnar head of right flexor digitorum superficialis",
+"sys": "muscles",
+"bytes": 6407584
+},
+"FMA38639": {
+"name": "humeroulnar head of left flexor digitorum superficialis",
+"sys": "muscles",
+"bytes": 6541184
+},
+"FMA38640": {
+"name": "radial head of right flexor digitorum superficialis",
+"sys": "muscles",
+"bytes": 638484
+},
+"FMA38641": {
+"name": "radial head of left flexor digitorum superficialis",
+"sys": "muscles",
+"bytes": 638384
+},
+"FMA38928": {
+"name": "right rectus femoris",
+"sys": "muscles",
+"bytes": 4149584
+},
+"FMA38929": {
+"name": "left rectus femoris",
+"sys": "muscles",
+"bytes": 4102584
+},
+"FMA38930": {
+"name": "right vastus lateralis",
+"sys": "muscles",
+"bytes": 4778284
+},
+"FMA38931": {
+"name": "left vastus lateralis",
+"sys": "muscles",
+"bytes": 4723784
+},
+"FMA38932": {
+"name": "right vastus medialis",
+"sys": "muscles",
+"bytes": 3290784
+},
+"FMA38933": {
+"name": "left vastus medialis",
+"sys": "muscles",
+"bytes": 3249084
+},
+"FMA38934": {
+"name": "right vastus intermedius",
+"sys": "muscles",
+"bytes": 3093384
+},
+"FMA38935": {
+"name": "left vastus intermedius",
+"sys": "muscles",
+"bytes": 3068784
+},
+"FMA3895": {
+"name": "circumflex branch of left coronary artery",
+"sys": "arteres",
+"bytes": 177184
+},
+"FMA3932nsn": {
+"name": "brachiocephalic artery, nsn",
+"sys": "arteres",
+"bytes": 60584
+},
+"FMA3941": {
+"name": "right common carotid artery",
+"sys": "arteres",
+"bytes": 221284
+},
+"FMA3953": {
+"name": "right subclavian artery",
+"sys": "arteres",
+"bytes": 113084
+},
+"FMA40120": {
+"name": "flexor retinaculum of right wrist",
+"sys": "muscles",
+"bytes": 532484
+},
+"FMA40121": {
+"name": "flexor retinaculum of left wrist",
+"sys": "muscles",
+"bytes": 531784
+},
+"FMA4058": {
+"name": "left common carotid artery",
+"sys": "arteres",
+"bytes": 34984
+},
+"FMA42398": {
+"name": "set of lumbricals of right hand",
+"sys": "muscles",
+"bytes": 761884
+},
+"FMA42399": {
+"name": "set of lumbricals of left hand",
+"sys": "muscles",
+"bytes": 746584
+},
+"FMA42402": {
+"name": "set of palmar interossei of right hand",
+"sys": "muscles",
+"bytes": 278284
+},
+"FMA42403": {
+"name": "set of palmar interossei of left hand",
+"sys": "muscles",
+"bytes": 268284
+},
+"FMA42404": {
+"name": "set of dorsal interossei of right hand",
+"sys": "muscles",
+"bytes": 866484
+},
+"FMA42405": {
+"name": "set of dorsal interossei of left hand",
+"sys": "muscles",
+"bytes": 849684
+},
+"FMA43253": {
+"name": "proximal phalanx of right big toe",
+"sys": "squelette",
+"bytes": 105384
+},
+"FMA43254": {
+"name": "proximal phalanx of left big toe",
+"sys": "squelette",
+"bytes": 109784
+},
+"FMA43883": {
+"name": "right gracilis",
+"sys": "muscles",
+"bytes": 2463184
+},
+"FMA43884": {
+"name": "left gracilis",
+"sys": "muscles",
+"bytes": 2459784
+},
+"FMA43886": {
+"name": "right adductor minimus",
+"sys": "muscles",
+"bytes": 474384
+},
+"FMA43887": {
+"name": "left adductor minimus",
+"sys": "muscles",
+"bytes": 485184
+},
+"FMA44249": {
+"name": "right long plantar ligament",
+"sys": "squelette",
+"bytes": 1773284
+},
+"FMA44250": {
+"name": "left long plantar ligament",
+"sys": "squelette",
+"bytes": 1760584
+},
+"FMA45097": {
+"name": "sesamoid bone of right foot",
+"sys": "squelette",
+"bytes": 28884
+},
+"FMA45098": {
+"name": "sesamoid bone of left foot",
+"sys": "squelette",
+"bytes": 27884
+},
+"FMA45739": {
+"name": "right platysma",
+"sys": "muscles",
+"bytes": 3279084
+},
+"FMA45740": {
+"name": "left platysma",
+"sys": "muscles",
+"bytes": 3225884
+},
+"FMA45826": {
+"name": "right stylohyoid",
+"sys": "muscles",
+"bytes": 368984
+},
+"FMA45827": {
+"name": "left stylohyoid",
+"sys": "muscles",
+"bytes": 356684
+},
+"FMA45854": {
+"name": "right pubococcygeus",
+"sys": "genital",
+"bytes": 1154084
+},
+"FMA45855": {
+"name": "left pubococcygeus",
+"sys": "genital",
+"bytes": 1168184
+},
+"FMA45856": {
+"name": "right puborectalis",
+"sys": "muscles",
+"bytes": 896284
+},
+"FMA45857": {
+"name": "left puborectalis",
+"sys": "muscles",
+"bytes": 891984
+},
+"FMA45858": {
+"name": "right iliococcygeus",
+"sys": "muscles",
+"bytes": 923984
+},
+"FMA45859": {
+"name": "left iliococcygeus",
+"sys": "muscles",
+"bytes": 917184
+},
+"FMA45874": {
+"name": "abdominal part of right pectoralis major",
+"sys": "muscles",
+"bytes": 377384
+},
+"FMA45875": {
+"name": "abdominal part of left pectoralis major",
+"sys": "muscles",
+"bytes": 373484
+},
+"FMA45888": {
+"name": "long head of right biceps femoris",
+"sys": "muscles",
+"bytes": 3654984
+},
+"FMA45889": {
+"name": "long head of left biceps femoris",
+"sys": "muscles",
+"bytes": 3709084
+},
+"FMA45891": {
+"name": "short head of right biceps femoris",
+"sys": "muscles",
+"bytes": 1273984
+},
+"FMA45892": {
+"name": "short head of left biceps femoris",
+"sys": "muscles",
+"bytes": 1234984
+},
+"FMA45957": {
+"name": "medial head of right gastrocnemius",
+"sys": "muscles",
+"bytes": 3238684
+},
+"FMA45958": {
+"name": "medial head of left gastrocnemius",
+"sys": "muscles",
+"bytes": 3256984
+},
+"FMA45960": {
+"name": "lateral head of right gastrocnemius",
+"sys": "muscles",
+"bytes": 2455284
+},
+"FMA45961": {
+"name": "lateral head of left gastrocnemius",
+"sys": "muscles",
+"bytes": 2435584
+},
+"FMA45971": {
+"name": "medial head of right flexor hallucis brevis",
+"sys": "muscles",
+"bytes": 383684
+},
+"FMA45972": {
+"name": "medial head of left flexor hallucis brevis",
+"sys": "muscles",
+"bytes": 371984
+},
+"FMA45973": {
+"name": "lateral head of right flexor hallucis brevis",
+"sys": "muscles",
+"bytes": 549684
+},
+"FMA45974": {
+"name": "lateral head of left flexor hallucis brevis",
+"sys": "muscles",
+"bytes": 538684
+},
+"FMA46018": {
+"name": "oblique head of right adductor hallucis",
+"sys": "muscles",
+"bytes": 474084
+},
+"FMA46019": {
+"name": "oblique head of left adductor hallucis",
+"sys": "muscles",
+"bytes": 489684
+},
+"FMA46020": {
+"name": "transverse head of right adductor hallucis",
+"sys": "muscles",
+"bytes": 209084
+},
+"FMA46021": {
+"name": "transverse head of left adductor hallucis",
+"sys": "muscles",
+"bytes": 196884
+},
+"FMA46110": {
+"name": "deep head of right flexor pollicis brevis",
+"sys": "muscles",
+"bytes": 197684
+},
+"FMA46111": {
+"name": "deep head of left flexor pollicis brevis",
+"sys": "muscles",
+"bytes": 195284
+},
+"FMA46121": {
+"name": "oblique head of right adductor pollicis",
+"sys": "muscles",
+"bytes": 234684
+},
+"FMA46122": {
+"name": "oblique head of left adductor pollicis",
+"sys": "muscles",
+"bytes": 216184
+},
+"FMA46123": {
+"name": "transverse head of right adductor pollicis",
+"sys": "muscles",
+"bytes": 509684
+},
+"FMA46124": {
+"name": "transverse head of left adductor pollicis",
+"sys": "muscles",
+"bytes": 464184
+},
+"FMA46283": {
+"name": "superior oblique part of right longus colli",
+"sys": "muscles",
+"bytes": 583884
+},
+"FMA46284": {
+"name": "superior oblique part of left longus colli",
+"sys": "muscles",
+"bytes": 532484
+},
+"FMA46285": {
+"name": "vertical intermediate part of right longus colli",
+"sys": "muscles",
+"bytes": 871684
+},
+"FMA46286": {
+"name": "vertical intermediate part of left longus colli",
+"sys": "muscles",
+"bytes": 847784
+},
+"FMA46287": {
+"name": "inferior oblique part of right longus colli",
+"sys": "muscles",
+"bytes": 558684
+},
+"FMA46288": {
+"name": "inferior oblique part of left longus colli",
+"sys": "muscles",
+"bytes": 530984
+},
+"FMA46304": {
+"name": "anterior belly of right digastric",
+"sys": "muscles",
+"bytes": 196484
+},
+"FMA46305": {
+"name": "anterior belly of left digastric",
+"sys": "muscles",
+"bytes": 191184
+},
+"FMA46306": {
+"name": "posterior belly of right digastric",
+"sys": "muscles",
+"bytes": 652884
+},
+"FMA46307": {
+"name": "posterior belly of left digastric",
+"sys": "muscles",
+"bytes": 645384
+},
+"FMA46309": {
+"name": "right longus capitis",
+"sys": "muscles",
+"bytes": 990084
+},
+"FMA46310": {
+"name": "left longus capitis",
+"sys": "muscles",
+"bytes": 965084
+},
+"FMA46313": {
+"name": "right rectus capitis anterior",
+"sys": "muscles",
+"bytes": 201784
+},
+"FMA46314": {
+"name": "left rectus capitis anterior",
+"sys": "muscles",
+"bytes": 199384
+},
+"FMA46317": {
+"name": "right rectus capitis lateralis",
+"sys": "muscles",
+"bytes": 180884
+},
+"FMA46318": {
+"name": "left rectus capitis lateralis",
+"sys": "muscles",
+"bytes": 179884
+},
+"FMA46321": {
+"name": "right mylohyoid",
+"sys": "muscles",
+"bytes": 562984
+},
+"FMA46322": {
+"name": "left mylohyoid",
+"sys": "muscles",
+"bytes": 558184
+},
+"FMA46326": {
+"name": "right geniohyoid",
+"sys": "muscles",
+"bytes": 266084
+},
+"FMA46327": {
+"name": "left geniohyoid",
+"sys": "muscles",
+"bytes": 259584
+},
+"FMA46442": {
+"name": "tendinous arch of levator ani",
+"sys": "muscles",
+"bytes": 342284
+},
+"FMA46443": {
+"name": "right coccygeus",
+"sys": "muscles",
+"bytes": 486884
+},
+"FMA46444": {
+"name": "left coccygeus",
+"sys": "muscles",
+"bytes": 485184
+},
+"FMA46759": {
+"name": "right frontalis",
+"sys": "muscles",
+"bytes": 2944884
+},
+"FMA46760": {
+"name": "left frontalis",
+"sys": "muscles",
+"bytes": 2929684
+},
+"FMA46761": {
+"name": "right occipitalis",
+"sys": "muscles",
+"bytes": 1351284
+},
+"FMA46762": {
+"name": "left occipitalis",
+"sys": "muscles",
+"bytes": 1337884
+},
+"FMA46763": {
+"name": "right temporoparietalis",
+"sys": "muscles",
+"bytes": 6096384
+},
+"FMA46764": {
+"name": "left temporoparietalis",
+"sys": "muscles",
+"bytes": 6081084
+},
+"FMA46768": {
+"name": "aponeurosis of epicranius",
+"sys": "muscles",
+"bytes": 20283984
+},
+"FMA46782": {
+"name": "orbital part of right orbicularis oculi",
+"sys": "sens",
+"bytes": 416584
+},
+"FMA46783": {
+"name": "orbital part of left orbicularis oculi",
+"sys": "sens",
+"bytes": 414084
+},
+"FMA46785": {
+"name": "palpebral part of right orbicularis oculi",
+"sys": "sens",
+"bytes": 1195384
+},
+"FMA46786": {
+"name": "palpebral part of left orbicularis oculi",
+"sys": "sens",
+"bytes": 1152184
+},
+"FMA46796": {
+"name": "right corrugator supercilii",
+"sys": "muscles",
+"bytes": 139284
+},
+"FMA46797": {
+"name": "left corrugator supercilii",
+"sys": "muscles",
+"bytes": 138484
+},
+"FMA46803": {
+"name": "right levator labii superioris alaeque nasi",
+"sys": "muscles",
+"bytes": 84484
+},
+"FMA46804": {
+"name": "left levator labii superioris alaeque nasi",
+"sys": "muscles",
+"bytes": 82384
+},
+"FMA46806": {
+"name": "right levator labii superioris",
+"sys": "muscles",
+"bytes": 271984
+},
+"FMA46807": {
+"name": "left levator labii superioris",
+"sys": "muscles",
+"bytes": 268784
+},
+"FMA46812": {
+"name": "right zygomaticus major",
+"sys": "muscles",
+"bytes": 510984
+},
+"FMA46813": {
+"name": "left zygomaticus major",
+"sys": "muscles",
+"bytes": 506084
+},
+"FMA46814": {
+"name": "right zygomaticus minor",
+"sys": "muscles",
+"bytes": 228484
+},
+"FMA46815": {
+"name": "left zygomaticus minor",
+"sys": "muscles",
+"bytes": 227584
+},
+"FMA46817": {
+"name": "right depressor labii inferioris",
+"sys": "respiratoire",
+"bytes": 498084
+},
+"FMA46818": {
+"name": "left depressor labii inferioris",
+"sys": "respiratoire",
+"bytes": 491684
+},
+"FMA46823": {
+"name": "right levator anguli oris",
+"sys": "muscles",
+"bytes": 202084
+},
+"FMA46824": {
+"name": "left levator anguli oris",
+"sys": "muscles",
+"bytes": 199584
+},
+"FMA46826": {
+"name": "right mentalis",
+"sys": "respiratoire",
+"bytes": 94684
+},
+"FMA46827": {
+"name": "left mentalis",
+"sys": "respiratoire",
+"bytes": 92684
+},
+"FMA46829": {
+"name": "right depressor anguli oris",
+"sys": "muscles",
+"bytes": 273184
+},
+"FMA46830": {
+"name": "left depressor anguli oris",
+"sys": "muscles",
+"bytes": 268684
+},
+"FMA46835": {
+"name": "right buccinator",
+"sys": "muscles",
+"bytes": 442984
+},
+"FMA46836": {
+"name": "left buccinator",
+"sys": "muscles",
+"bytes": 441884
+},
+"FMA46839": {
+"name": "right risorius",
+"sys": "muscles",
+"bytes": 336884
+},
+"FMA46840": {
+"name": "left risorius",
+"sys": "muscles",
+"bytes": 334284
+},
+"FMA46841": {
+"name": "orbicularis oris",
+"sys": "respiratoire",
+"bytes": 1880784
+},
+"FMA4685": {
+"name": "stem of left coronary artery",
+"sys": "arteres",
+"bytes": 12684
+},
+"FMA4694": {
+"name": "left subclavian artery",
+"sys": "arteres",
+"bytes": 161784
+},
+"FMA4706": {
+"name": "coronary sinus",
+"sys": "veines",
+"bytes": 96184
+},
+"FMA4707": {
+"name": "great cardiac vein",
+"sys": "veines",
+"bytes": 373884
+},
+"FMA4713": {
+"name": "middle cardiac vein",
+"sys": "veines",
+"bytes": 216384
+},
+"FMA4720": {
+"name": "superior vena cava",
+"sys": "veines",
+"bytes": 76684
+},
+"FMA4751": {
+"name": "right brachiocephalic vein",
+"sys": "veines",
+"bytes": 70084
+},
+"FMA4754": {
+"name": "right internal jugular vein",
+"sys": "veines",
+"bytes": 29084
+},
+"FMA4755": {
+"name": "right subclavian vein",
+"sys": "veines",
+"bytes": 47384
+},
+"FMA4761": {
+"name": "left brachiocephalic vein",
+"sys": "veines",
+"bytes": 95984
+},
+"FMA4762": {
+"name": "left internal jugular vein",
+"sys": "veines",
+"bytes": 36084
+},
+"FMA4763": {
+"name": "left subclavian vein",
+"sys": "veines",
+"bytes": 55684
+},
+"FMA49001": {
+"name": "superficial part of right masseter",
+"sys": "digestif",
+"bytes": 504484
+},
+"FMA49002": {
+"name": "superficial part of left masseter",
+"sys": "digestif",
+"bytes": 501684
+},
+"FMA49004": {
+"name": "deep part of right masseter",
+"sys": "digestif",
+"bytes": 707684
+},
+"FMA49005": {
+"name": "deep part of left masseter",
+"sys": "digestif",
+"bytes": 705784
+},
+"FMA49007": {
+"name": "right temporalis",
+"sys": "muscles",
+"bytes": 5312684
+},
+"FMA49008": {
+"name": "left temporalis",
+"sys": "muscles",
+"bytes": 5317884
+},
+"FMA49012": {
+"name": "right medial pterygoid",
+"sys": "digestif",
+"bytes": 372284
+},
+"FMA49013": {
+"name": "left medial pterygoid",
+"sys": "digestif",
+"bytes": 368484
+},
+"FMA49022": {
+"name": "lower head of right lateral pterygoid",
+"sys": "muscles",
+"bytes": 121084
+},
+"FMA49023": {
+"name": "lower head of left lateral pterygoid",
+"sys": "muscles",
+"bytes": 119584
+},
+"FMA49024": {
+"name": "upper head of right lateral pterygoid",
+"sys": "muscles",
+"bytes": 116484
+},
+"FMA49025": {
+"name": "upper head of left lateral pterygoid",
+"sys": "muscles",
+"bytes": 115584
+},
+"FMA50737": {
+"name": "celiac artery",
+"sys": "arteres",
+"bytes": 22784
+},
+"FMA50875": {
+"name": "right optic nerve",
+"sys": "sens",
+"bytes": 515584
+},
+"FMA50878": {
+"name": "left optic nerve",
+"sys": "sens",
+"bytes": 515184
+},
+"FMA51142": {
+"name": "right extensor digitorum brevis",
+"sys": "muscles",
+"bytes": 1610884
+},
+"FMA51143": {
+"name": "left extensor digitorum brevis",
+"sys": "muscles",
+"bytes": 1614084
+},
+"FMA51144": {
+"name": "right extensor hallucis brevis",
+"sys": "muscles",
+"bytes": 561784
+},
+"FMA51145": {
+"name": "left extensor hallucis brevis",
+"sys": "muscles",
+"bytes": 538984
+},
+"FMA52734": {
+"name": "frontal bone",
+"sys": "squelette",
+"bytes": 1653184
+},
+"FMA52735": {
+"name": "occipital bone",
+"sys": "squelette",
+"bytes": 1390684
+},
+"FMA52736": {
+"name": "sphenoid bone",
+"sys": "squelette",
+"bytes": 766184
+},
+"FMA52738": {
+"name": "right temporal bone",
+"sys": "squelette",
+"bytes": 563784
+},
+"FMA52739": {
+"name": "left temporal bone",
+"sys": "squelette",
+"bytes": 560484
+},
+"FMA52740": {
+"name": "ethmoid",
+"sys": "squelette",
+"bytes": 388784
+},
+"FMA52748": {
+"name": "mandible",
+"sys": "respiratoire",
+"bytes": 1082984
+},
+"FMA52749": {
+"name": "hyoid bone",
+"sys": "squelette",
+"bytes": 276784
+},
+"FMA52780": {
+"name": "ear",
+"sys": "sens",
+"bytes": 1185784
+},
+"FMA52788": {
+"name": "right parietal bone",
+"sys": "squelette",
+"bytes": 1486784
+},
+"FMA52789": {
+"name": "left parietal bone",
+"sys": "squelette",
+"bytes": 1512584
+},
+"FMA52892": {
+"name": "right zygomatic bone",
+"sys": "squelette",
+"bytes": 230684
+},
+"FMA52893": {
+"name": "left zygomatic bone",
+"sys": "squelette",
+"bytes": 228084
+},
+"FMA53645": {
+"name": "right lacrimal bone",
+"sys": "squelette",
+"bytes": 55784
+},
+"FMA53646": {
+"name": "left lacrimal bone",
+"sys": "squelette",
+"bytes": 57684
+},
+"FMA53647": {
+"name": "right nasal bone",
+"sys": "squelette",
+"bytes": 51284
+},
+"FMA53648": {
+"name": "left nasal bone",
+"sys": "squelette",
+"bytes": 56284
+},
+"FMA53649": {
+"name": "right maxilla",
+"sys": "squelette",
+"bytes": 707484
+},
+"FMA53650": {
+"name": "left maxilla",
+"sys": "squelette",
+"bytes": 725384
+},
+"FMA53655": {
+"name": "right palatine bone",
+"sys": "squelette",
+"bytes": 179684
+},
+"FMA53656": {
+"name": "left palatine bone",
+"sys": "squelette",
+"bytes": 182184
+},
+"FMA54737": {
+"name": "right inferior nasal concha",
+"sys": "respiratoire",
+"bytes": 80884
+},
+"FMA54738": {
+"name": "left inferior nasal concha",
+"sys": "respiratoire",
+"bytes": 74284
+},
+"FMA55099": {
+"name": "thyroid cartilage",
+"sys": "squelette",
+"bytes": 1157384
+},
+"FMA55606": {
+"name": "right nasalis",
+"sys": "respiratoire",
+"bytes": 369184
+},
+"FMA55607": {
+"name": "left nasalis",
+"sys": "respiratoire",
+"bytes": 366384
+},
+"FMA55608": {
+"name": "right depressor septi nasi",
+"sys": "muscles",
+"bytes": 129084
+},
+"FMA55609": {
+"name": "left depressor septi nasi",
+"sys": "muscles",
+"bytes": 127284
+},
+"FMA55610": {
+"name": "right procerus",
+"sys": "respiratoire",
+"bytes": 274584
+},
+"FMA55611": {
+"name": "left procerus",
+"sys": "respiratoire",
+"bytes": 274184
+},
+"FMA55680": {
+"name": "right upper lateral secondary incisor tooth",
+"sys": "squelette",
+"bytes": 342184
+},
+"FMA55681": {
+"name": "right upper central secondary incisor tooth",
+"sys": "squelette",
+"bytes": 322384
+},
+"FMA55682": {
+"name": "left upper central secondary incisor tooth",
+"sys": "squelette",
+"bytes": 322284
+},
+"FMA55683": {
+"name": "left upper lateral secondary incisor tooth",
+"sys": "squelette",
+"bytes": 344884
+},
+"FMA55686": {
+"name": "right lower secondary canine tooth",
+"sys": "squelette",
+"bytes": 294784
+},
+"FMA55687": {
+"name": "left lower secondary canine tooth",
+"sys": "squelette",
+"bytes": 295384
+},
+"FMA55688": {
+"name": "right upper second secondary premolar tooth",
+"sys": "squelette",
+"bytes": 366584
+},
+"FMA55689": {
+"name": "right upper first secondary premolar tooth",
+"sys": "squelette",
+"bytes": 402784
+},
+"FMA55690": {
+"name": "left upper first secondary premolar tooth",
+"sys": "squelette",
+"bytes": 402984
+},
+"FMA55691": {
+"name": "left upper second secondary premolar tooth",
+"sys": "squelette",
+"bytes": 366784
+},
+"FMA55692": {
+"name": "left lower second secondary premolar tooth",
+"sys": "squelette",
+"bytes": 281084
+},
+"FMA55693": {
+"name": "left lower first secondary premolar tooth",
+"sys": "squelette",
+"bytes": 294384
+},
+"FMA55694": {
+"name": "right lower first secondary premolar tooth",
+"sys": "squelette",
+"bytes": 295084
+},
+"FMA55695": {
+"name": "right lower second secondary premolar tooth",
+"sys": "squelette",
+"bytes": 281284
+},
+"FMA55697": {
+"name": "right upper second secondary molar tooth",
+"sys": "squelette",
+"bytes": 462784
+},
+"FMA55698": {
+"name": "right upper first secondary molar tooth",
+"sys": "squelette",
+"bytes": 539384
+},
+"FMA55699": {
+"name": "left upper first secondary molar tooth",
+"sys": "squelette",
+"bytes": 539484
+},
+"FMA55700": {
+"name": "left upper second secondary molar tooth",
+"sys": "squelette",
+"bytes": 462284
+},
+"FMA55703": {
+"name": "left lower second secondary molar tooth",
+"sys": "squelette",
+"bytes": 404484
+},
+"FMA55704": {
+"name": "left lower first secondary molar tooth",
+"sys": "squelette",
+"bytes": 440584
+},
+"FMA55705": {
+"name": "right lower first secondary molar tooth",
+"sys": "squelette",
+"bytes": 440984
+},
+"FMA55706": {
+"name": "right lower second secondary molar tooth",
+"sys": "squelette",
+"bytes": 405184
+},
+"FMA55798": {
+"name": "right upper secondary canine tooth",
+"sys": "squelette",
+"bytes": 348384
+},
+"FMA55799": {
+"name": "left upper secondary canine tooth",
+"sys": "squelette",
+"bytes": 348384
+},
+"FMA57140": {
+"name": "right lower lateral secondary incisor tooth",
+"sys": "squelette",
+"bytes": 239584
+},
+"FMA57141": {
+"name": "left lower lateral secondary incisor tooth",
+"sys": "squelette",
+"bytes": 240284
+},
+"FMA57142": {
+"name": "right lower central secondary incisor tooth",
+"sys": "squelette",
+"bytes": 230084
+},
+"FMA57143": {
+"name": "left lower central secondary incisor tooth",
+"sys": "squelette",
+"bytes": 229884
+},
+"FMA58776": {
+"name": "right iliotibial tract",
+"sys": "muscles",
+"bytes": 12165484
+},
+"FMA58777": {
+"name": "left iliotibial tract",
+"sys": "muscles",
+"bytes": 12244284
+},
+"FMA59763": {
+"name": "gingiva of upper jaw",
+"sys": "respiratoire",
+"bytes": 459684
+},
+"FMA59764": {
+"name": "gingiva of lower jaw",
+"sys": "respiratoire",
+"bytes": 479884
+},
+"FMA59815nsn": {
+"name": "labial part of mouth, nsn",
+"sys": "respiratoire",
+"bytes": 322084
+},
+"FMA61822": {
+"name": "white matter structure of cerebral hemisphere",
+"sys": "nerveux",
+"bytes": 8828284
+},
+"FMA61844": {
+"name": "septum pellucidum",
+"sys": "nerveux",
+"bytes": 1250684
+},
+"FMA61961": {
+"name": "anterior commissure",
+"sys": "nerveux",
+"bytes": 184584
+},
+"FMA61970": {
+"name": "commissure of fornix of forebrain",
+"sys": "nerveux",
+"bytes": 2308284
+},
+"FMA61975": {
+"name": "lamina terminalis",
+"sys": "nerveux",
+"bytes": 122484
+},
+"FMA61993nsn": {
+"name": "midbrain, nsn",
+"sys": "nerveux",
+"bytes": 2815784
+},
+"FMA62004": {
+"name": "medulla oblongata",
+"sys": "nerveux",
+"bytes": 2638084
+},
+"FMA62008nsn": {
+"name": "hypothalamus, nsn",
+"sys": "nerveux",
+"bytes": 884584
+},
+"FMA62032": {
+"name": "habenula",
+"sys": "nerveux",
+"bytes": 19284
+},
+"FMA62033": {
+"name": "pineal body",
+"sys": "endocrine",
+"bytes": 126884
+},
+"FMA62045": {
+"name": "optic chiasm",
+"sys": "nerveux",
+"bytes": 387684
+},
+"FMA62072": {
+"name": "posterior commissure",
+"sys": "nerveux",
+"bytes": 189384
+},
+"FMA62327": {
+"name": "tuber cinereum",
+"sys": "nerveux",
+"bytes": 348784
+},
+"FMA62382": {
+"name": "right optic tract",
+"sys": "nerveux",
+"bytes": 505584
+},
+"FMA62394": {
+"name": "peduncle of midbrain",
+"sys": "nerveux",
+"bytes": 2341784
+},
+"FMA65014": {
+"name": "right flexor hallucis longus",
+"sys": "muscles",
+"bytes": 2943884
+},
+"FMA65015": {
+"name": "left flexor hallucis longus",
+"sys": "muscles",
+"bytes": 2992984
+},
+"FMA65016": {
+"name": "right flexor digitorum longus",
+"sys": "muscles",
+"bytes": 3495784
+},
+"FMA65017": {
+"name": "left flexor digitorum longus",
+"sys": "muscles",
+"bytes": 3568384
+},
+"FMA65018": {
+"name": "right tibialis posterior",
+"sys": "muscles",
+"bytes": 3022684
+},
+"FMA65019": {
+"name": "left tibialis posterior",
+"sys": "muscles",
+"bytes": 2903184
+},
+"FMA65198": {
+"name": "superficial head of right flexor pollicis brevis",
+"sys": "muscles",
+"bytes": 213184
+},
+"FMA65199": {
+"name": "superficial head of left flexor pollicis brevis",
+"sys": "muscles",
+"bytes": 188284
+},
+"FMA65470": {
+"name": "proximal phalanx of left thumb",
+"sys": "squelette",
+"bytes": 65784
+},
+"FMA66326": {
+"name": "pulmonary artery",
+"sys": "arteres",
+"bytes": 5847484
+},
+"FMA66643": {
+"name": "pulmonary vein",
+"sys": "veines",
+"bytes": 3627484
+},
+"FMA66791": {
+"name": "proximal phalanx of left little finger",
+"sys": "squelette",
+"bytes": 58984
+},
+"FMA67936": {
+"name": "left optic tract",
+"sys": "nerveux",
+"bytes": 506184
+},
+"FMA67943": {
+"name": "pons",
+"sys": "nerveux",
+"bytes": 4503684
+},
+"FMA67944": {
+"name": "cerebellum",
+"sys": "nerveux",
+"bytes": 11925384
+},
+"FMA70751": {
+"name": "set of head hairs",
+"sys": "peau",
+"bytes": 4526384
+},
+"FMA70754": {
+"name": "set of pubic hairs",
+"sys": "peau",
+"bytes": 1408284
+},
+"FMA71098": {
+"name": "set of eyebrows",
+"sys": "peau",
+"bytes": 140984
+},
+"FMA71194": {
+"name": "right lobe of thymus",
+"sys": "lymph",
+"bytes": 1613484
+},
+"FMA71195": {
+"name": "left lobe of thymus",
+"sys": "lymph",
+"bytes": 2297284
+},
+"FMA71307": {
+"name": "set of interspinales lumborum",
+"sys": "muscles",
+"bytes": 541984
+},
+"FMA71308": {
+"name": "set of interspinales thoracis",
+"sys": "muscles",
+"bytes": 197884
+},
+"FMA71309": {
+"name": "set of interspinales cervicis",
+"sys": "muscles",
+"bytes": 342584
+},
+"FMA7131": {
+"name": "esophagus",
+"sys": "digestif",
+"bytes": 132184
+},
+"FMA71442": {
+"name": "set of anterior cervical intertransversarii",
+"sys": "muscles",
+"bytes": 416184
+},
+"FMA71443": {
+"name": "set of posterior cervical intertransversarii",
+"sys": "muscles",
+"bytes": 439184
+},
+"FMA71444": {
+"name": "set of lateral lumbar intertransversarius muscles",
+"sys": "muscles",
+"bytes": 554584
+},
+"FMA7148": {
+"name": "stomach",
+"sys": "digestif",
+"bytes": 469284
+},
+"FMA71567": {
+"name": "set of anterior cardiac veins",
+"sys": "veines",
+"bytes": 285684
+},
+"FMA7163": {
+"name": "skin",
+"sys": "peau",
+"bytes": 79324984
+},
+"FMA71669": {
+"name": "set of interventricular septal branches of right coronary artery",
+"sys": "arteres",
+"bytes": 37784
+},
+"FMA71670": {
+"name": "set of interventricular septal branches of left coronary artery",
+"sys": "arteres",
+"bytes": 60784
+},
+"FMA71704": {
+"name": "set of nasal cartilages",
+"sys": "squelette",
+"bytes": 341384
+},
+"FMA71908": {
+"name": "proximal phalanx of left middle finger",
+"sys": "squelette",
+"bytes": 98784
+},
+"FMA71915": {
+"name": "proximal phalanx of left index finger",
+"sys": "squelette",
+"bytes": 84284
+},
+"FMA71916": {
+"name": "proximal phalanx of left ring finger",
+"sys": "squelette",
+"bytes": 80884
+},
+"FMA7196": {
+"name": "spleen",
+"sys": "lymph",
+"bytes": 450884
+},
+"FMA7197": {
+"name": "liver",
+"sys": "digestif",
+"bytes": 970884
+},
+"FMA7198nsn": {
+"name": "pancreas, nsn",
+"sys": "endocrine",
+"bytes": 570784
+},
+"FMA7202": {
+"name": "gallbladder",
+"sys": "digestif",
+"bytes": 692384
+},
+"FMA7204": {
+"name": "right kidney",
+"sys": "urinaire",
+"bytes": 619784
+},
+"FMA7205": {
+"name": "left kidney",
+"sys": "urinaire",
+"bytes": 767984
+},
+"FMA7206": {
+"name": "duodenum",
+"sys": "digestif",
+"bytes": 597584
+},
+"FMA7207": {
+"name": "jejunum",
+"sys": "digestif",
+"bytes": 1573484
+},
+"FMA7208": {
+"name": "ileum",
+"sys": "digestif",
+"bytes": 1562584
+},
+"FMA7211": {
+"name": "right testis",
+"sys": "endocrine",
+"bytes": 13984
+},
+"FMA7212": {
+"name": "left testis",
+"sys": "endocrine",
+"bytes": 14084
+},
+"FMA7234": {
+"name": "tricuspid valve",
+"sys": "coeur",
+"bytes": 2363484
+},
+"FMA7235": {
+"name": "mitral valve",
+"sys": "coeur",
+"bytes": 955184
+},
+"FMA7246": {
+"name": "pulmonary valve",
+"sys": "coeur",
+"bytes": 910184
+},
+"FMA7260": {
+"name": "anterior papillary muscle of right ventricle",
+"sys": "coeur",
+"bytes": 193084
+},
+"FMA7261": {
+"name": "posterior papillary muscle of right ventricle",
+"sys": "coeur",
+"bytes": 136584
+},
+"FMA7262": {
+"name": "septal papillary muscle of right ventricle",
+"sys": "coeur",
+"bytes": 94984
+},
+"FMA72653": {
+"name": "right superior frontal gyrus",
+"sys": "nerveux",
+"bytes": 1522484
+},
+"FMA72654": {
+"name": "left superior frontal gyrus",
+"sys": "nerveux",
+"bytes": 1522584
+},
+"FMA72655": {
+"name": "right middle frontal gyrus",
+"sys": "nerveux",
+"bytes": 777984
+},
+"FMA72656": {
+"name": "left middle frontal gyrus",
+"sys": "nerveux",
+"bytes": 777284
+},
+"FMA7266": {
+"name": "posterior papillary muscle of left ventricle",
+"sys": "coeur",
+"bytes": 195184
+},
+"FMA72661": {
+"name": "right precentral gyrus",
+"sys": "nerveux",
+"bytes": 941984
+},
+"FMA72662": {
+"name": "left precentral gyrus",
+"sys": "nerveux",
+"bytes": 941884
+},
+"FMA72665": {
+"name": "right postcentral gyrus",
+"sys": "nerveux",
+"bytes": 843184
+},
+"FMA72666": {
+"name": "left postcentral gyrus",
+"sys": "nerveux",
+"bytes": 842984
+},
+"FMA72667": {
+"name": "right supramarginal gyrus",
+"sys": "nerveux",
+"bytes": 489184
+},
+"FMA72668": {
+"name": "left supramarginal gyrus",
+"sys": "nerveux",
+"bytes": 488984
+},
+"FMA72669": {
+"name": "right angular gyrus",
+"sys": "nerveux",
+"bytes": 658684
+},
+"FMA72670": {
+"name": "left angular gyrus",
+"sys": "nerveux",
+"bytes": 658284
+},
+"FMA72685": {
+"name": "right middle temporal gyrus",
+"sys": "nerveux",
+"bytes": 646384
+},
+"FMA72686": {
+"name": "left middle temporal gyrus",
+"sys": "nerveux",
+"bytes": 645984
+},
+"FMA72687": {
+"name": "right inferior temporal gyrus",
+"sys": "nerveux",
+"bytes": 652884
+},
+"FMA72688": {
+"name": "left inferior temporal gyrus",
+"sys": "nerveux",
+"bytes": 652084
+},
+"FMA72689": {
+"name": "right fusiform gyrus",
+"sys": "nerveux",
+"bytes": 307584
+},
+"FMA72690": {
+"name": "left fusiform gyrus",
+"sys": "nerveux",
+"bytes": 307484
+},
+"FMA72701": {
+"name": "right accessory short gyrus",
+"sys": "nerveux",
+"bytes": 767384
+},
+"FMA72702": {
+"name": "left accessory short gyrus",
+"sys": "nerveux",
+"bytes": 766584
+},
+"FMA72705": {
+"name": "right parahippocampal gyrus",
+"sys": "nerveux",
+"bytes": 172784
+},
+"FMA72706": {
+"name": "left parahippocampal gyrus",
+"sys": "nerveux",
+"bytes": 172684
+},
+"FMA72713": {
+"name": "right hippocampus",
+"sys": "nerveux",
+"bytes": 222684
+},
+"FMA72714": {
+"name": "left hippocampus",
+"sys": "nerveux",
+"bytes": 214084
+},
+"FMA72717": {
+"name": "right cingulate gyrus",
+"sys": "nerveux",
+"bytes": 585884
+},
+"FMA72718": {
+"name": "left cingulate gyrus",
+"sys": "nerveux",
+"bytes": 586284
+},
+"FMA7274": {
+"name": "wall of heart",
+"sys": "coeur",
+"bytes": 16579684
+},
+"FMA72800": {
+"name": "anterior part of right superior temporal gyrus",
+"sys": "nerveux",
+"bytes": 417484
+},
+"FMA72801": {
+"name": "anterior part of left superior temporal gyrus",
+"sys": "nerveux",
+"bytes": 416984
+},
+"FMA72804": {
+"name": "posterior part of right superior temporal gyrus",
+"sys": "nerveux",
+"bytes": 523684
+},
+"FMA72805": {
+"name": "posterior part of left superior temporal gyrus",
+"sys": "nerveux",
+"bytes": 523684
+},
+"FMA72826": {
+"name": "right caudate nucleus",
+"sys": "nerveux",
+"bytes": 563684
+},
+"FMA72827": {
+"name": "left caudate nucleus",
+"sys": "nerveux",
+"bytes": 558084
+},
+"FMA72828": {
+"name": "right putamen",
+"sys": "nerveux",
+"bytes": 1533584
+},
+"FMA72829": {
+"name": "left putamen",
+"sys": "nerveux",
+"bytes": 1531884
+},
+"FMA72830": {
+"name": "right globus pallidus",
+"sys": "nerveux",
+"bytes": 1160384
+},
+"FMA72831": {
+"name": "left globus pallidus",
+"sys": "nerveux",
+"bytes": 1536984
+},
+"FMA72832": {
+"name": "right amygdala",
+"sys": "nerveux",
+"bytes": 87284
+},
+"FMA72833": {
+"name": "left amygdala",
+"sys": "nerveux",
+"bytes": 86884
+},
+"FMA72908": {
+"name": "anterior limb of right internal capsule",
+"sys": "nerveux",
+"bytes": 2436184
+},
+"FMA72909": {
+"name": "anterior limb of left internal capsule",
+"sys": "nerveux",
+"bytes": 2435684
+},
+"FMA72924": {
+"name": "right fornix of forebrain",
+"sys": "nerveux",
+"bytes": 1465084
+},
+"FMA72925": {
+"name": "left fornix of forebrain",
+"sys": "nerveux",
+"bytes": 1468684
+},
+"FMA72939": {
+"name": "right stria terminalis",
+"sys": "nerveux",
+"bytes": 153984
+},
+"FMA72940": {
+"name": "left stria terminalis",
+"sys": "nerveux",
+"bytes": 151384
+},
+"FMA72975": {
+"name": "right occipital lobe",
+"sys": "nerveux",
+"bytes": 938184
+},
+"FMA72976": {
+"name": "left occipital lobe",
+"sys": "nerveux",
+"bytes": 937384
+},
+"FMA72977": {
+"name": "right insula",
+"sys": "nerveux",
+"bytes": 612084
+},
+"FMA72978": {
+"name": "left insula",
+"sys": "nerveux",
+"bytes": 612184
+},
+"FMA73303": {
+"name": "right lateral geniculate body",
+"sys": "nerveux",
+"bytes": 131084
+},
+"FMA73304": {
+"name": "left lateral geniculate body",
+"sys": "nerveux",
+"bytes": 34384
+},
+"FMA73309": {
+"name": "right medial geniculate body",
+"sys": "nerveux",
+"bytes": 10484
+},
+"FMA73310": {
+"name": "left medial geniculate body",
+"sys": "nerveux",
+"bytes": 10084
+},
+"FMA7333": {
+"name": "upper lobe of right lung",
+"sys": "respiratoire",
+"bytes": 1519984
+},
+"FMA7337": {
+"name": "lower lobe of right lung",
+"sys": "respiratoire",
+"bytes": 3279684
+},
+"FMA73413": {
+"name": "right stria medullaris of thalamus",
+"sys": "nerveux",
+"bytes": 192684
+},
+"FMA73414": {
+"name": "left stria medullaris of thalamus",
+"sys": "nerveux",
+"bytes": 193584
+},
+"FMA73422": {
+"name": "right superior colliculus",
+"sys": "nerveux",
+"bytes": 10284
+},
+"FMA73423": {
+"name": "left superior colliculus",
+"sys": "nerveux",
+"bytes": 10284
+},
+"FMA73434": {
+"name": "right inferior colliculus",
+"sys": "nerveux",
+"bytes": 13584
+},
+"FMA73435": {
+"name": "left inferior colliculus",
+"sys": "nerveux",
+"bytes": 13584
+},
+"FMA73461": {
+"name": "brachium of right superior colliculus",
+"sys": "nerveux",
+"bytes": 36584
+},
+"FMA73462": {
+"name": "brachium of left superior colliculus",
+"sys": "nerveux",
+"bytes": 35784
+},
+"FMA73463": {
+"name": "brachium of right inferior colliculus",
+"sys": "nerveux",
+"bytes": 34384
+},
+"FMA73464": {
+"name": "brachium of left inferior colliculus",
+"sys": "nerveux",
+"bytes": 33684
+},
+"FMA7370": {
+"name": "upper lobe of left lung",
+"sys": "respiratoire",
+"bytes": 2032684
+},
+"FMA7371": {
+"name": "lower lobe of left lung",
+"sys": "respiratoire",
+"bytes": 2214484
+},
+"FMA7383": {
+"name": "middle lobe of lung",
+"sys": "respiratoire",
+"bytes": 1173984
+},
+"FMA7394": {
+"name": "trachea",
+"sys": "respiratoire",
+"bytes": 693584
+},
+"FMA74075": {
+"name": "set of right levatores costarum longi",
+"sys": "muscles",
+"bytes": 2946284
+},
+"FMA74076": {
+"name": "set of left levatores costarum longi",
+"sys": "muscles",
+"bytes": 2912784
+},
+"FMA74077": {
+"name": "set of right levatores costarum breves",
+"sys": "muscles",
+"bytes": 1484784
+},
+"FMA74078": {
+"name": "set of left levatores costarum breves",
+"sys": "muscles",
+"bytes": 1487084
+},
+"FMA7409": {
+"name": "bronchus",
+"sys": "respiratoire",
+"bytes": 5781584
+},
+"FMA74140": {
+"name": "set of dorsal interossei of right foot",
+"sys": "muscles",
+"bytes": 859984
+},
+"FMA74141": {
+"name": "set of dorsal interossei of left foot",
+"sys": "muscles",
+"bytes": 811584
+},
+"FMA7486": {
+"name": "manubrium",
+"sys": "squelette",
+"bytes": 594184
+},
+"FMA7487": {
+"name": "body of sternum",
+"sys": "squelette",
+"bytes": 995884
+},
+"FMA74877": {
+"name": "mammillary body",
+"sys": "nerveux",
+"bytes": 83384
+},
+"FMA7488": {
+"name": "xiphoid process",
+"sys": "squelette",
+"bytes": 204384
+},
+"FMA75351": {
+"name": "interventricular foramen",
+"sys": "nerveux",
+"bytes": 232184
+},
+"FMA76751": {
+"name": "set of posterior veins of left ventricle",
+"sys": "veines",
+"bytes": 215984
+},
+"FMA76775": {
+"name": "set of medial lumbar intertransversarius muscles",
+"sys": "muscles",
+"bytes": 1008384
+},
+"FMA76891": {
+"name": "mesocolic taenia",
+"sys": "digestif",
+"bytes": 1576284
+},
+"FMA76892": {
+"name": "omental taenia",
+"sys": "digestif",
+"bytes": 1855984
+},
+"FMA76893": {
+"name": "free taenia",
+"sys": "digestif",
+"bytes": 2451484
+},
+"FMA76994": {
+"name": "right posterolateral branch of right coronary artery",
+"sys": "arteres",
+"bytes": 112384
+},
+"FMA78449": {
+"name": "right lateral ventricle",
+"sys": "nerveux",
+"bytes": 3910984
+},
+"FMA78450": {
+"name": "left lateral ventricle",
+"sys": "nerveux",
+"bytes": 3900584
+},
+"FMA78454": {
+"name": "third ventricle",
+"sys": "nerveux",
+"bytes": 840484
+},
+"FMA78467": {
+"name": "cerebral aqueduct",
+"sys": "nerveux",
+"bytes": 112684
+},
+"FMA78469": {
+"name": "fourth ventricle",
+"sys": "nerveux",
+"bytes": 1506784
+},
+"FMA78497": {
+"name": "central canal of spinal cord",
+"sys": "nerveux",
+"bytes": 158184
+},
+"FMA7857": {
+"name": "right first rib",
+"sys": "squelette",
+"bytes": 709784
+},
+"FMA7875": {
+"name": "right first costal cartilage",
+"sys": "squelette",
+"bytes": 117184
+},
+"FMA7882": {
+"name": "right second rib",
+"sys": "squelette",
+"bytes": 1184784
+},
+"FMA7886": {
+"name": "right second costal cartilage",
+"sys": "squelette",
+"bytes": 127084
+},
+"FMA7909": {
+"name": "right third rib",
+"sys": "squelette",
+"bytes": 1543084
+},
+"FMA7913": {
+"name": "right third costal cartilage",
+"sys": "squelette",
+"bytes": 134784
+},
+"FMA7957": {
+"name": "right fourth rib",
+"sys": "squelette",
+"bytes": 1924484
+},
+"FMA7976": {
+"name": "right fourth costal cartilage",
+"sys": "squelette",
+"bytes": 174384
+},
+"FMA7987": {
+"name": "left first rib",
+"sys": "squelette",
+"bytes": 773284
+},
+"FMA79979": {
+"name": "sternocostal part of right pectoralis major",
+"sys": "muscles",
+"bytes": 1800784
+},
+"FMA79980": {
+"name": "sternocostal part of left pectoralis major",
+"sys": "muscles",
+"bytes": 1789984
+},
+"FMA8005": {
+"name": "left first costal cartilage",
+"sys": "squelette",
+"bytes": 110284
+},
+"FMA8012": {
+"name": "left second rib",
+"sys": "squelette",
+"bytes": 1265284
+},
+"FMA8031": {
+"name": "left second costal cartilage",
+"sys": "squelette",
+"bytes": 117584
+},
+"FMA8039": {
+"name": "left third rib",
+"sys": "squelette",
+"bytes": 1560684
+},
+"FMA8058": {
+"name": "left third costal cartilage",
+"sys": "squelette",
+"bytes": 121484
+},
+"FMA8066": {
+"name": "right fifth rib",
+"sys": "squelette",
+"bytes": 2081784
+},
+"FMA8070": {
+"name": "right fifth costal cartilage",
+"sys": "squelette",
+"bytes": 241584
+},
+"FMA8093": {
+"name": "left fifth rib",
+"sys": "squelette",
+"bytes": 2078484
+},
+"FMA8112": {
+"name": "left fifth costal cartilage",
+"sys": "squelette",
+"bytes": 226884
+},
+"FMA8148": {
+"name": "left fourth rib",
+"sys": "squelette",
+"bytes": 1896184
+},
+"FMA8167": {
+"name": "left fourth costal cartilage",
+"sys": "squelette",
+"bytes": 161084
+},
+"FMA8175": {
+"name": "right sixth rib",
+"sys": "squelette",
+"bytes": 2231784
+},
+"FMA81752": {
+"name": "right cervical rotator",
+"sys": "muscles",
+"bytes": 773184
+},
+"FMA81753": {
+"name": "left cervical rotator",
+"sys": "muscles",
+"bytes": 715784
+},
+"FMA8194": {
+"name": "right sixth costal cartilage",
+"sys": "squelette",
+"bytes": 303984
+},
+"FMA8202": {
+"name": "left sixth rib",
+"sys": "squelette",
+"bytes": 2221784
+},
+"FMA8221": {
+"name": "left sixth costal cartilage",
+"sys": "squelette",
+"bytes": 298384
+},
+"FMA8229": {
+"name": "right seventh rib",
+"sys": "squelette",
+"bytes": 2157384
+},
+"FMA8248": {
+"name": "right seventh costal cartilage",
+"sys": "squelette",
+"bytes": 524684
+},
+"FMA8256": {
+"name": "left seventh rib",
+"sys": "squelette",
+"bytes": 2203184
+},
+"FMA8275": {
+"name": "left seventh costal cartilage",
+"sys": "squelette",
+"bytes": 495184
+},
+"FMA8283": {
+"name": "right eighth rib",
+"sys": "squelette",
+"bytes": 1832384
+},
+"FMA8310": {
+"name": "left eighth rib",
+"sys": "squelette",
+"bytes": 1856784
+},
+"FMA8364": {
+"name": "right ninth rib",
+"sys": "squelette",
+"bytes": 1713984
+},
+"FMA83740": {
+"name": "interpeduncular fossa",
+"sys": "nerveux",
+"bytes": 21384
+},
+"FMA8391": {
+"name": "left ninth rib",
+"sys": "squelette",
+"bytes": 1801084
+},
+"FMA8445": {
+"name": "right tenth rib",
+"sys": "squelette",
+"bytes": 1550584
+},
+"FMA8472": {
+"name": "left tenth rib",
+"sys": "squelette",
+"bytes": 1587984
+},
+"FMA8531": {
+"name": "right eleventh rib",
+"sys": "squelette",
+"bytes": 1121484
+},
+"FMA8532": {
+"name": "left eleventh rib",
+"sys": "squelette",
+"bytes": 1141384
+},
+"FMA8533": {
+"name": "right twelfth rib",
+"sys": "squelette",
+"bytes": 663184
+},
+"FMA8534": {
+"name": "left twelfth rib",
+"sys": "squelette",
+"bytes": 686384
+},
+"FMA86034": {
+"name": "opponens digiti minimi of right foot",
+"sys": "muscles",
+"bytes": 121284
+},
+"FMA86035": {
+"name": "opponens digiti minimi of left foot",
+"sys": "muscles",
+"bytes": 126184
+},
+"FMA86464": {
+"name": "corpus callosum",
+"sys": "nerveux",
+"bytes": 6627684
+},
+"FMA9165": {
+"name": "first thoracic vertebra",
+"sys": "squelette",
+"bytes": 280784
+},
+"FMA9187": {
+"name": "second thoracic vertebra",
+"sys": "squelette",
+"bytes": 418084
+},
+"FMA9209": {
+"name": "third thoracic vertebra",
+"sys": "squelette",
+"bytes": 445584
+},
+"FMA9248": {
+"name": "fourth thoracic vertebra",
+"sys": "squelette",
+"bytes": 446584
+},
+"FMA9352nsn": {
+"name": "papillary muscle of left ventricle, nsn",
+"sys": "coeur",
+"bytes": 204284
+},
+"FMA9600": {
+"name": "prostate",
+"sys": "genital",
+"bytes": 87784
+},
+"FMA9710": {
+"name": "vomer",
+"sys": "respiratoire",
+"bytes": 121184
+},
+"FMA9756": {
+"name": "external intercostal muscle",
+"sys": "muscles",
+"bytes": 40802884
+},
+"FMA9757": {
+"name": "internal intercostal muscle",
+"sys": "muscles",
+"bytes": 36157784
+},
+"FMA9758": {
+"name": "innermost intercostal muscle",
+"sys": "muscles",
+"bytes": 33900784
+},
+"FMA9761": {
+"name": "right transversus thoracis",
+"sys": "muscles",
+"bytes": 876484
+},
+"FMA9762": {
+"name": "left transversus thoracis",
+"sys": "muscles",
+"bytes": 869884
+},
+"FMA9922": {
+"name": "fifth thoracic vertebra",
+"sys": "squelette",
+"bytes": 491784
+},
+"FMA9945": {
+"name": "sixth thoracic vertebra",
+"sys": "squelette",
+"bytes": 244884
+},
+"FMA9968": {
+"name": "seventh thoracic vertebra",
+"sys": "squelette",
+"bytes": 537084
+},
+"FMA9991": {
+"name": "eighth thoracic vertebra",
+"sys": "squelette",
+"bytes": 260384
+}
+}
