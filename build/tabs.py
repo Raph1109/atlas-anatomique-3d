@@ -32,8 +32,13 @@ T['oeil']=sel(lambda m:R(m) and not re.search(r'orbicularis|tarsus',N(m)) and ((
 EAR=r'malleus|incus|stapes|stapedius|tensor tympani|tympan|cochle|vestibul|semicircular|auditory|auricular cartilage|auricle|helix|tragus|lobule of auricle|external acoustic|ossic|facial nerve|concha of auricle|cavity of concha|cymba|antihelix|antitragus|notch of auricle|apex of auricle|eminentia conchae'
 T['oreille']=sel(lambda m:R(m) and (('Ear' in m['path']) or 'Auditory ossicles' in m['path'] or re.search(EAR,N(m))) and m['layer'] not in ('snc','arteres','veines','fascias') and not re.search(r'auricular (muscle|nerve|artery|vein)|vestibular fold|vestibule of (mouth|vagina|nose)|auricularis',N(m)))
 T['respiratoire']=sel(lambda m:m['layer']=='respiratoire' or ('Laryngeal cartilages' in m['path'] or 'Nasal cartilages' in m['path']) or re.search(r'pulmonary|bronchial|lobar|segmental artery|segmental vein',N(m)) and m['layer'] in ('arteres','veines'))
-T['digestif']=sel(lambda m:m['layer']=='digestif')
-T['urogenital']=sel(lambda m:m['layer'] in ('urinaire','genital'))
+DIGV=r'coeliac|celiac|mesenteric|portal|splenic|(?<!epi)gastric|gastro-omental|gastroepiploic|pancreaticoduodenal|colic|jejunal|ileal|sigmoid (artery|arteries|vein)|rectal|cystic|appendicular|hepatic (artery|portal|proper)|common hepatic|gastroduodenal|oesophageal|esophageal'
+T['digestif']=sel(lambda m:m['layer']=='digestif' or (m['layer'] in ('arteres','veines') and re.search(DIGV,N(m)) and not re.search(r'intercostal|suprarenal',N(m))) or N(m)=='spleen')
+UGV=r'renal|testicular|ovarian|penis|penile|pudendal|vesical|prostatic|deferential|cremaster|obturator|iliac'
+UGB=r'^hip bone|^sacrum|^coccyx|pubic symphysis|interpubic disc|pubic ligament|sacrotuberous|sacrospinous|obturator membrane'
+T['urogenital']=sel(lambda m:m['layer'] in ('urinaire','genital') or (m['layer'] in ('arteres','veines','nerfs','lymphatique') and re.search(UGV,N(m)) and not re.search(r'suprarenal|circumflex iliac|iliac crest|iliacus|external iliac nodes',N(m)))
+   or N(m)=='suprarenal gland' or (m['layer'] in ('muscles',) and any(x in m['path'] for x in ('Levator ani','Pelvic diaphragm','Perineal muscles')))
+   or (m['layer'] in ('squelette','articulations') and re.search(UGB,N(m))))
 # Main et pied (droits) : tout le locomoteur + vaisseaux + nerfs dont le centre est dans la boîte des os
 def limb(word):
     bones=sel(lambda m:m['layer']=='squelette' and m['side']=='r' and re.search(word,N(m)))

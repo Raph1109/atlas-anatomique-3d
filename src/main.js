@@ -198,9 +198,11 @@ function updateOffset() {
     left = $('#side').getBoundingClientRect().right;
     const info = $('#info');
     if (!info.hidden) right = info.getBoundingClientRect().left;
-    // ni sous la barre de recherche, ni sous la barre d'onglets
-    top = $('#searchbox').getBoundingClientRect().bottom + 6;
-    bottom = $('#tabs').getBoundingClientRect().top - 6;
+  }
+  // ni sous la barre de recherche, ni sous la barre d'onglets (en haut ou en bas selon la largeur)
+  for (const el of [$('#searchbox'), $('#tabs')]) {
+    const r = el.getBoundingClientRect(); if (!r.height) continue;
+    if (r.top + r.height / 2 < h / 2) top = Math.max(top, r.bottom + 6); else bottom = Math.min(bottom, r.top - 6);
   }
   free.w = Math.max(right - left, 200); free.h = Math.max(bottom - top, 200); free.H = h;
   const dx = (left + right) / 2 - w / 2, dy = (top + bottom) / 2 - h / 2;
@@ -212,6 +214,8 @@ function resize() {
   renderer.setSize(w, h, false); camera.aspect = w / h; updateOffset();
 }
 new ResizeObserver(resize).observe(canvas);
+// les polices Web changent la hauteur des barres : on recalcule la zone libre une fois chargées
+document.fonts?.ready.then(() => { updateOffset(); scheduleFrame(); });
 
 function setBg() {
   const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -221,7 +225,7 @@ setBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', s
 new MutationObserver(setBg).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- Chargement ----------
-const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "f05ebc576451ca6d8620505db4c13e84", "hd_urogenital": "634a572ea8e388a0cbe530bf8b84b2ea", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366"};
+const BLOB = {"arteres": "379fe9dde4cb3e71c1ff6396d8a618ba", "articulations": "ee6400fa3cbaced00717f94d4de9c893", "cavites": "037e0b2b65f132385142c6ffa526582f", "coeur": "3515b56479ed8b190eb5216e2a81289b", "digestif": "2311c7e828580ceb36b00e5475450915", "endocrine": "aa68fc9fc7dd103408d15d5071c69251", "fascias": "7ee8f36b5a32ba75cc1248ebf430a388", "genital": "525fcafaf77cfe1bdc90280daba5b36b", "insertions": "741c13ed695469e7e46b772695955752", "lymphatique": "17b9f82546e1679d274a58c15bf75b7b", "muscles": "3a537d85fb40c22c8ecc46e5a9de2c15", "nerfs": "5552203dc7288e2f93fd17cc4043ba61", "peau": "5c4448b7d99f8922eece82cfb4fc35b3", "respiratoire": "be2fcdafc438c0794d4d47e859337f74", "sens": "a00cb0cbed2e9f4f1031429428e81a89", "snc": "728f825aa532e6bd15bfb522fc456434", "squelette": "1c58f8f9c2b1173cc44a4e2e94a54641", "urinaire": "9ff609d9f21761e64d6d0cc579bb9fdd", "veines": "1b585caa0a84129e3f873b6062735f0e", "hd_coeur": "6e164588e7e663788cfa9e05702b0ad3", "hd_encephale": "33d8f8002f6c7393ffbe410451e770ba", "hd_oeil": "2a2f8daaf7b980210a0aa5759e869970", "hd_oreille": "7d3c52561c2507a60c91c9d2082d52f1", "hd_respiratoire": "86a941503eec468992aec3489de5c6bb", "hd_digestif": "27e34180c85dbe137a92d6f56ed4aa1e", "hd_urogenital": "34c2b18d7c22c58b2f2975210cd1a6fc", "hd_main": "b73a2cfeae6e3e6733201f45d24ee5c7", "hd_pied": "69bed311c34543880f7346b0d676b366"};
 // GitHub Pages / serveur local : models/ ; page claude.ai : /_blob/.
 const onClaude = location.protocol === 'https:' && !/github\.io$|^localhost$|^127\./.test(location.hostname);
 const modelUrl = (k) => (onClaude && BLOB[k] ? `/_blob/${BLOB[k]}` : `models/${k}.glb`);
@@ -422,7 +426,7 @@ async function renderDef(id) {
   if (selected !== id || lang !== 'en') return;
   el.innerHTML = fmtDef(DEFS[m.def_] || '', 'Definition from Wikipedia (English), CC BY-SA');
 }
-function hide(id) { hidden.add(id); if (selected === id) select(null); applyAll(); renderHidden(); scheduleFrame(); }
+function hide(id) { hidden.add(id); if (selected === id) select(null); applyAll(); renderHidden(); } // pas de recadrage : on garde le zoom courant
 function isolate(id) {
   const m = META[id];
   if (!L[m.layer].visible) { L[m.layer].visible = true; renderLayers(); }
@@ -440,13 +444,21 @@ let anim = null;
 function fitBox(box, margin = 1.08, view = null) {
   if (box.isEmpty()) return;
   const c = box.getCenter(new THREE.Vector3());
-  const r = Math.max(box.getSize(new THREE.Vector3()).length() * 0.5, 0.02);
-  // on prend le plus petit des deux angles de vue (vertical, ou horizontal de la zone libre)
   const t = Math.tan((camera.fov * Math.PI) / 360), H = free.H || free.h;
-  const vf = 2 * Math.atan(t * (free.h / H)); // angle vertical de la zone libre
-  const hf = 2 * Math.atan(t * (free.w / H)); // angle horizontal de la zone libre
-  const dist = (r / Math.sin(Math.min(vf, hf) / 2)) * margin;
+  const tv = t * (free.h / H), th = t * (free.w / H); // tangentes des demi-angles de la zone libre
   const dir = view ? new THREE.Vector3(...view).normalize() : camera.position.clone().sub(controls.target).normalize();
+  // repère de la caméra (droite, haut) pour la direction de vue visée
+  const up = Math.abs(dir.y) > 0.98 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
+  const right = new THREE.Vector3().crossVectors(up, dir).normalize();
+  const camUp = new THREE.Vector3().crossVectors(dir, right).normalize();
+  // distance minimale pour que les 8 coins de la boîte tiennent dans la zone libre (cadrage serré, pas de sphère englobante)
+  let dist = 0.05;
+  for (let i = 0; i < 8; i++) {
+    const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(c);
+    const depth = p.dot(dir); // vers la caméra : positif
+    dist = Math.max(dist, depth + Math.abs(p.dot(right)) / th, depth + Math.abs(p.dot(camUp)) / tv);
+  }
+  dist *= margin;
   anim = { t0: performance.now(), fromT: controls.target.clone(), toT: c, fromP: camera.position.clone(), toP: c.clone().add(dir.multiplyScalar(dist)) };
 }
 function focus(id) {
@@ -478,6 +490,9 @@ const focusG = new THREE.Group(); scene.add(focusG);
 // Orientation propre à chaque onglet (en plus du passage Z-haut → Y-haut) et direction de vue par défaut.
 // Main : rotation de +90° autour de X → paume vers le bas, doigts vers l'avant, comme posée sur une table.
 const TAB_ROT = { main: Math.PI / 2 };
+// Transparence par couche dans certains onglets : pavillon de l'oreille translucide (on voit l'oreille moyenne et interne),
+// bassin osseux en filigrane autour des organes urogénitaux.
+const TAB_OP = { oreille: { peau: 0.4 }, urogenital: { squelette: 0.28, articulations: 0.35 } };
 const TAB_VIEW = { corps: [0, 0.08, 1], main: [0, 1, 0.3], pied: [0.35, 0.6, 0.7], oreille: [-1, 0.12, 0.2], encephale: [-0.55, 0.3, 0.8], coeur: [0, 0.08, 1] };
 const F = {}; // onglet -> { root, map, layers, loading }
 let focusTab = null, savedLayers = null;
@@ -489,7 +504,7 @@ function loadTab(k) {
   F[k].loading = new Promise((res, rej) => fetchGLB('hd_' + k, label, (g) => {
     g.scene.traverse((o) => {
       if (!o.isMesh) return; const id = prepMesh(o); F[k].map.set(id, o); F[k].layers.add(META[id].layer);
-      if (k === 'oreille' && META[id].layer === 'peau') o.userData.op = 0.4; // pavillon translucide : on voit l'oreille moyenne et interne
+      const op = TAB_OP[k]?.[META[id].layer]; if (op) o.userData.op = op;
     });
     const holder = new THREE.Group(); holder.rotation.x = -Math.PI / 2 + (TAB_ROT[k] || 0); holder.add(g.scene);
     focusG.add(holder); focusG.updateMatrixWorld(true); F[k].root = holder; F[k].loading = null; setStatus(''); res(F[k]);
